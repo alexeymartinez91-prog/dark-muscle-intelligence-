@@ -209,8 +209,21 @@ footer .logo{color:#fff}
 .week-item small{color:var(--mut);display:block}
 .dose-big{font-family:"Barlow Condensed",sans-serif;font-size:64px;font-weight:800;line-height:1}
 .dose-big span{color:var(--red2)}
+.sd-days{display:grid;grid-template-columns:repeat(7,1fr);gap:9px;margin:16px 0}
+.sd-day{border:1px solid var(--line);border-radius:12px;padding:13px 8px;text-align:center;background:var(--bg2)}
+.sd-day b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:24px;color:#fff}
+.sd-day small{color:var(--mut)}
+.sd-day.done{border-color:var(--red);background:linear-gradient(180deg,#2a0705,#14060a)}
+.sd-day.done b{color:var(--red2)}
+.sd-day.today{outline:2px solid var(--red2);outline-offset:2px}
+.sd-streak{font-family:"Barlow Condensed",sans-serif;font-size:44px;font-weight:800;color:#fff;line-height:1}
+.sd-streak span{color:var(--red2)}
+.test-opt{display:block;width:100%;text-align:left;background:var(--bg2);border:1px solid var(--line);color:#e6e6ee;border-radius:12px;padding:13px 16px;font:inherit;cursor:pointer;margin:8px 0}
+.test-opt:hover,.test-opt.on{border-color:var(--red);background:#1d0708;color:#fff}
+.fin-big{font-family:"Barlow Condensed",sans-serif;font-size:clamp(52px,9vw,84px);font-weight:800;line-height:.95;color:#fff}
+.fin-big span{color:var(--red2)}
 @media(max-width:980px){.dim-grid{grid-template-columns:repeat(2,1fr)}.vec-grid{grid-template-columns:1fr}}
-@media(max-width:640px){.dim-grid,.d4grid{grid-template-columns:1fr}.method-hero{padding:22px}.dim-detail{grid-template-columns:1fr}.dim-detail .dcode{font-size:64px}.week-item{grid-template-columns:1fr}}
+@media(max-width:640px){.sd-days{grid-template-columns:repeat(4,1fr)}.dim-grid,.d4grid{grid-template-columns:1fr}.method-hero{padding:22px}.dim-detail{grid-template-columns:1fr}.dim-detail .dcode{font-size:64px}.week-item{grid-template-columns:1fr}}
 
 </style>
 </head>
@@ -221,12 +234,12 @@ footer .logo{color:#fff}
 <button class="langbtn" id="langbtn" aria-label="Idioma / Language">EN</button>
 </div></header>
 <main id="app"></main>
-<noscript><div class="wrap" style="padding:32px 18px"><h1>DARK MUSCLE EXERCISE INTELLIGENCE</h1><p>UNDERSTAND THE MOVEMENT. MASTER THE MUSCLE. Biblioteca de 1.160 ejercicios de musculación en 11 grupos musculares con fichas técnicas, el DARK MUSCLE METHOD 4D™ (D1 Tension, D2 Execution, D3 Dosage, D4 Adaptation, Vector Protocol y Serie Dark) creado por Alexey Martínez, anatomía interactiva, comparador biomecánico y herramientas de entrenamiento. Activa JavaScript para usar la plataforma.</p></div></noscript>
+<noscript><div class="wrap" style="padding:32px 18px"><h1>DARK MUSCLE EXERCISE INTELLIGENCE</h1><p>UNDERSTAND THE MOVEMENT. MASTER THE MUSCLE. Biblioteca de 1.160 ejercicios de musculación en 11 grupos musculares con fichas técnicas, el DARK MUSCLE METHOD 4D™ (D1 Tension, D2 Execution, D3 Dosage, D4 Adaptation, Vector Protocol y DARK FINISHER 50+20) creado por Alexey Martínez, anatomía interactiva, comparador biomecánico y herramientas de entrenamiento. Activa JavaScript para usar la plataforma.</p></div></noscript>
 <footer><div class="wrap">
 <div class="logo">DARK <b>MUSCLE</b><small>EXERCISE INTELLIGENCE</small></div>
 <p><strong style="color:#fff">UNDERSTAND THE MOVEMENT. MASTER THE MUSCLE.</strong><br>
-Creado por <strong style="color:#fff">Alexey Martínez</strong>, fundador y divulgador de DARK MUSCLE · Culturista y estudiante de TSAF (formación en curso). Contenido educativo general: no sustituye la valoración de un profesional sanitario ni de un entrenador titulado. Ante dolor o lesión, detén el ejercicio y consulta a un profesional.</p>
-<p><a href="#/metodo" style="text-decoration:underline">El Método 4D</a> · <a href="#/aprende" style="text-decoration:underline">Aprende</a> · <a href="#/biblioteca" style="text-decoration:underline">Biblioteca</a> · <a href="#/anatomia" style="text-decoration:underline">Anatomía</a> · <a href="#/pro" style="text-decoration:underline">PRO</a> · <a href="https://www.instagram.com/alexeymbonafau" target="_blank" rel="noopener" style="text-decoration:underline">@alexeymbonafau en Instagram</a></p>
+Creado por <strong style="color:#fff">Alexey Martínez</strong>, fundador y divulgador de DARK MUSCLE · Culturista y estudiante de TSAF (formación en curso). Contenido educativo general: no sustituye la valoración de un profesional sanitario ni de un entrenador titulado. Ante dolor o lesión, detén el ejercicio y consulta a un profesional. La plataforma y el método son <strong style="color:#fff">gratuitos</strong>: biblioteca, cuentas, favoritos y herramientas sin pago.</p>
+<p><a href="#/metodo" style="text-decoration:underline">El Método 4D</a> · <a href="#/aprende" style="text-decoration:underline">Aprende</a> · <a href="#/biblioteca" style="text-decoration:underline">Biblioteca</a> · <a href="#/anatomia" style="text-decoration:underline">Anatomía</a> · <a href="https://www.instagram.com/alexeymbonafau" target="_blank" rel="noopener" style="text-decoration:underline">@alexeymbonafau en Instagram</a></p>
 </div></footer>
 <nav class="bottomnav" id="bottomnav"></nav>
 <div id="toast" role="status"></div>
@@ -236,8 +249,8 @@ Creado por <strong style="color:#fff">Alexey Martínez</strong>, fundador y divu
 "use strict";
 /* ============ i18n (ES completo, EN parcial en navegación/hero) ============ */
 var LANG="es";
-var I18N={es:{home:"Inicio",method:"El Método",library:"Biblioteca",anatomy:"Anatomía 3D",compare:"Comparador",tools:"Herramientas",learn:"Aprende",pro:"PRO",account:"Mi cuenta",searchPh:"Busca un ejercicio, músculo o material…",search:"Buscar",heroT1:"Entiende el",heroT2:"movimiento.",heroT3:"Domina el músculo."},
-en:{home:"Home",method:"The Method",library:"Library",anatomy:"3D Anatomy",compare:"Compare",tools:"Tools",learn:"Learn",pro:"PRO",account:"My account",searchPh:"Search an exercise, muscle or equipment…",search:"Search",heroT1:"Understand the",heroT2:"movement.",heroT3:"Master the muscle."}};
+var I18N={es:{home:"Inicio",method:"El Método",library:"Biblioteca",anatomy:"Anatomía 3D",compare:"Comparador",tools:"Herramientas",learn:"Aprende",account:"Mi cuenta",searchPh:"Busca un ejercicio, músculo o material…",search:"Buscar",heroT1:"Entiende el",heroT2:"movimiento.",heroT3:"Domina el músculo."},
+en:{home:"Home",method:"The Method",library:"Library",anatomy:"3D Anatomy",compare:"Compare",tools:"Tools",learn:"Learn",account:"My account",searchPh:"Search an exercise, muscle or equipment…",search:"Search",heroT1:"Understand the",heroT2:"movement.",heroT3:"Master the muscle."}};
 function t(k){return (I18N[LANG]&&I18N[LANG][k])||I18N.es[k]||k}
 /* ============ Datos: grupos musculares ============ */
 var GROUPS=[
@@ -258,7 +271,7 @@ Formato por línea: Nombre|Músculo principal|Secundarios|Equipamiento|Nivel|Pat
 var RAW={
 pecho:"Press banca con barra|Pectoral mayor (porción esternal)|Deltoide anterior, Tríceps|Barra|Intermedio|press-h\nPress banca con mancuernas|Pectoral mayor (porción esternal)|Deltoide anterior, Tríceps|Mancuernas|Principiante|press-h\nPress inclinado con barra|Pectoral mayor (porción clavicular)|Deltoide anterior, Tríceps|Barra|Intermedio|press-i\nPress inclinado con mancuernas|Pectoral mayor (porción clavicular)|Deltoide anterior, Tríceps|Mancuernas|Principiante|press-i\nPress declinado con barra|Pectoral mayor (porción abdominal)|Deltoide anterior, Tríceps|Barra|Intermedio|press-h\nPress en máquina convergente|Pectoral mayor|Deltoide anterior, Tríceps|Máquina|Principiante|press-h\nPress en máquina Smith|Pectoral mayor|Deltoide anterior, Tríceps|Máquina|Principiante|press-h\nAperturas con mancuernas|Pectoral mayor|Deltoide anterior|Mancuernas|Principiante|apertura\nAperturas en polea alta|Pectoral mayor (porción abdominal)|Deltoide anterior|Polea|Principiante|apertura\nCruce de poleas|Pectoral mayor|Deltoide anterior|Polea|Intermedio|apertura\nPec deck (contractora)|Pectoral mayor|Deltoide anterior|Máquina|Principiante|apertura\nFondos en paralelas para pecho|Pectoral mayor (porción abdominal)|Tríceps, Deltoide anterior|Peso corporal|Avanzado|fondo\nFlexiones clásicas|Pectoral mayor|Tríceps, Deltoide anterior, Recto abdominal|Peso corporal|Principiante|press-h\nFlexiones con pies elevados|Pectoral mayor (porción clavicular)|Deltoide anterior, Tríceps|Peso corporal|Intermedio|press-i\nFlexiones arqueras|Pectoral mayor|Tríceps, Deltoide anterior|Peso corporal|Avanzado|press-h\nPress suelo con mancuernas|Pectoral mayor|Tríceps, Deltoide anterior|Mancuernas|Principiante|press-h\nPress unilateral con mancuerna|Pectoral mayor|Tríceps, Deltoide anterior, Oblicuos|Mancuernas|Intermedio|press-h\nAperturas inclinadas con mancuernas|Pectoral mayor (porción clavicular)|Deltoide anterior|Mancuernas|Intermedio|apertura",
 espalda:"Dominadas pronas|Dorsal ancho|Bíceps, Redondo mayor, Trapecio inferior|Peso corporal|Avanzado|jalon\nDominadas supinas|Dorsal ancho|Bíceps, Braquial|Peso corporal|Intermedio|jalon\nDominadas asistidas en máquina|Dorsal ancho|Bíceps, Redondo mayor|Máquina|Principiante|jalon\nJalón al pecho en polea|Dorsal ancho|Bíceps, Redondo mayor|Polea|Principiante|jalon\nJalón con agarre neutro|Dorsal ancho|Bíceps, Braquiorradial|Polea|Principiante|jalon\nJalón unilateral en polea|Dorsal ancho|Bíceps, Oblicuos|Polea|Intermedio|jalon\nRemo con barra|Dorsal ancho|Trapecio, Romboides, Bíceps, Erectores espinales|Barra|Intermedio|remo\nRemo Pendlay|Dorsal ancho|Trapecio, Romboides, Bíceps|Barra|Avanzado|remo\nRemo con mancuerna a una mano|Dorsal ancho|Trapecio, Romboides, Bíceps|Mancuernas|Principiante|remo\nRemo en polea baja sentado|Dorsal ancho|Trapecio, Romboides, Bíceps|Polea|Principiante|remo\nRemo en máquina con apoyo de pecho|Dorsal ancho|Trapecio, Romboides, Bíceps|Máquina|Principiante|remo\nRemo en T con barra|Dorsal ancho|Trapecio, Romboides, Bíceps|Barra|Intermedio|remo\nRemo Meadows|Dorsal ancho|Trapecio, Romboides, Bíceps|Barra|Avanzado|remo\nPullover en polea alta|Dorsal ancho|Pectoral mayor, Tríceps (cabeza larga)|Polea|Intermedio|pullover\nPullover con mancuerna|Dorsal ancho|Pectoral mayor, Tríceps|Mancuernas|Intermedio|pullover\nPeso muerto convencional|Erectores espinales|Glúteo mayor, Isquiotibiales, Trapecio|Barra|Avanzado|bisagra\nHiperextensiones en banco romano|Erectores espinales|Glúteo mayor, Isquiotibiales|Peso corporal|Principiante|bisagra\nEncogimientos con barra|Trapecio superior|Elevador de la escápula, Antebrazos|Barra|Principiante|encogimiento\nRemo invertido|Dorsal ancho|Trapecio, Romboides, Bíceps|Peso corporal|Principiante|remo\nRemo con banda elástica|Dorsal ancho|Trapecio, Romboides, Bíceps|Bandas|Principiante|remo",
-hombros:"Press militar con barra|Deltoide anterior|Deltoide medio, Tríceps, Trapecio superior|Barra|Intermedio|press-v\nPress de hombro con mancuernas sentado|Deltoide anterior|Deltoide medio, Tríceps|Mancuernas|Principiante|press-v\nPress Arnold|Deltoide anterior|Deltoide medio, Tríceps|Mancuernas|Intermedio|press-v\nPress de hombro en máquina|Deltoide anterior|Deltoide medio, Tríceps|Máquina|Principiante|press-v\nPress landmine|Deltoide anterior|Pectoral mayor (porción clavicular), Tríceps, Serrato|Barra|Intermedio|press-v\nPress unilateral con mancuerna de pie|Deltoide anterior|Deltoide medio, Tríceps, Oblicuos|Mancuernas|Intermedio|press-v\nElevaciones laterales con mancuernas|Deltoide medio|Trapecio superior|Mancuernas|Principiante|elev-lat\nElevaciones laterales en polea|Deltoide medio|Trapecio superior|Polea|Principiante|elev-lat\nElevaciones laterales en máquina|Deltoide medio|Trapecio superior|Máquina|Principiante|elev-lat\nElevación lateral con banda|Deltoide medio|Trapecio superior|Bandas|Principiante|elev-lat\nElevaciones frontales con mancuerna|Deltoide anterior|Pectoral mayor (porción clavicular)|Mancuernas|Principiante|elev-front\nElevaciones frontales en polea|Deltoide anterior|Pectoral mayor (porción clavicular)|Polea|Principiante|elev-front\nPájaros con mancuernas|Deltoide posterior|Trapecio medio, Romboides|Mancuernas|Principiante|pajaro\nReverse pec deck|Deltoide posterior|Trapecio medio, Romboides|Máquina|Principiante|pajaro\nFace pull en polea|Deltoide posterior|Trapecio medio, Manguito rotador|Polea|Principiante|pajaro\nRemo al mentón en polea|Deltoide medio|Trapecio superior, Bíceps|Polea|Intermedio|elev-lat",
+hombros:"Press militar con barra|Deltoide anterior|Deltoide medio, Tríceps, Trapecio superior|Barra|Intermedio|press-v\nPress de hombro con mancuernas sentado|Deltoide anterior|Deltoide medio, Tríceps|Mancuernas|Principiante|press-v\nPress Arnold|Deltoide anterior|Deltoide medio, Tríceps|Mancuernas|Intermedio|press-v\nPress de hombro en máquina|Deltoide anterior|Deltoide medio, Tríceps|Máquina|Principiante|press-v\nPress landmine|Deltoide anterior|Pectoral mayor (porción clavicular), Tríceps, Serrato|Landmine|Intermedio|press-v\nPress unilateral con mancuerna de pie|Deltoide anterior|Deltoide medio, Tríceps, Oblicuos|Mancuernas|Intermedio|press-v\nElevaciones laterales con mancuernas|Deltoide medio|Trapecio superior|Mancuernas|Principiante|elev-lat\nElevaciones laterales en polea|Deltoide medio|Trapecio superior|Polea|Principiante|elev-lat\nElevaciones laterales en máquina|Deltoide medio|Trapecio superior|Máquina|Principiante|elev-lat\nElevación lateral con banda|Deltoide medio|Trapecio superior|Bandas|Principiante|elev-lat\nElevaciones frontales con mancuerna|Deltoide anterior|Pectoral mayor (porción clavicular)|Mancuernas|Principiante|elev-front\nElevaciones frontales en polea|Deltoide anterior|Pectoral mayor (porción clavicular)|Polea|Principiante|elev-front\nPájaros con mancuernas|Deltoide posterior|Trapecio medio, Romboides|Mancuernas|Principiante|pajaro\nReverse pec deck|Deltoide posterior|Trapecio medio, Romboides|Máquina|Principiante|pajaro\nFace pull en polea|Deltoide posterior|Trapecio medio, Manguito rotador|Polea|Principiante|pajaro\nRemo al mentón en polea|Deltoide medio|Trapecio superior, Bíceps|Polea|Intermedio|elev-lat",
 biceps:"Curl con barra|Bíceps braquial|Braquial, Braquiorradial|Barra|Principiante|curl\nCurl con barra EZ|Bíceps braquial|Braquial, Braquiorradial|Barra|Principiante|curl\nCurl alterno con mancuernas|Bíceps braquial|Braquial|Mancuernas|Principiante|curl\nCurl martillo|Braquial|Bíceps braquial, Braquiorradial|Mancuernas|Principiante|curl\nCurl inclinado con mancuernas|Bíceps braquial (cabeza larga)|Braquial|Mancuernas|Intermedio|curl-estirado\nCurl predicador con barra EZ|Bíceps braquial (cabeza corta)|Braquial|Barra|Principiante|curl-apoyo\nCurl predicador en máquina|Bíceps braquial|Braquial|Máquina|Principiante|curl-apoyo\nCurl en polea baja|Bíceps braquial|Braquial|Polea|Principiante|curl\nCurl araña con mancuernas|Bíceps braquial (cabeza corta)|Braquial|Mancuernas|Intermedio|curl-apoyo\nCurl concentrado|Bíceps braquial|Braquial|Mancuernas|Principiante|curl-apoyo\nCurl Bayesian en polea|Bíceps braquial (cabeza larga)|Braquial|Polea|Intermedio|curl-estirado\nCurl con banda elástica|Bíceps braquial|Braquial|Bandas|Principiante|curl",
 triceps:"Extensión de tríceps en polea con cuerda|Tríceps (cabeza lateral y medial)|Tríceps (cabeza larga)|Polea|Principiante|ext-codo\nExtensión de tríceps en polea con barra|Tríceps (cabeza lateral y medial)|Tríceps (cabeza larga)|Polea|Principiante|ext-codo\nPress banca cerrado|Tríceps braquial|Pectoral mayor, Deltoide anterior|Barra|Intermedio|press-cerrado\nFondos entre bancos|Tríceps braquial|Pectoral mayor, Deltoide anterior|Peso corporal|Principiante|fondo\nExtensión con mancuerna tras nuca|Tríceps (cabeza larga)|Tríceps (cabeza lateral y medial)|Mancuernas|Intermedio|ext-sobre-cabeza\nExtensión unilateral en polea|Tríceps braquial|—|Polea|Principiante|ext-codo\nPatada de tríceps con mancuerna|Tríceps (cabeza lateral)|Tríceps (cabeza larga y medial)|Mancuernas|Principiante|ext-codo\nPress JM con barra|Tríceps braquial|Pectoral mayor, Deltoide anterior|Barra|Avanzado|press-cerrado\nRompecráneos con barra EZ|Tríceps (cabeza larga)|Tríceps (cabeza lateral y medial)|Barra|Intermedio|ext-sobre-cabeza\nExtensión de tríceps en máquina|Tríceps braquial|—|Máquina|Principiante|ext-codo\nFlexiones diamante|Tríceps braquial|Pectoral mayor, Deltoide anterior|Peso corporal|Intermedio|press-cerrado\nExtensión de tríceps con banda|Tríceps braquial|—|Bandas|Principiante|ext-codo",
 antebrazos:"Curl de muñeca con barra|Flexores de muñeca|Flexores de dedos|Barra|Principiante|muneca-flex\nCurl de muñeca inverso con barra|Extensores de muñeca|Braquiorradial|Barra|Principiante|muneca-ext\nCurl de muñeca con mancuerna|Flexores de muñeca|Flexores de dedos|Mancuernas|Principiante|muneca-flex\nExtensión de muñeca en polea|Extensores de muñeca|Braquiorradial|Polea|Principiante|muneca-ext\nPaseo del granjero|Flexores de dedos (agarre)|Trapecio superior, Antebrazos|Mancuernas|Principiante|agarre\nAgarre de pinza con discos|Flexores de dedos (agarre)|Extensores de muñeca|Peso corporal|Intermedio|agarre\nEnrollamiento de muñeca (wrist roller)|Flexores y extensores de muñeca|Deltoide anterior|Barra|Intermedio|muneca-flex\nCurl inverso con barra|Braquiorradial|Bíceps braquial, Extensores de muñeca|Barra|Principiante|curl",
@@ -302,7 +315,7 @@ var MOD_INFO={
   error:"Dejar caer la carga en el último tercio del recorrido, justo donde el estiramiento es mayor y más vale el control.",
   dose:"El excéntrico lento reduce las repeticiones posibles: trabaja en la parte baja-media del rango y deja 1 repetición más en reserva que en la versión normal."},
  parcial:{suffix:"con recorrido parcial en estiramiento",diff:0,tempo:"parcial",
-  key:"El recorrido parcial en estiramiento concentra el trabajo en el tramo donde el músculo está más alargado, sin completar la parte final del recorrido: es la lógica de la Serie Dark aplicada a toda la serie.",
+  key:"El recorrido parcial en estiramiento concentra el trabajo en el tramo donde el músculo está más alargado, sin completar la parte final del recorrido: es la lógica de las parciales del DARK FINISHER 50+20 aplicada a toda la serie.",
   setup:"Define antes de empezar el punto exacto donde invertirás el movimiento y repítelo igual en cada repetición.",
   cue:"Parcial no significa descontrolado: el tramo corto se ejecuta con el mismo tempo y la misma trayectoria que el recorrido completo.",
   error:"Acortar también el inicio del recorrido y acabar haciendo repeticiones mínimas en la zona cómoda, perdiendo justo el estiramiento que busca esta variante.",
@@ -396,7 +409,7 @@ var MOD_INFO={
   setup:"Colócate un paso por delante de la polea para que el cable mantenga tensión también en la posición inicial.",
   cue:"El cable debe estar tenso desde la primera repetición: si hay un tramo muerto, aléjate un paso más.",
   error:"Dejar que los hombros se encojan hacia las orejas y convertir el movimiento en un encogimiento.",
-  dose:"Dosificación estándar de aislamiento, ideal para la Serie Dark por la tensión constante del cable."},
+  dose:"Dosificación estándar de aislamiento, ideal para el DARK FINISHER 50+20 por la tensión constante del cable."},
  baja:{suffix:"desde polea baja",diff:0,
   key:"La polea baja dirige la resistencia hacia abajo, enfatizando las fibras superiores y manteniendo tensión en la posición de máximo acortamiento.",
   setup:"Ajusta la polea a la altura del tobillo o la rodilla según el ejercicio y mantén el tronco firme.",
@@ -1167,11 +1180,11 @@ function exProfile(ex){
  "Polea":{stretch:"El cable mantiene tensión también en la posición de estiramiento, donde una mancuerna apenas pesaría: ahí está el valor diferencial de la polea.",
   pros:"Tensión constante en todo el recorrido y dirección de resistencia ajustable con la altura de la polea; fallo técnico seguro sin asegurador.",
   cons:"La carga depende de la polea concreta (relación de poleas distinta en cada máquina): las cifras no son comparables entre gimnasios.",
-  apps:"Aislamiento preciso, trabajo en estiramiento y Serie Dark con seguridad (Vector B/C)."},
+  apps:"Aislamiento preciso, trabajo en estiramiento y DARK FINISHER 50+20 con seguridad (Vector B/C)."},
  "Máquina":{stretch:"La máquina guía el recorrido y el estiramiento lo marca el ajuste del asiento y los topes: ajústalos para llegar al estiramiento completo sin perder la posición.",
   pros:"Estabilidad total: puedes acercarte al fallo técnico (RIR 0-1) sin asegurador y con la técnica estandarizada serie a serie.",
   cons:"La trayectoria la impone la máquina y puede no encajar con tu estructura; la carga no se transfiere igual a variantes libres.",
-  apps:"Volumen de calidad cerca del fallo, Vector C de progresión y Serie Dark segura."},
+  apps:"Volumen de calidad cerca del fallo, Vector C de progresión y DARK FINISHER 50+20 seguro."},
  "Multipower":{stretch:"La guía recta del multipower fija el punto de estiramiento: coloca los pies o el banco para que ese punto coincida con tu anatomía, no al revés.",
   pros:"Seguridad de máquina con gesto de barra: topes para fallar sin asegurador y carga alta con técnica repetible.",
   cons:"Trayectoria en línea recta que no sigue el arco natural de muchas articulaciones; puede castigar hombro o rodilla si la colocación es mala.",
@@ -1683,22 +1696,23 @@ function variantsOf(ex){return liveEx().filter(function(e){return e.slug!==ex.sl
 function alternativesOf(ex){var v=liveEx().filter(function(e){return e.slug!==ex.slug&&e.group===ex.group&&e.pattern!==ex.pattern});
  v.sort(function(a,b){return (a.equip===ex.equip?1:0)-(b.equip===ex.equip?1:0)});return v.slice(0,4)}
 /* Tarjeta visual descargable (canvas) con identidad DARK MUSCLE */
-function shareCard(title,lines,filename){
- var c=document.createElement("canvas");c.width=1080;c.height=1350;var x=c.getContext("2d");
- x.fillStyle="#050505";x.fillRect(0,0,1080,1350);
- var g=x.createLinearGradient(0,900,1080,1350);g.addColorStop(0,"rgba(225,6,0,0)");g.addColorStop(1,"rgba(225,6,0,.55)");x.fillStyle=g;x.fillRect(0,0,1080,1350);
+function shareCard(title,lines,filename,story){
+ var H=story?1920:1350;
+ var c=document.createElement("canvas");c.width=1080;c.height=H;var x=c.getContext("2d");
+ x.fillStyle="#050505";x.fillRect(0,0,1080,H);
+ var g=x.createLinearGradient(0,H-450,1080,H);g.addColorStop(0,"rgba(225,6,0,0)");g.addColorStop(1,"rgba(225,6,0,.55)");x.fillStyle=g;x.fillRect(0,0,1080,H);
  x.fillStyle="#e10600";x.fillRect(70,90,90,10);
  x.fillStyle="#fff";x.font="800 54px 'Barlow Condensed',sans-serif";x.fillText("DARK MUSCLE",70,175);
  x.fillStyle="#a7a7b3";x.font="600 27px 'Barlow Condensed',sans-serif";x.fillText("E X E R C I S E   I N T E L L I G E N C E",72,215);
  x.fillStyle="#fff";x.font="800 92px 'Barlow Condensed',sans-serif";
- var words=title.toUpperCase().split(" "),line="",yy=400;
+ var words=title.toUpperCase().split(" "),line="",yy=story?560:400;
  words.forEach(function(w){if((line+" "+w).length>18){x.fillText(line,70,yy);yy+=96;line=w}else line=line?line+" "+w:w});
  if(line){x.fillText(line,70,yy);yy+=60}
  x.font="500 40px Barlow,sans-serif";x.fillStyle="#e3e3ea";yy+=40;
  lines.forEach(function(l){x.fillText(l,70,yy);yy+=58});
  x.fillStyle="#ff2a1f";x.font="700 34px 'Barlow Condensed',sans-serif";
- x.fillText("UNDERSTAND THE MOVEMENT. MASTER THE MUSCLE.",70,1240);
- x.fillStyle="#a7a7b3";x.font="500 30px Barlow,sans-serif";x.fillText("Creado por Alexey Martínez · @alexeymbonafau",70,1290);
+ x.fillText("UNDERSTAND THE MOVEMENT. MASTER THE MUSCLE.",70,H-110);
+ x.fillStyle="#a7a7b3";x.font="500 30px Barlow,sans-serif";x.fillText("Creado por Alexey Martínez · @alexeymbonafau",70,H-60);
  function dl(){var a=document.createElement("a");a.href=c.toDataURL("image/png");a.download=filename;document.body.appendChild(a);a.click();a.remove();
   toast("Tarjeta DARK MUSCLE descargada")}
  if(navigator.share&&navigator.canShare&&c.toBlob){
@@ -1712,7 +1726,7 @@ function shareCard(title,lines,filename){
 }
 /* ============ DARK MUSCLE METHOD 4D™ — sistema creado por Alexey ============
    THE FOUR-DIMENSION HYPERTROPHY SYSTEM: D1 Tension, D2 Execution, D3 Dosage,
-   D4 Adaptation + Vector Protocol A/B/C + Serie Dark (serie firma).
+   D4 Adaptation + Vector Protocol A/B/C + DARK FINISHER 50+20 (protocolo estrella de D3, serie firma).
    Sistema para estructurar el entrenamiento con criterio, constancia y
    progresión medible. Sin promesas de resultados ni superioridad sobre otros métodos. */
 var METHOD_DIMS=[
@@ -1778,12 +1792,12 @@ var VECTORS=[
  cuando:"Abre el trabajo de cada músculo, tras el calentamiento general. 3-4 series efectivas de 5-10 repeticiones, descanso 2-3 min.",
  ejemplos:["press-banca-con-barra","dominadas-pronas","sentadilla-con-barra","remo-con-barra","hip-thrust-con-barra"]},
 {id:"B",name:"VECTOR B · RANGE",es:"Rango",tag:"Énfasis en estiramiento",
- que:"El ejercicio que carga el músculo en su posición más alargada, con recorrido completo y pausa en el estiramiento (D2). Cubre el tramo que el Vector A no siempre alcanza y es donde la Serie Dark tiene más sentido.",
+ que:"El ejercicio que carga el músculo en su posición más alargada, con recorrido completo y pausa en el estiramiento (D2). Cubre el tramo que el Vector A no siempre alcanza y es donde el DARK FINISHER 50+20 tiene más sentido.",
  cuando:"Segundo ejercicio del músculo. 2-3 series de 8-15 repeticiones, descanso 90 s-2 min, tempo estricto.",
  ejemplos:["aperturas-en-polea-alta","curl-inclinado-con-mancuernas","extension-con-mancuerna-tras-nuca","pullover-en-polea-alta","peso-muerto-rumano-con-barra"]},
 {id:"C",name:"VECTOR C · PROGRESSION",es:"Progresión",tag:"La variante para seguir progresando",
  que:"La variante estable y precisa —normalmente aislamiento en máquina o polea— que te permite seguir progresando cuando el principal se estanca: incrementos pequeños, fallo técnico seguro y control total del recorrido.",
- cuando:"Cierra el trabajo del músculo y acoge la Serie Dark. 2-3 series de 10-20 repeticiones, descanso 60-90 s.",
+ cuando:"Cierra el trabajo del músculo y acoge el DARK FINISHER 50+20. 2-3 series de 10-20 repeticiones, descanso 60-90 s.",
  ejemplos:["pec-deck-contractora","elevaciones-laterales-en-polea","curl-predicador-en-maquina","extension-de-triceps-en-polea-con-cuerda","extension-de-cuadriceps-en-maquina"]}];
 function isCompound(ex){return /compuesto|sentadilla|bisagra|empuje de cadera|empuje de piernas|patrón unilateral/i.test(PATTERNS[ex.pattern].move)}
 function vectorOf(ex){
@@ -1796,54 +1810,76 @@ function vectorOf(ex){
  if(ex.pattern==="curl-femoral"&&/sentado/.test(n))return{v:"B",why:"con la cadera flexionada, los isquiotibiales trabajan más estirados"};
  if(ex.pattern==="ext-rodilla"&&/sissy|espanola/.test(n))return{v:"B",why:"énfasis en el estiramiento del recto femoral"};
  if(isCompound(ex))return{v:"A",why:"compuesto cargable y medible: el ancla de tensión mecánica de la sesión"};
- return{v:"C",why:"aislamiento preciso y estable: ideal para progresar con incrementos pequeños y cerrar con la Serie Dark"};
+ return{v:"C",why:"aislamiento preciso y estable: ideal para progresar con incrementos pequeños y cerrar con el DARK FINISHER 50+20"};
 }
 function vectorTag(ex){var v=vectorOf(ex);return '<span class="tag red" title="Vector '+v.v+' del Método 4D: '+esc(v.why)+'">Vector '+v.v+'</span>'}
+/* DARK FINISHER 50+20 — protocolo estrella de D3, serie firma de Alexey:
+   tras terminar los ejercicios del músculo, carga ligera, 50 repeticiones
+   seguidas hasta el fallo técnico y, sin soltar, 20 parciales en la posición
+   de estiramiento. Cuenta dentro del volumen semanal, 1 vez por sesión y
+   músculo, solo en máquinas, poleas y aislamientos estables. */
+var FINISHER_PARTIAL={
+ "press-h":"parciales desde el pecho hasta la mitad del empuje, sin bloquear arriba",
+ "press-i":"parciales desde la parte alta del pecho hasta la mitad del empuje inclinado",
+ "press-cerrado":"parciales desde el pecho con los codos pegados, sin bloquear",
+ "apertura":"parciales en la posición abierta, abriendo y cerrando solo el primer tercio del arco",
+ "fondo":"parciales en la parte baja del fondo, sin llegar a bloquear arriba",
+ "jalon":"parciales desde el estiramiento completo arriba, bajando solo el primer tercio",
+ "remo":"parciales desde el estiramiento con los brazos extendidos, tirando solo el primer tercio",
+ "pullover":"parciales en el tramo sobre la cabeza, donde el dorsal está más estirado",
+ "press-v":"parciales desde la altura de la barbilla hasta la mitad del empuje",
+ "elev-lat":"parciales en la parte baja del arco, sin perder la tensión del deltoide medio",
+ "elev-front":"parciales en el primer tercio de la elevación frontal",
+ "pajaro":"parciales en la posición cerrada al frente, abriendo solo el primer tercio",
+ "curl":"parciales en la parte baja del curl, con el codo casi extendido",
+ "curl-estirado":"parciales con el brazo detrás del torso, en el máximo estiramiento del bíceps",
+ "curl-apoyo":"parciales en la parte baja, sin extender del todo el codo para no perder tensión",
+ "ext-codo":"parciales en la parte alta, con el codo flexionado y el tríceps estirado",
+ "ext-sobre-cabeza":"parciales tras la cabeza, en el máximo estiramiento de la cabeza larga",
+ "sentadilla":"parciales en el fondo, subiendo solo un tercio del recorrido",
+ "prensa":"parciales en la parte baja de la prensa, sin bloquear las rodillas arriba",
+ "zancada":"parciales en la parte baja, sin llegar a extender del todo",
+ "bisagra":"parciales en la posición de máximo estiramiento, con la espalda neutra",
+ "ext-rodilla":"parciales en la parte baja, con la rodilla flexionada y el cuádriceps estirado",
+ "curl-femoral":"parciales en la parte baja, con la rodilla casi extendida",
+ "empuje-cadera":"parciales en la parte baja del empuje, sin llegar a la extensión completa",
+ "extension-cadera":"parciales en la posición inicial, con la cadera flexionada",
+ "abduccion":"parciales en la posición cerrada, abriendo solo el primer tercio",
+ "flexion-plantar":"parciales en la parte baja, con el talón por debajo del escalón y el gemelo estirado",
+ "flexion-tronco":"parciales en la posición de estiramiento del abdomen, enrollando solo el primer tercio",
+ "rotacion":"parciales en el extremo del giro, donde el oblicuo está más estirado",
+ "muneca-flex":"parciales en la posición de muñeca extendida, enrollando solo el primer tercio",
+ "muneca-ext":"parciales en la posición de muñeca flexionada, elevando solo el primer tercio",
+ "encogimiento":"parciales en la posición baja, con el trapecio estirado, sin llegar a encoger del todo"};
+function finisherSafe(ex){
+ if(["anti-extension","agarre"].indexOf(ex.pattern)>=0)return false;
+ if(ex.pattern==="bisagra")return false;
+ if(isCompound(ex)&&["Máquina","Polea"].indexOf(ex.equip)<0)return false;
+ return true;
+}
+function finisherPick(group,excludeSlug,used){
+ var pool=liveEx().filter(function(e){return e.group===group&&e.slug!==excludeSlug&&finisherSafe(e)&&!(used&&used[e.slug])});
+ var vr={C:0,B:1,A:2};
+ pool.sort(function(a,b){
+  var sa=vr[vectorOf(a).v]*4+(a.variant?3:0)+(["Máquina","Polea"].indexOf(a.equip)>=0?0:6);
+  var sb=vr[vectorOf(b).v]*4+(b.variant?3:0)+(["Máquina","Polea"].indexOf(b.equip)>=0?0:6);
+  return sa-sb;
+ });
+ return pool[0]||null;
+}
 function serieDarkInfo(ex){
- var n=norm(ex.name);
- var unsafe=["peso-muerto-convencional","peso-muerto-rumano-con-barra","sentadilla-con-barra","sentadilla-frontal-con-barra","buenos-dias-con-barra","remo-pendlay","press-militar-con-barra"];
- if(unsafe.indexOf(ex.slug)>=0||/peso muerto|buenos dias/.test(n)&&ex.equip==="Barra")
-  return{ok:false,text:"No se aplica en "+ex.name.toLowerCase()+": al llegar al fallo técnico con una bisagra pesada, las parciales en estiramiento comprometen la posición lumbar. Alternativa del método: cierra el músculo con un Vector B/C seguro (p. ej. curl femoral o pullover en polea) y haz allí la Serie Dark."};
- if(ex.pattern==="sentadilla"&&["Barra","Multipower"].indexOf(ex.equip)>=0)
-  return{ok:false,text:"No se aplica con barra sobre la espalda: las parciales en el fondo sin asegurador no son seguras. Alternativa del método: haz la Serie Dark en prensa, sentadilla hack o extensión de cuádriceps, donde puedes fallar sin riesgo."};
- if(ex.equip==="Barra"&&isCompound(ex))
-  return{ok:false,text:"No se aplica en "+ex.name.toLowerCase()+" con barra: al fallo técnico, las parciales sin asegurador ni topes no son seguras en un compuesto pesado. Alternativa del método: cierra "+groupById(ex.group).name.toLowerCase()+" con un Vector B/C en polea, máquina o mancuernas y haz allí la Serie Dark."};
+ var n=norm(ex.name),g=groupById(ex.group).name.toLowerCase();
+ var alt=finisherPick(ex.group,ex.slug);
+ var altTxt=alt?" Cierra "+g+" con "+alt.name+" (Vector "+vectorOf(alt).v+") y haz allí el DARK FINISHER 50+20.":"";
  if(["anti-extension","agarre"].indexOf(ex.pattern)>=0)
-  return{ok:false,text:"Este patrón es isométrico: no admite parciales en estiramiento. Alternativa del método: última serie al fallo técnico manteniendo la posición perfecta el máximo tiempo posible, y termina cuando la postura se pierda."};
- var partial={
-  "press-h":"parciales desde el pecho hasta la mitad del empuje, sin bloquear arriba",
-  "press-i":"parciales desde la parte alta del pecho hasta la mitad del empuje inclinado",
-  "press-cerrado":"parciales desde el pecho con los codos pegados, sin bloquear",
-  "apertura":"parciales en la posición abierta, abriendo y cerrando solo el primer tercio del arco",
-  "fondo":"parciales en la parte baja del fondo, sin llegar a bloquear arriba",
-  "jalon":"parciales desde el estiramiento completo arriba, bajando solo el primer tercio",
-  "remo":"parciales desde el estiramiento con los brazos extendidos, tirando solo el primer tercio",
-  "pullover":"parciales en el tramo sobre la cabeza, donde el dorsal está más estirado",
-  "press-v":"parciales desde la altura de la barbilla hasta la mitad del empuje",
-  "elev-lat":"parciales en la parte baja del arco, sin bajar del todo la tensión",
-  "elev-front":"parciales en el primer tercio de la elevación frontal",
-  "pajaro":"parciales en la posición cerrada al frente, abriendo solo el primer tercio",
-  "curl":"parciales en la parte baja del curl, con el codo casi extendido",
-  "curl-estirado":"parciales con el brazo detrás del torso, en el máximo estiramiento del bíceps",
-  "curl-apoyo":"parciales en la parte baja, sin extender del todo el codo para no perder tensión",
-  "ext-codo":"parciales en la parte alta, con el codo flexionado y el tríceps estirado",
-  "ext-sobre-cabeza":"parciales tras la cabeza, en el máximo estiramiento de la cabeza larga",
-  "sentadilla":"parciales en el fondo de la sentadilla, subiendo solo un tercio del recorrido",
-  "prensa":"parciales en la parte baja de la prensa, sin bloquear las rodillas arriba",
-  "zancada":"parciales en la parte baja de la zancada, sin llegar a extender del todo",
-  "bisagra":"parciales en la posición de máximo estiramiento de la bisagra, con la espalda neutra",
-  "ext-rodilla":"parciales en la parte baja, con la rodilla flexionada y el cuádriceps estirado",
-  "curl-femoral":"parciales en la parte baja, con la rodilla casi extendida",
-  "empuje-cadera":"parciales en la parte baja del empuje, sin llegar a la extensión completa",
-  "extension-cadera":"parciales en la posición inicial, con la cadera flexionada",
-  "abduccion":"parciales en la posición cerrada, abriendo solo el primer tercio",
-  "flexion-plantar":"parciales en la parte baja, con el talón por debajo del escalón y el gemelo estirado",
-  "flexion-tronco":"parciales en la posición de estiramiento del abdomen, enrollando solo el primer tercio",
-  "rotacion":"parciales en el extremo del giro, donde el oblicuo está más estirado",
-  "muneca-flex":"parciales en la posición de muñeca extendida, enrollando solo el primer tercio",
-  "muneca-ext":"parciales en la posición de muñeca flexionada, elevando solo el primer tercio",
-  "encogimiento":"parciales en la posición baja, con el trapecio estirado, sin llegar a encoger del todo"};
- return{ok:true,text:"Solo en la última serie del último ejercicio de "+groupById(ex.group).name.toLowerCase()+": al llegar al fallo técnico, sin soltar el implemento, añade "+(partial[ex.pattern]||"parciales en la posición de estiramiento")+" durante 15-20 segundos. Si el ejercicio no admite parciales seguras en tu caso, mantén la posición de estiramiento ese mismo tiempo. Matiz honesto: el trabajo en posición de estiramiento es una línea con evidencia emergente, no una garantía de resultados."};
+  return{ok:false,text:"No se aplica en "+ex.name.toLowerCase()+": es un patrón isométrico y el finisher necesita repeticiones con carga ligera y parciales en estiramiento."+altTxt};
+ if(ex.pattern==="bisagra"||/peso muerto|buenos dias/.test(n))
+  return{ok:false,text:"No se aplica en "+ex.name.toLowerCase()+": en una bisagra, llegar al fallo técnico y seguir con parciales compromete la posición lumbar. El finisher vive en máquinas, poleas y aislamientos estables."+altTxt};
+ if(ex.pattern==="sentadilla"&&["Barra","Multipower"].indexOf(ex.equip)>=0)
+  return{ok:false,text:"No se aplica con barra sobre la espalda: 50 repeticiones al fallo y parciales en el fondo sin asegurador no son seguras."+altTxt+" El ejemplo de Alexey en cuádriceps es justo ese: tras los ejercicios de pierna, extensión de cuádriceps en máquina con carga ligera, 50 repeticiones y 20 parciales abajo."};
+ if(isCompound(ex)&&["Máquina","Polea"].indexOf(ex.equip)<0)
+  return{ok:false,text:"No se aplica en "+ex.name.toLowerCase()+": es un compuesto con peso libre o corporal, y el finisher solo se hace donde puedes fallar sin riesgo (máquinas, poleas y aislamientos estables), nunca en compuestos pesados con barra libre."+altTxt};
+ return{ok:true,text:"Sí, como cierre de "+g+": después de terminar los ejercicios del músculo, baja a una carga ligera en "+ex.name.toLowerCase()+" y haz 50 repeticiones seguidas hasta el fallo técnico; sin soltar, añade 20 "+(FINISHER_PARTIAL[ex.pattern]||"parciales en la posición de estiramiento")+". Una vez por sesión y músculo, y cuenta dentro del volumen semanal de "+g+". Nivel intermedio-avanzado; si estás empezando, versión escalada 30+10 hasta dominar la técnica. La técnica manda: si la postura se rompe o aparece dolor articular, paras. Es el remate firma de Alexey para acumular trabajo cerca del fallo con carga ligera."};
 }
 function schemeFor(ex){
  var comp=isCompound(ex),v=vectorOf(ex).v;
@@ -1870,7 +1906,7 @@ function methodBlockHTML(ex,prof){
  '<div class="d4cell"><h5><b>D3</b> · Dosificación — la dosis exacta</h5><p>'+esc(doseCrit)+'</p></div>'+
  '<div class="d4cell"><h5><b>D4</b> · Adaptación — progresión medible</h5><p>'+esc(adaptCrit)+'</p></div>'+
  '</div>'+
- '<div class="notice red" style="margin-top:14px"><strong>Serie Dark — la serie firma del método.</strong> '+esc(sd.text)+'</div>'+
+ '<div class="notice red" style="margin-top:14px"><strong>DARK FINISHER 50+20 — la serie firma del método (Serie Dark).</strong> '+esc(sd.text)+'</div>'+
  '<p style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap"><a class="btn sm" href="#/metodo">Ver el Método 4D completo</a>'+
  '<button class="btn sm ghost" id="f-method-card">Tarjeta 4D de este ejercicio</button></p></div>';
 }
@@ -1911,7 +1947,10 @@ function pickVector(group,vec,level,used){
   var sb=(rank[b.level]<=rank[level]?0:10)+(used[b.slug]?5:0)+(b.variant?1:0);
   return sa-sb;
  });
- return pool[0]||liveEx().filter(function(e){return e.group===group&&!used[e.slug]})[0];
+ if(pool[0])return pool[0];
+ var anyVec=liveEx().filter(function(e){return e.group===group&&!used[e.slug]});
+ anyVec.sort(function(a,b){return (finisherSafe(b)?1:0)-(finisherSafe(a)?1:0)});
+ return anyVec[0];
 }
 function buildWeek4D(group,level,days){
  var templates={
@@ -1935,23 +1974,54 @@ function buildWeek4D(group,level,days){
     ["Empuje B",[["pecho","B"],["hombros","C"],["triceps","C"]]],
     ["Tirón B",[["espalda","B"],["biceps","C"],["espalda","C"]]],
     ["Pierna B",[["gluteos","A"],["cuadriceps","C"],["isquiotibiales","A"],["abdominales","C"]]]]}[days];
- var used={},week=[],priorityDays=0;
+ var used={},week=[],priorityDays=0,vr={A:0,B:1,C:2};
+ var finisherReps=level==="Principiante"?"30+10":"50+20";
  templates.forEach(function(day,di){
   var slots=day[1].slice();
   var hasPriority=slots.some(function(s){return s[0]===group});
   if(!hasPriority&&priorityDays<2){slots.push([group,priorityDays===0?"B":"C"]);priorityDays++}
   else if(hasPriority)priorityDays++;
-  var items=[],lastByGroup={};
-  slots.forEach(function(s,i){lastByGroup[s[0]]=i});
-  slots.forEach(function(s,i){
+  /* Orden A→B→C dentro de cada músculo, conservando las posiciones del día */
+  var posByGroup={};
+  slots.forEach(function(s,i){(posByGroup[s[0]]=posByGroup[s[0]]||[]).push(i)});
+  Object.keys(posByGroup).forEach(function(g){
+   var mine=posByGroup[g].map(function(i){return slots[i]}).sort(function(a,b){return vr[a[1]]-vr[b[1]]});
+   posByGroup[g].forEach(function(pos,k){slots[pos]=mine[k]});
+  });
+  var items=[];
+  slots.forEach(function(s){
    var ex=pickVector(s[0],s[1],level,used);if(!ex)return;used[ex.slug]=true;
    var sc=schemeFor(ex);
    var sets=level==="Principiante"?(s[1]==="A"?3:2):level==="Avanzado"?(s[1]==="A"?4:3):3;
-   var sd=serieDarkInfo(ex);
-   var groupCount=slots.filter(function(x){return x[0]===s[0]}).length;
-   var markDark=lastByGroup[s[0]]===i&&sd.ok&&(s[1]!=="A"||groupCount>1)&&(level!=="Principiante"||!sc.comp);
-   items.push({slug:ex.slug,group:s[0],vector:s[1],sets:sets,reps:sc.reps,rest:sc.rest,
-    serieDark:markDark,serieDarkNote:lastByGroup[s[0]]===i?sd.text:""});
+   items.push({slug:ex.slug,group:s[0],vector:vectorOf(ex).v,sets:sets,reps:sc.reps,rest:sc.rest,
+    serieDark:false,serieDarkNote:"",finisherAdded:false});
+  });
+  /* DARK FINISHER marcado ★ en el último ejercicio seguro de cada músculo.
+     Si el músculo solo trae un Vector A no seguro, se añade su finalizador B/C. */
+  var groupsInDay=[];
+  items.forEach(function(it){if(groupsInDay.indexOf(it.group)<0)groupsInDay.push(it.group)});
+  groupsInDay.forEach(function(g){
+   var mine=items.filter(function(it){return it.group===g});
+   var safeBC=mine.filter(function(it){return it.vector!=="A"&&finisherSafe(exBySlug(it.slug))});
+   var safeAny=mine.filter(function(it){return finisherSafe(exBySlug(it.slug))});
+   var target=safeBC[safeBC.length-1]||safeAny[safeAny.length-1];
+   if(target){
+    target.serieDark=true;
+    target.serieDarkNote=target.vector==="A"
+     ?"Vector A en máquina/polea, seguro para parciales con carga ligera: el DARK FINISHER "+finisherReps+" se hace aquí, tras sus series."
+     :"";
+   }else{
+    var fin=finisherPick(g,null,used);
+    if(fin){
+     used[fin.slug]=true;
+     var lastIdx=items.lastIndexOf(mine[mine.length-1]);
+     items.splice(lastIdx+1,0,{slug:fin.slug,group:g,vector:vectorOf(fin).v,sets:1,
+      reps:finisherReps+" carga ligera",rest:"—",serieDark:true,finisherAdded:true,
+      serieDarkNote:"Finalizador añadido por el Constructor: "+groupById(g).name.toLowerCase()+" solo traía un Vector A en esta sesión, y el finisher vive en un ejercicio seguro."});
+    }else if(mine.length){
+     mine[mine.length-1].serieDarkNote="Sin DARK FINISHER hoy: no hay ejercicio finalizador seguro disponible para "+groupById(g).name.toLowerCase()+" en esta sesión.";
+    }
+   }
   });
   week.push({name:"Día "+(di+1)+" · "+day[0],items:items});
  });
@@ -1963,9 +2033,10 @@ function weekHTML(week,group,level,days){
   day.items.map(function(it){
    var ex=exBySlug(it.slug);
    return '<div class="week-item"><div><a href="#/ejercicio/'+ex.slug+'" style="font-weight:700">'+esc(ex.name)+'</a> '+vectorTag(ex)+
-   (it.serieDark?' <span class="tag red">★ Serie Dark</span>':"")+
+   (it.serieDark?' <span class="tag red">★ DARK FINISHER '+(level==="Principiante"?"30+10":"50+20")+'</span>':"")+
    '<small>'+groupById(it.group).name+' · '+esc(ex.equip)+' · tempo D2: excéntrico 2-3 s + pausa 1 s en estiramiento</small>'+
-   (it.serieDark?'<small style="color:#ffb3ab">Serie Dark al final: parciales en estiramiento 15-20 s tras el fallo técnico.</small>':"")+'</div>'+
+   (it.serieDark?'<small style="color:#ffb3ab">DARK FINISHER '+(level==="Principiante"?"30+10":"50+20")+': tras los ejercicios del músculo, carga ligera, '+(level==="Principiante"?"30":"50")+' repeticiones hasta el fallo técnico y '+(level==="Principiante"?"10":"20")+' parciales en estiramiento, sin soltar.</small>':"")+
+   (it.serieDarkNote?'<small style="color:#ffb3ab">'+esc(it.serieDarkNote)+'</small>':"")+'</div>'+
    '<div style="text-align:right"><strong>'+it.sets+' × '+esc(it.reps)+'</strong><small>descanso '+esc(it.rest)+'</small></div></div>';
   }).join("")+'</div>';
  }).join("");
@@ -1974,7 +2045,7 @@ function weekHTML(week,group,level,days){
  '<li><strong>Semana 1:</strong> aprende la estructura a RIR 2-3 y registra cada serie efectiva.</li>'+
  '<li><strong>Semana 2:</strong> busca +1 repetición por ejercicio con la misma técnica.</li>'+
  '<li><strong>Semana 3:</strong> donde completes el techo del rango en todas las series, sube la carga el incremento mínimo.</li>'+
- '<li><strong>Semana 4:</strong> última serie de cada músculo a RIR 0-1 + Serie Dark en el ejercicio marcado ★.</li>'+
+ '<li><strong>Semana 4:</strong> última serie de cada músculo a RIR 0-1 + DARK FINISHER '+(level==="Principiante"?"30+10":"50+20")+' en el ejercicio marcado ★, una vez por sesión y músculo y contando en el volumen semanal.</li>'+
  '<li><strong>Descarga:</strong> si el rendimiento cae dos sesiones seguidas o al completar 4-6 semanas, reduce el volumen ~40 % durante una semana.</li>'+
  '<li>Tu grupo prioritario ('+groupById(group).name+') queda en torno a '+dose.low+'–'+dose.high+' series semanales orientativas para tu nivel: ajusta con la calculadora D3 y tu recuperación real.</li></ul>'+
  '<div class="notice" style="margin-top:12px">Estructura educativa general del Método 4D, no una prescripción personal. Adapta cargas a tu técnica, tu material y tu recuperación; ante dolor o lesión, detén el ejercicio y consulta a un profesional.</div></div>';
@@ -1983,7 +2054,7 @@ function weekHTML(week,group,level,days){
 function methodHomeHTML(){
  return '<section class="blk"><div class="method-hero"><div class="kicker">DARK MUSCLE METHOD 4D™ · Creado por Alexey</div>'+
  '<h2>El <span>Método</span> 4D</h2>'+
- '<p class="lead">THE FOUR-DIMENSION HYPERTROPHY SYSTEM. El sistema de entrenamiento creado por Alexey para estructurar cada sesión con criterio: tensión con carga máxima y técnica perfecta, ejecución con control total, dosificación exacta y progresión medible. Con su serie firma: la <strong style="color:#fff">Serie Dark</strong>.</p>'+
+ '<p class="lead">THE FOUR-DIMENSION HYPERTROPHY SYSTEM. El sistema de entrenamiento creado por Alexey para estructurar cada sesión con criterio: tensión con carga máxima y técnica perfecta, ejecución con control total, dosificación exacta y progresión medible. Con su protocolo estrella: el <strong style="color:#fff">DARK FINISHER 50+20</strong>. Y todo gratuito.</p>'+
  '<div class="dim-grid" style="margin:22px 0">'+METHOD_DIMS.map(function(d){
   return '<a class="dim-card" href="#/metodo"><div class="dcode">'+d.code+'</div><h3>'+d.name+'</h3><p><strong style="color:#fff">'+d.tag+'.</strong> '+esc(d.que.split(".")[0])+'.</p></a>';
  }).join("")+'</div>'+
@@ -1994,12 +2065,240 @@ function methodHomeHTML(){
 function bindGotoTool(root){
  root.querySelectorAll("[data-goto-tool]").forEach(function(b){b.onclick=function(){TOOL=b.getAttribute("data-goto-tool");location.hash="#/herramientas";if(location.hash==="#/herramientas")route()}});
 }
+/* ============ Funciones virales del Método 4D (gratuitas) ============ */
+var FIN_GEN={group:"cuadriceps",level:"Intermedio",done:false};
+function finisherProtocolHTML(group,level){
+ var g=groupById(group),f=finisherPick(group);
+ var reps=level==="Principiante"?"30+10":"50+20";
+ var n1=level==="Principiante"?30:50,n2=level==="Principiante"?10:20;
+ if(!f)return '<div class="notice">Elige otro grupo muscular para generar tu finisher.</div>';
+ return '<div style="display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-top:16px">'+
+ '<div><div class="fin-big">'+n1+'<span>+'+n2+'</span></div><p style="color:var(--mut);margin:2px 0 0">DARK FINISHER · '+g.name+' · '+level+'</p></div>'+
+ '<div style="flex:1;min-width:260px"><p style="font-size:18px"><strong style="color:#fff">Tu finalizador:</strong> <a href="#/ejercicio/'+f.slug+'" style="text-decoration:underline;font-weight:700">'+esc(f.name)+'</a> <span class="tag red">Vector '+vectorOf(f).v+'</span> <span class="tag">'+esc(f.equip)+'</span></p>'+
+ '<ol class="steps" style="margin-top:10px">'+
+ '<li>Termina los ejercicios de '+g.name.toLowerCase()+' con el protocolo 4D.</li>'+
+ '<li>En '+esc(f.name.toLowerCase())+', carga ligera y técnica idéntica en cada repetición.</li>'+
+ '<li><strong>'+n1+' repeticiones seguidas</strong> hasta el fallo técnico, tempo D2.</li>'+
+ '<li>Sin soltar, <strong>'+n2+' '+(FINISHER_PARTIAL[f.pattern]||"parciales en la posición de estiramiento")+'</strong>.</li>'+
+ '<li>1 vez por sesión y músculo, contando en tu volumen semanal. Si la postura se rompe o hay dolor articular, paras.</li></ol></div></div>';
+}
+function finisherGenHTML(){
+ return '<section class="blk">'+secHead('Generador <span>DARK FINISHER</span>','Elige músculo y nivel y genera tu finisher de hoy, con su ejercicio finalizador y el paso a paso. Gratis, como todo el método.')+
+ '<div class="card"><div class="formgrid"><div><label class="fl">Grupo muscular</label>'+groupSelect("fg-group",FIN_GEN.group)+'</div>'+
+ '<div><label class="fl">Tu nivel</label><select id="fg-level">'+["Principiante","Intermedio","Avanzado"].map(function(l){return '<option'+(FIN_GEN.level===l?" selected":"")+'>'+l+'</option>'}).join("")+'</select></div>'+
+ '<div style="align-self:end"><button class="btn" id="fg-go" style="width:100%">Generar mi finisher</button></div></div>'+
+ '<div id="fg-out"></div>'+
+ '<p style="display:flex;gap:9px;flex-wrap:wrap;margin-top:18px"><button class="btn" id="fg-done">★ Lo he completado: tarjeta para Stories</button>'+
+ '<button class="btn ghost" id="fg-copy">Copiar mi finisher</button></p></div></section>';
+}
+function bindFinisherGen(){
+ var out=document.getElementById("fg-out");if(!out)return;
+ function render(){
+  FIN_GEN.group=document.getElementById("fg-group").value;
+  FIN_GEN.level=document.getElementById("fg-level").value;
+  out.innerHTML=finisherProtocolHTML(FIN_GEN.group,FIN_GEN.level);
+ }
+ document.getElementById("fg-go").onclick=render;
+ document.getElementById("fg-group").onchange=render;
+ document.getElementById("fg-level").onchange=render;
+ document.getElementById("fg-copy").onclick=function(){
+  var g=groupById(FIN_GEN.group),f=finisherPick(FIN_GEN.group);
+  var reps=FIN_GEN.level==="Principiante"?"30+10":"50+20";
+  copyText("★ DARK FINISHER "+reps+" · "+g.name+"\nFinalizador: "+f.name+"\nTras los ejercicios del músculo, carga ligera: "+reps.split("+")[0]+" repeticiones hasta el fallo técnico y "+reps.split("+")[1]+" parciales en estiramiento, sin soltar.\nDARK MUSCLE METHOD 4D™ · UNDERSTAND THE MOVEMENT. MASTER THE MUSCLE.");
+ };
+ document.getElementById("fg-done").onclick=function(){
+  var g=groupById(FIN_GEN.group),f=finisherPick(FIN_GEN.group);
+  var reps=FIN_GEN.level==="Principiante"?"30+10":"50+20";
+  var sd=semanaDarkState();
+  if(sd.active&&!sd.doneToday){markSemanaDarkToday();toast("Finisher completado y día marcado en tu Semana Dark")}
+  addXP(15,"DARK FINISHER "+reps+" completado");
+  shareCard("DARK FINISHER "+reps+" completado",
+   ["★ "+g.name.toUpperCase()+" · "+FIN_GEN.level.toUpperCase(),
+    f.name.slice(0,44),
+    reps.split("+")[0]+" repeticiones al fallo técnico",
+    "+ "+reps.split("+")[1]+" parciales en estiramiento",
+    "DARK MUSCLE METHOD 4D™"],
+   "dark-finisher-"+FIN_GEN.group+".png",true);
+  var box=document.getElementById("sd-box");if(box)box.innerHTML=semanaDarkHTML();
+  bindSemanaDark();
+ };
+ render();
+}
+function sdDateKey(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function semanaDarkState(){
+ var sd=(S.challenges&&S.challenges.semanaDark)||null;
+ var today=new Date(),todayKey=sdDateKey(today);
+ if(!sd||!sd.start)return{active:false,streak:0,doneToday:false,days:[]};
+ var start=new Date(sd.start+"T12:00:00"),days=[],doneCount=0;
+ for(var i=0;i<7;i++){
+  var d=new Date(start);d.setDate(start.getDate()+i);
+  var k=sdDateKey(d),done=!!(sd.done&&sd.done[k]);
+  if(done)doneCount++;
+  days.push({n:i+1,key:k,date:d,done:done,isToday:k===todayKey,past:k<todayKey});
+ }
+ var streak=0,cur=new Date(today);
+ if(!(sd.done&&sd.done[todayKey]))cur.setDate(cur.getDate()-1);
+ while(sd.done&&sd.done[sdDateKey(cur)]){streak++;cur.setDate(cur.getDate()-1)}
+ return{active:true,start:sd.start,days:days,doneCount:doneCount,streak:streak,
+  doneToday:!!(sd.done&&sd.done[todayKey]),finished:doneCount>=7||todayKey>days[6].key};
+}
+function markSemanaDarkToday(){
+ if(!S.challenges)S.challenges={};
+ if(!S.challenges.semanaDark)S.challenges.semanaDark={start:sdDateKey(new Date()),done:{}};
+ S.challenges.semanaDark.done[sdDateKey(new Date())]=true;
+ saveState(true);
+}
+function semanaDarkHTML(){
+ var sd=semanaDarkState();
+ var head='<div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between">'+
+ '<div><div class="sd-streak">'+sd.streak+' <span>'+(sd.streak===1?"día":"días")+' de racha</span></div>'+
+ '<p style="color:var(--mut);margin:4px 0 0">Reto gratuito de 7 días: cierra cada día con tu DARK FINISHER y marca el día. Tu racha se guarda en tu cuenta de este navegador.</p></div>'+
+ (sd.active
+  ?'<div style="display:flex;gap:9px;flex-wrap:wrap">'+(sd.doneToday?'<span class="tag red" style="align-self:center">★ Hoy completado</span>':'<button class="btn" id="sd-mark">Marcar el finisher de hoy</button>')+
+   '<button class="btn ghost" id="sd-card">Tarjeta de mi racha</button><button class="btn ghost" id="sd-restart">Reiniciar reto</button></div>'
+  :'<button class="btn" id="sd-start">Empezar mi Semana Dark</button>')+'</div>';
+ if(!sd.active)return head+'<div class="sd-days">'+[1,2,3,4,5,6,7].map(function(n){return '<div class="sd-day"><b>Día '+n+'</b><small>50+20</small></div>'}).join("")+'</div>';
+ var dayNames=["dom","lun","mar","mié","jue","vie","sáb"];
+ return head+'<div class="sd-days">'+sd.days.map(function(d){
+  return '<div class="sd-day'+(d.done?" done":"")+(d.isToday?" today":"")+'"><b>'+(d.done?"★":"Día "+d.n)+'</b><small>'+dayNames[d.date.getDay()]+" "+d.date.getDate()+'/'+(d.date.getMonth()+1)+(d.isToday?" · hoy":"")+'</small></div>';
+ }).join("")+'</div>'+
+ (sd.doneCount>=7?'<div class="notice red"><strong>Semana Dark completada: 7 de 7.</strong> Comparte tu tarjeta y empieza otra cuando quieras: la constancia es el método.</div>'
+  :'<p style="color:var(--mut)">Llevas <strong style="color:#fff">'+sd.doneCount+' de 7</strong> días. Genera el finisher de hoy arriba, complétalo y marca el día.</p>');
+}
+function bindSemanaDark(){
+ var start=document.getElementById("sd-start"),mark=document.getElementById("sd-mark"),
+     card=document.getElementById("sd-card"),restart=document.getElementById("sd-restart");
+ function refresh(){var box=document.getElementById("sd-box");if(box){box.innerHTML=semanaDarkHTML();bindSemanaDark()}}
+ if(start)start.onclick=function(){
+  if(!S.challenges)S.challenges={};
+  S.challenges.semanaDark={start:sdDateKey(new Date()),done:{}};
+  saveState(true);toast("Semana Dark empezada. Hoy toca tu primer DARK FINISHER.");refresh();
+ };
+ if(mark)mark.onclick=function(){markSemanaDarkToday();addXP(15,"Día de Semana Dark");refresh()};
+ if(restart)restart.onclick=function(){
+  if(!S.challenges)S.challenges={};
+  S.challenges.semanaDark={start:sdDateKey(new Date()),done:{}};
+  saveState(true);toast("Semana Dark reiniciada: día 1, hoy.");refresh();
+ };
+ if(card)card.onclick=function(){
+  var sd=semanaDarkState();
+  shareCard("Semana Dark · "+sd.doneCount+" de 7",
+   ["★ RETO DARK MUSCLE METHOD 4D™",
+    sd.streak+(sd.streak===1?" día":" días")+" de racha",
+    "DARK FINISHER 50+20 cada día",
+    "UNDERSTAND THE MOVEMENT.",
+    "MASTER THE MUSCLE."],
+   "semana-dark.png",true);
+ };
+}
+var DIM_TEST=[
+ {q:"¿Cómo eliges la carga de tu serie principal?",opts:[
+  ["La que me deja la técnica perfecta y la última serie cerca del fallo","d1",0],
+  ["La de siempre, más o menos, según el día","d1",2],
+  ["La máxima que pueda mover, aunque la técnica cambie","d1",2],
+  ["Muy ligera, para no cansarme","d1",1]]},
+ {q:"¿Cómo ejecutas cada repetición?",opts:[
+  ["Excéntrico controlado, pausa en estiramiento y concéntrico potente","d2",0],
+  ["Rápido, aprovechando el rebote abajo","d2",2],
+  ["Sin pensar en el tempo: subo y bajo","d2",2],
+  ["Controlado al principio, con impulso cuando llega la fatiga","d2",1]]},
+ {q:"¿Cuántas series semanales haces por músculo?",opts:[
+  ["Las que marca mi nivel y mi recuperación, con la calculadora D3","d3",0],
+  ["Todas las que puedo, hasta no poder más","d3",2],
+  ["Copio el volumen de un culturista avanzado","d3",2],
+  ["No lo sé: entreno hasta cansarme","d3",1]]},
+ {q:"¿Cómo progresas de una semana a otra?",opts:[
+  ["Registro todo y aplico doble progresión: primero repeticiones, después carga","d4",0],
+  ["Cambio de rutina cada dos semanas para no aburrirme","d4",2],
+  ["Subo kilos aunque acorte el recorrido","d4",2],
+  ["Repito lo mismo desde hace meses","d4",1]]},
+ {q:"¿Cómo cierras el trabajo de cada músculo?",opts:[
+  ["Con el DARK FINISHER 50+20 en un ejercicio seguro","d3",0],
+  ["Con unas series extra hasta destruirme, sin contarlas","d3",2],
+  ["Termino y me voy: el cierre no importa","d3",1],
+  ["Con parciales en el peso muerto pesado","d3",2]]},
+ {q:"¿Qué pasa cuando la técnica se rompe a mitad de serie?",opts:[
+  ["La serie termina ahí: ese es mi fallo técnico","d2",0],
+  ["Sigo con balanceo hasta completar las repeticiones","d2",2],
+  ["Acorto el recorrido para llegar al número","d2",2],
+  ["Bajo el peso a la mitad y sigo sin parar","d2",1]]},
+ {q:"¿Cómo sabes si estás progresando?",opts:[
+  ["Comparo mi registro: más repeticiones o más carga con la misma técnica","d4",0],
+  ["Por las agujetas del día siguiente","d4",2],
+  ["Por lo destruido que salgo del gimnasio","d4",2],
+  ["No lo mido: entreno y ya","d4",1]]},
+ {q:"¿Cómo preparas tu serie pesada?",opts:[
+  ["1-2 series de aproximación progresivas sin fatigarme","d1",0],
+  ["Directo a la serie pesada, en frío","d1",2],
+  ["Muchas series ligeras hasta cansarme antes de empezar","d1",1],
+  ["Una serie al fallo para calentar","d1",2]]}];
+var DIM_RESULT={
+ d1:{title:"Te falta D1 · TENSION",text:"Tu palanca es la carga con criterio: aproximación progresiva y series efectivas con la carga máxima que permita técnica perfecta, la última cerca del fallo técnico. Empieza hoy en tu ejercicio principal: 2 series de aproximación y una última a RIR 1, registrada."},
+ d2:{title:"Te falta D2 · EXECUTION",text:"Tu palanca es la ejecución: excéntrico de 2-3 segundos, pausa de 1 segundo en estiramiento y concéntrico potente. Si la técnica se rompe, la serie termina. Prueba hoy una serie en polea con tempo 3-1-potente y siente el músculo con menos carga."},
+ d3:{title:"Te falta D3 · DOSAGE",text:"Tu palanca es la dosis: esquema por tipo de ejercicio, volumen semanal según tu nivel con la calculadora D3 y el DARK FINISHER 50+20 como cierre contando en ese volumen. Genera tu finisher arriba y calcula tu dosis esta semana."},
+ d4:{title:"Te falta D4 · ADAPTATION",text:"Tu palanca es la progresión medible: registro de cada sesión y doble progresión, primero repeticiones y después carga, con descarga cuando el rendimiento cae dos sesiones seguidas. Elige tu ejercicio principal y busca esta semana una repetición más con la misma técnica."}};
+var DIM_ANSWERS={};
+function dimTestHTML(){
+ return '<section class="blk">'+secHead('Test: ¿qué dimensión <span>te falta</span>?','8 preguntas rápidas sobre cómo entrenas. Tu resultado te dice qué dimensión del Método 4D es tu palanca de progreso, con tarjeta para compartir.')+
+ '<div class="card"><div id="dt-body">'+
+ DIM_TEST.map(function(item,i){
+  return '<div style="margin-bottom:20px"><p style="font-weight:700;color:#fff;font-size:18px">'+(i+1)+'. '+esc(item.q)+'</p>'+
+  item.opts.map(function(o,j){return '<button class="test-opt" data-dt="'+i+':'+j+'">'+esc(o[0])+'</button>'}).join("")+'</div>';
+ }).join("")+
+ '<p style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn" id="dt-go">Ver mi resultado</button>'+
+ '<button class="btn ghost" id="dt-card" style="display:none">Tarjeta de mi resultado</button></p>'+
+ '<div id="dt-out" style="margin-top:16px"></div></div></div></section>';
+}
+function bindDimTest(){
+ var body=document.getElementById("dt-body");if(!body)return;
+ var lastResult=null;
+ body.querySelectorAll("[data-dt]").forEach(function(b){
+  b.onclick=function(){
+   var p=b.getAttribute("data-dt").split(":"),qi=+p[0];
+   DIM_ANSWERS[qi]=+p[1];
+   body.querySelectorAll("[data-dt]").forEach(function(x){
+    if(+x.getAttribute("data-dt").split(":")[0]===qi)x.classList.toggle("on",x===b);
+   });
+  };
+ });
+ document.getElementById("dt-go").onclick=function(){
+  var out=document.getElementById("dt-out");
+  if(Object.keys(DIM_ANSWERS).length<DIM_TEST.length){
+   out.innerHTML='<div class="notice">Responde las 8 preguntas y tu dimensión aparece aquí. Te faltan '+(DIM_TEST.length-Object.keys(DIM_ANSWERS).length)+'.</div>';
+   return;
+  }
+  var score={d1:0,d2:0,d3:0,d4:0};
+  DIM_TEST.forEach(function(item,i){var o=item.opts[DIM_ANSWERS[i]];score[o[1]]+=o[2]});
+  var worst="d1";["d2","d3","d4"].forEach(function(k){if(score[k]>score[worst])worst=k});
+  var dim=METHOD_DIMS.filter(function(d){return d.id===worst})[0];
+  lastResult={dim:dim,score:score};
+  var total=score.d1+score.d2+score.d3+score.d4;
+  out.innerHTML='<div class="notice red"><strong style="font-size:20px">'+esc(DIM_RESULT[worst].title)+'</strong><br>'+esc(DIM_RESULT[worst].text)+
+  (total===0?'<br><strong>Y ojo:</strong> has clavado las 8 respuestas del método. Tu siguiente paso es el Constructor 4D y la Semana Dark.':'')+
+  '</div><p style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px"><button class="btn" data-goto-tool="constructor">Crear mi semana 4D</button>'+
+  '<button class="btn ghost" data-goto-tool="dosage">Calcular mi dosis D3</button></p>';
+  bindGotoTool(out);
+  document.getElementById("dt-card").style.display="";
+  addXP(10,"Test de dimensión completado");
+ };
+ document.getElementById("dt-card").onclick=function(){
+  if(!lastResult)return;
+  var d=lastResult.dim;
+  shareCard(DIM_RESULT[d.id].title,
+   ["DARK MUSCLE METHOD 4D™",
+    d.code+" "+d.name+" · "+d.tag,
+    "D1 Tension · D2 Execution",
+    "D3 Dosage · D4 Adaptation",
+    "¿Qué dimensión te falta a ti?"],
+   "mi-dimension-4d.png",true);
+ };
+}
 function viewMethod(){
  var h='<div class="wrap"><div class="crumbs"><a href="#/">Inicio</a> / El Método</div>';
  h+='<div class="method-hero"><div class="kicker">DARK MUSCLE METHOD 4D™ · THE FOUR-DIMENSION HYPERTROPHY SYSTEM</div>'+
  '<h2>Entrena con <span>sistema</span>.<br>Progresa con <span>datos</span>.</h2>'+
  '<p class="lead"><strong style="color:#fff">Creado por Alexey — DARK MUSCLE.</strong> Culturista y estudiante de TSAF (formación en curso), Alexey creó el Método 4D para responder a una pregunta simple: ¿qué tiene que pasar en cada serie para que el entrenamiento se convierta en progreso medible? Su respuesta son cuatro dimensiones que se aplican igual en cada ejercicio, más un protocolo para elegirlos y una serie firma para cerrar cada músculo.</p>'+
- '<p class="lead" style="font-size:16px;color:#d6d6de">Filosofía del método: la carga es una herramienta, no el objetivo. El objetivo es aplicar tensión al músculo correcto, con una ejecución que puedas repetir idéntica, en la dosis que puedas recuperar, progresando semana a semana con registro. Sin atajos, sin humo y sin promesas: criterio, constancia y progresión medible.</p>'+
+ '<p class="lead" style="font-size:16px;color:#d6d6de">Filosofía del método: la carga es una herramienta, no el objetivo. El objetivo es aplicar tensión al músculo correcto, con una ejecución que puedas repetir idéntica, en la dosis que puedas recuperar, progresando semana a semana con registro. Criterio, constancia y progresión medible. Y el método completo, gratuito para todo el mundo.</p>'+
  '<p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" data-goto-tool="constructor">Crear mi semana con el Constructor 4D</button>'+
  '<button class="btn ghost" data-goto-tool="dosage">Calcular mi dosis D3</button>'+
  '<button class="btn ghost" id="m-card-system">Tarjeta del método</button></p></div>';
@@ -2022,15 +2321,32 @@ function viewMethod(){
  '<li><strong>D1 · Series efectivas:</strong> carga máxima que permita técnica perfecta. La última serie, cerca del fallo técnico (RIR 0-2 según nivel y ejercicio).</li>'+
  '<li><strong>D2 · Cada repetición:</strong> excéntrico de 2-3 segundos, pausa de 1 segundo en la posición de estiramiento, concéntrico potente sin impulso. Recorrido completo y trayectoria constante. Si la técnica se rompe, la serie termina.</li>'+
  '<li><strong>D3 · Esquema:</strong> compuestos 3-4 series efectivas de 5-10 repeticiones (descanso 2-3 min); aislamiento 2-3 series de 10-20 (descanso 60-90 s). Volumen semanal por músculo según tu nivel, con la calculadora D3.</li>'+
- '<li><strong>Serie Dark:</strong> solo en la última serie del último ejercicio de cada músculo (ver abajo).</li>'+
+ '<li><strong>DARK FINISHER 50+20 (protocolo estrella de D3):</strong> tras terminar los ejercicios del músculo, carga ligera, 50 repeticiones seguidas hasta el fallo técnico y 20 parciales en estiramiento sin soltar. Una vez por sesión y músculo, contando en el volumen semanal (ver abajo).</li>'+
  '<li><strong>D4 · Registro y progresión:</strong> anota carga, repeticiones y RIR. Doble progresión: primero el techo de repeticiones en todas las series, después el incremento mínimo de carga. Descarga si el rendimiento cae dos sesiones seguidas o cada 4-6 semanas.</li>'+
  '</ol></div></section>';
- h+='<section class="blk"><div class="method-hero"><div class="kicker">La serie firma del método</div>'+
- '<h2 style="font-size:clamp(36px,5.5vw,60px)">Serie <span>Dark</span></h2>'+
- '<p class="lead">Al llegar al fallo técnico en la última serie del último ejercicio de cada músculo, sin soltar el implemento, añades repeticiones parciales en la posición de estiramiento durante 15-20 segundos. Si el ejercicio no admite parciales seguras, mantienes la posición de estiramiento ese mismo tiempo.</p>'+
- '<p style="color:#e6e6ee;max-width:780px">Es el sello del Método 4D: cerrar cada músculo acumulando trabajo donde está más alargado, con la técnica ya auditada por D2. <strong style="color:#fff">Matiz honesto:</strong> el trabajo en posición de estiramiento es una línea con evidencia emergente y prometedora, no una garantía de resultados. Y nunca se aplica donde sea inseguro —peso muerto pesado, sentadilla con barra sin asegurador—: cada ficha indica si admite Serie Dark y cómo hacerla en ese movimiento concreto, o la alternativa segura.</p>'+
- '<p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="btn" href="#/ejercicio/curl-bayesian-en-polea">Verla en una ficha: Curl Bayesian</a>'+
- '<a class="btn ghost" href="#/ejercicio/peso-muerto-convencional">Dónde NO se aplica: Peso muerto</a></p></div></section>';
+ h+='<section class="blk"><div class="method-hero"><div class="kicker">Protocolo estrella de D3 · La serie firma del método</div>'+
+ '<h2 style="font-size:clamp(38px,6vw,66px)">DARK FINISHER <span>50+20</span></h2>'+
+ '<p class="lead">El remate creado por Alexey (la Serie Dark): después de terminar los ejercicios de un músculo, con una carga ligera haces <strong style="color:#fff">50 repeticiones seguidas hasta el fallo técnico</strong> y, sin soltar, añades <strong style="color:#fff">20 repeticiones parciales en la posición de estiramiento</strong>. Su ejemplo: cuádriceps, en extensión de cuádriceps en máquina, «hasta acabar llorando».</p>'+
+ '<div class="grid g2" style="margin-top:20px"><div class="card" style="background:rgba(0,0,0,.35)"><h3>Paso a paso</h3><ol class="steps">'+
+ '<li>Termina primero todos los ejercicios del músculo con el protocolo 4D (D1-D3).</li>'+
+ '<li>Elige un ejercicio finalizador seguro: máquina, polea o aislamiento estable.</li>'+
+ '<li>Baja la carga a ligera: una con la que puedas encadenar repeticiones con técnica idéntica, sin balanceo.</li>'+
+ '<li><strong>50 repeticiones seguidas</strong> con tempo D2 hasta el fallo técnico: la última repetición completa que tu técnica permite.</li>'+
+ '<li>Sin soltar el implemento, <strong>20 parciales</strong> en la posición de estiramiento, en el primer tercio del recorrido.</li>'+
+ '<li>Registra ejercicio y carga (D4): la próxima sesión, misma carga y técnica más limpia, o un escalón más.</li></ol></div>'+
+ '<div class="card" style="background:rgba(0,0,0,.35)"><h3>Dosificación y seguridad</h3><ul class="tight">'+
+ '<li><strong>1 vez por sesión y músculo</strong>, como cierre. Cuenta dentro del volumen semanal del músculo: forma parte de tu dosis D3, no se suma por encima sin control.</li>'+
+ '<li><strong>Nivel intermedio-avanzado.</strong> Si estás empezando, versión escalada <strong>30+10</strong> hasta dominar la técnica del ejercicio finalizador.</li>'+
+ '<li>Solo en <strong>máquinas, poleas y aislamientos estables</strong> donde puedas fallar sin riesgo. Nunca en compuestos pesados con barra libre ni en peso muerto.</li>'+
+ '<li>La técnica manda: si la postura se rompe, paras. Ante <strong>dolor articular</strong>, paras y revisas el ejercicio.</li>'+
+ '<li>Es el remate firma del sistema para acumular trabajo cerca del fallo con carga ligera: estructura y constancia, semana a semana.</li></ul>'+
+ '<p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="btn" href="#/ejercicio/extension-de-cuadriceps-en-maquina">Verlo en una ficha: Extensión de cuádriceps</a>'+
+ '<a class="btn ghost" href="#/ejercicio/peso-muerto-convencional">Dónde no se aplica: Peso muerto</a></p></div></div>'+
+ '<h3 style="margin:24px 0 6px;font-size:30px">Variantes por <span style="color:var(--red2)">grupo muscular</span></h3>'+
+ '<p style="color:#d6d6de;max-width:780px">El ejercicio finalizador recomendado de cada músculo, con su parcial en estiramiento. Genera el tuyo abajo con tu nivel.</p>'+
+ '<div class="grid g3" style="margin-top:14px">'+GROUPS.map(function(g){var f=finisherPick(g.id);
+  return f?'<div class="card" style="background:rgba(0,0,0,.35)"><span class="tag red">'+g.name+'</span><h3 style="margin-top:9px"><a href="#/ejercicio/'+f.slug+'">'+esc(f.name)+'</a></h3><p>50 ligeras al fallo técnico + 20 '+(FINISHER_PARTIAL[f.pattern]||"parciales en estiramiento")+'.</p></div>':""}).join("")+'</div>'+
+ '</div></section>';
  h+='<section class="blk">'+secHead('Vector <span>Protocol</span>','Cómo elegir los ejercicios de cada sesión: un ancla mecánica, un ejercicio de rango y una variante de progresión por músculo. Orden de ejecución: A → B → C.');
  h+='<div class="vec-grid">'+VECTORS.map(function(v){
   return '<div class="vec-card"><div class="vcode">'+v.id+'</div><h3>'+v.name+'</h3><p style="color:var(--red2);font-weight:700">'+v.tag+'</p>'+
@@ -2041,7 +2357,7 @@ function viewMethod(){
  var ejemplo=[["press-banca-con-barra","A","2 aproximación + 4 × 5-8","2-3 min"],
   ["aperturas-en-polea-alta","B","3 × 10-15","90 s"],
   ["press-inclinado-con-mancuernas","B","3 × 8-12","90 s-2 min"],
-  ["pec-deck-contractora","C","2-3 × 12-20 + ★ Serie Dark","60-90 s"]];
+  ["pec-deck-contractora","C","2-3 × 12-20 + ★ DARK FINISHER 50+20","60-90 s"]];
  h+='<section class="blk">'+secHead('Ejemplo: sesión de <span>pecho</span> con el Método 4D','Así se ve el protocolo completo aplicado a un músculo, ejercicio a ejercicio. Tempo D2 en todo: excéntrico 2-3 s, pausa 1 s en estiramiento, concéntrico potente.');
  h+='<div class="card">'+ejemplo.map(function(x,i){
   var e=exBySlug(x[0]);
@@ -2049,36 +2365,24 @@ function viewMethod(){
   '<small>'+esc(schemeFor(e).approach)+' · última serie a '+esc(schemeFor(e).rir)+'</small></div>'+
   '<div style="text-align:right"><strong>'+x[2]+'</strong><small>descanso '+x[3]+'</small></div></div>';
  }).join("")+
- '<p style="margin-top:12px">Cierre con <strong style="color:#fff">Serie Dark</strong> en el pec deck: al fallo técnico, parciales en la posición abierta durante 15-20 segundos sin soltar las manillas. Registro D4: anota carga y repeticiones de cada serie efectiva; la semana que viene, una repetición más o el incremento mínimo de carga.</p></div></section>';
- h+='<section class="blk">'+secHead('Adaptación por <span>nivel</span>','El protocolo es el mismo; cambia la dosis, la cercanía al fallo y el uso de la Serie Dark.');
+ '<p style="margin-top:12px">Cierre con el <strong style="color:#fff">DARK FINISHER 50+20</strong> en el pec deck: tras las series, carga ligera, 50 repeticiones seguidas hasta el fallo técnico y, sin soltar las manillas, 20 parciales en la posición abierta. Registro D4: anota carga y repeticiones de cada serie efectiva; la semana que viene, una repetición más o el incremento mínimo de carga.</p></div></section>';
+ h+='<section class="blk">'+secHead('Adaptación por <span>nivel</span>','El protocolo es el mismo; cambia la dosis, la cercanía al fallo y la versión del DARK FINISHER.');
  h+='<div class="grid g3">'+
- '<div class="card"><h3>Principiante</h3><p>Última serie a RIR 2-3: primero técnica perfecta, después intensidad. Volumen en la parte baja del rango D3. Serie Dark solo en aislamiento seguro en máquina o polea, y solo cuando la técnica sea estable. Prioridad: aprender el gesto y crear el hábito de registrar.</p></div>'+
- '<div class="card"><h3>Intermedio</h3><p>Última serie a RIR 1-2 en compuestos y RIR 0-1 en aislamiento. Volumen en la zona media de D3. Serie Dark en el último ejercicio de cada músculo, 1-2 veces por semana por grupo. Doble progresión estricta con registro.</p></div>'+
- '<div class="card"><h3>Avanzado</h3><p>Última serie a RIR 0-1 donde sea seguro. Volumen en la parte alta de D3 solo si la recuperación lo sostiene. Serie Dark sistemática y descargas programadas cada 4-6 semanas. Vector C como herramienta cuando el principal se estanca.</p></div>'+
+ '<div class="card"><h3>Principiante</h3><p>Última serie a RIR 2-3: primero técnica perfecta, después intensidad. Volumen en la parte baja del rango D3. DARK FINISHER en su versión escalada 30+10, solo en aislamiento seguro en máquina o polea y cuando la técnica sea estable. Prioridad: aprender el gesto y crear el hábito de registrar.</p></div>'+
+ '<div class="card"><h3>Intermedio</h3><p>Última serie a RIR 1-2 en compuestos y RIR 0-1 en aislamiento. Volumen en la zona media de D3. DARK FINISHER 50+20 como cierre de cada músculo, 1 vez por sesión y músculo, contando en el volumen semanal. Doble progresión estricta con registro.</p></div>'+
+ '<div class="card"><h3>Avanzado</h3><p>Última serie a RIR 0-1 donde sea seguro. Volumen en la parte alta de D3 solo si la recuperación lo sostiene. DARK FINISHER 50+20 sistemático como cierre de cada músculo y descargas programadas cada 4-6 semanas. Vector C como herramienta cuando el principal se estanca.</p></div>'+
  '</div></section>';
- h+='<section class="blk">'+secHead('Errores que el método <span>corrige</span>','');
- h+='<div class="grid g2">'+
- [["Entrenar sin sistema","Cada sesión distinta, sin registro ni progresión: mucho esfuerzo, ningún dato. El 4D fija protocolo, dosis y progresión para que cada semana sepas si avanzas."],
-  ["Confundir fatiga con estímulo","Acabar destruido no equivale a haber cargado el músculo objetivo. D1 y D2 separan tensión útil de cansancio inútil."],
-  ["Copiar el volumen de otro","La dosis de un avanzado frena a un principiante. D3 calcula tu volumen por nivel, frecuencia y recuperación."],
-  ["Progresar rompiendo la técnica","Subir kilos acortando el recorrido es cambiar de ejercicio. D4 exige primero repeticiones con técnica perfecta, después carga."]]
- .map(function(x){return '<div class="card"><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join("")+'</div></section>';
- h+='<section class="blk">'+secHead('Preguntas <span>frecuentes</span>','');
- h+='<div class="grid g2">'+
- [["¿En qué se diferencia de entrenar sin sistema?","En que cada decisión tiene un porqué y un registro: qué carga (D1), cómo ejecutarla (D2), cuánto volumen (D3), cómo progresar (D4), qué ejercicios elegir (Vector Protocol) y cómo cerrar cada músculo (Serie Dark). Sin sistema dependes de la motivación del día; con sistema, del proceso."],
-  ["¿Cuánto descanso entre series?","Compuestos principales: 2-3 minutos, para repetir el rendimiento con técnica perfecta. Aislamiento: 60-90 segundos. Descansar poco en un básico pesado no es intensidad: es perder repeticiones de calidad."],
-  ["¿Qué hago si no progreso?","Revisa en orden: ¿registras y aplicas doble progresión (D4)? ¿Duermes y comes suficiente para la dosis que haces (D3)? ¿La técnica es idéntica semana a semana (D2)? Si todo eso está bien y llevas 3 semanas estancado, descarga una semana o cambia el ejercicio estancado por su Vector C."],
-  ["¿La Serie Dark es para todo el mundo?","No: es para quien ya domina la técnica del ejercicio. Principiantes, solo en aislamiento seguro; nunca en bisagras pesadas ni sentadilla con barra sin asegurador. Cada ficha de la biblioteca indica si el ejercicio la admite y cómo hacerla."],
-  ["¿Necesito entrenar 6 días?","No. El Constructor 4D genera tu semana con 2-6 días aplicando el mismo protocolo: lo que manda es la dosis semanal recuperable y la constancia, no el número de días."],
-  ["¿Sustituye a un entrenador o a un profesional sanitario?","No. Es un sistema educativo general creado por Alexey, estudiante de TSAF en formación. No es asesoría personal, ni dieta, ni consejo médico. Ante dolor, lesión o patología, consulta a un profesional titulado."]]
- .map(function(x){return '<div class="card"><h3 style="text-transform:none;font-family:Barlow,sans-serif;font-size:20px">'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join("")+'</div></section>';
- h+='<section class="blk"><div class="card"><h4>Base y <span>honestidad</span></h4>'+
- '<p>El Método 4D organiza principios bien establecidos del entrenamiento de fuerza e hipertrofia —tensión mecánica como motor principal (Schoenfeld, 2010), relación dosis-respuesta del volumen semanal con rendimientos decrecientes (Schoenfeld, Ogborn y Krieger, 2017) y sobrecarga progresiva con variación planificada (ACSM, 2009)— en un protocolo propio, ejecutable y medible. La Serie Dark se apoya en la línea emergente de trabajo en posición de estiramiento, presentada como tal: prometedora, no garantizada. Ningún método puede prometer resultados: lo que el 4D promete es estructura, criterio y datos para progresar con constancia.</p>'+
+ h+='<section class="blk"><div class="card"><h4>Base <span>científica</span></h4>'+
+ '<p>El Método 4D organiza principios bien establecidos del entrenamiento de fuerza e hipertrofia —tensión mecánica como motor principal (Schoenfeld, 2010), relación dosis-respuesta del volumen semanal con rendimientos decrecientes (Schoenfeld, Ogborn y Krieger, 2017) y sobrecarga progresiva con variación planificada (ACSM, 2009)— en un protocolo propio, ejecutable y medible. El DARK FINISHER 50+20 es el protocolo estrella de Alexey dentro de D3: su forma de cerrar cada músculo acumulando trabajo cerca del fallo con carga ligera y parciales en estiramiento. Lo que el 4D te da es estructura, criterio y datos para progresar con constancia.</p>'+
  '<p style="margin-top:10px;font-size:14.5px;color:var(--mut)">Referencias: '+esc(REFS.hipertrofia)+' '+esc(REFS.volumen)+' '+esc(REFS.acsm)+'</p></div></section>';
+ h+=finisherGenHTML();
+ h+='<section class="blk">'+secHead('Reto gratuito: <span>Semana Dark</span>','7 días, un DARK FINISHER al día y tu racha en marcha.')+'<div class="card" id="sd-box">'+semanaDarkHTML()+'</div></section>';
+ h+=dimTestHTML();
  h+='<section class="blk">'+founderHTML()+'</section></div>';
  setTimeout(function(){
   bindGotoTool(document.getElementById("app"));bindCards(document.getElementById("app"));
-  document.getElementById("m-card-system").onclick=function(){shareCard("Método 4D",["DARK MUSCLE METHOD 4D™","D1 Tension · D2 Execution","D3 Dosage · D4 Adaptation","Vector A/B/C + Serie Dark","Creado por Alexey — DARK MUSCLE"],"dark-muscle-metodo-4d.png")};
+  bindFinisherGen();bindSemanaDark();bindDimTest();
+  document.getElementById("m-card-system").onclick=function(){shareCard("Método 4D",["DARK MUSCLE METHOD 4D™","D1 Tension · D2 Execution","D3 Dosage · D4 Adaptation","Vector A/B/C + DARK FINISHER 50+20","Creado por Alexey — DARK MUSCLE"],"dark-muscle-metodo-4d.png")};
   document.querySelectorAll("[data-dim-card]").forEach(function(b){b.onclick=function(){
    var d=METHOD_DIMS.filter(function(x){return x.id===b.getAttribute("data-dim-card")})[0];
    shareCard(d.code+" "+d.name,["DARK MUSCLE METHOD 4D™",d.tag,d.reglas[0].slice(0,44),d.reglas[1].slice(0,44)],"dark-muscle-"+d.id+"-"+d.name.toLowerCase()+".png");
@@ -2088,11 +2392,11 @@ function viewMethod(){
 }
 
 /* ============ Navegación y rutas ============ */
-var NAV=[["#/","home","⌂"],["#/metodo","method","4D"],["#/biblioteca","library","▦"],["#/anatomia","anatomy","◉"],["#/comparar","compare","⇄"],["#/herramientas","tools","⚙"],["#/aprende","learn","✎"],["#/pro","pro","★"],["#/cuenta","account","●"]];
+var NAV=[["#/","home","⌂"],["#/metodo","method","4D"],["#/biblioteca","library","▦"],["#/anatomia","anatomy","◉"],["#/comparar","compare","⇄"],["#/herramientas","tools","⚙"],["#/aprende","learn","✎"],["#/cuenta","account","●"]];
 function renderNav(route){
  document.getElementById("mainnav").innerHTML=NAV.map(function(n){return '<a href="'+n[0]+'" class="'+(route===n[0]?"on":"")+'">'+t(n[1])+'</a>'}).join("");
  var SHORT={home:"Inicio",method:"Método",library:"Ejercicios",anatomy:"Anatomía",compare:"Comparar",tools:"Tools",learn:"Aprende",account:"Cuenta"};
- document.getElementById("bottomnav").innerHTML=[NAV[0],NAV[1],NAV[2],NAV[3],NAV[4],NAV[5],NAV[8]].map(function(n){return '<a href="'+n[0]+'" class="'+(route===n[0]?"on":"")+'"><b>'+n[2]+'</b>'+(LANG==="es"?(SHORT[n[1]]||t(n[1])):t(n[1]))+'</a>'}).join("");
+ document.getElementById("bottomnav").innerHTML=[NAV[0],NAV[1],NAV[2],NAV[3],NAV[4],NAV[5],NAV[7]].map(function(n){return '<a href="'+n[0]+'" class="'+(route===n[0]?"on":"")+'"><b>'+n[2]+'</b>'+(LANG==="es"?(SHORT[n[1]]||t(n[1])):t(n[1]))+'</a>'}).join("");
  document.getElementById("langbtn").textContent=LANG==="es"?"EN":"ES";
 }
 document.getElementById("langbtn").onclick=function(){LANG=LANG==="es"?"en":"es";document.documentElement.lang=LANG;saveState(true);route()};
@@ -2105,7 +2409,7 @@ function viewHome(){
  h+='<div class="kicker">DARK MUSCLE · Exercise Intelligence</div>';
  h+='<h1>'+t("heroT1")+' <span>'+t("heroT2")+'</span><br>'+t("heroT3")+'</h1>';
  h+='<div class="slogan">UNDERSTAND THE MOVEMENT. MASTER THE MUSCLE.</div>';
- h+='<p class="lead">La plataforma para aprender, explorar y comparar ejercicios de musculación con anatomía, biomecánica y técnica real. Sin humo: cada ficha explica qué músculo trabaja, cómo se ejecuta y qué errores evitar.</p>';
+ h+='<p class="lead">La plataforma para aprender, explorar y comparar ejercicios de musculación con anatomía, biomecánica y técnica real. Cada ficha explica qué músculo trabaja, cómo se ejecuta y qué errores evitar.</p>';
  h+='<form class="searchbox" id="herosearch"><input type="text" id="heroq" placeholder="'+t("searchPh")+'" aria-label="Buscar ejercicios"><button class="btn" type="submit">'+t("search")+'</button></form>';
  h+='<div class="chips">'+["Press banca","Dominadas","Glúteo","Polea","Principiante","Sentadilla"].map(function(q){return '<button class="chip" data-q="'+q+'">'+q+'</button>'}).join("")+'</div>';
  h+='<div class="stats"><div><b>'+liveEx().length+'</b><span>Ejercicios documentados</span></div><div><b>11</b><span>Grupos musculares</span></div><div><b>9</b><span>Herramientas reales</span></div><div><b>'+ARTICLES.length+'</b><span>Artículos educativos</span></div></div>';
@@ -2122,10 +2426,10 @@ function viewHome(){
  h+='<section class="blk">'+secHead('Comparativas <span>destacadas</span>','Sin ganadores universales: variables biomecánicas para que elijas con criterio.');
  h+='<div class="grid g3">'+[["press-banca-con-barra","press-banca-con-mancuernas"],["sentadilla-con-barra","prensa-de-piernas"],["dominadas-pronas","jalon-al-pecho-en-polea"]].map(function(p){var a=exBySlug(p[0]),b=exBySlug(p[1]);return '<a class="card" href="#/comparar/'+p[0]+'-vs-'+p[1]+'"><h3>'+esc(a.name)+' <span style="color:var(--red2)">vs</span> '+esc(b.name)+'</h3><p>'+esc(groupById(a.group).name)+' · '+esc(a.equip)+' frente a '+esc(b.equip)+'</p></a>'}).join("")+'</div></section>';
  h+='<section class="blk">'+secHead('Herramientas <span>que calculan</span>','Constructor 4D, calculadora D3, Finder, Muscle Builder, Swap, Workout Builder, Coverage, Comparador y Quiz: todo funciona sobre la biblioteca real.');
- h+='<div class="grid g4">'+[["Constructor 4D","Tu semana completa con el Método 4D: Vector A/B/C y Serie Dark."],["Calculadora D3","Series semanales por músculo según nivel y frecuencia."],["Exercise Finder","Recomendaciones según músculo, material y nivel."],["Workout Builder","Crea tu sesión con series, reps y descansos."]].map(function(x){return '<a class="card" href="#/herramientas"><h3>'+x[0]+'</h3><p>'+x[1]+'</p></a>'}).join("")+'</div></section>';
+ h+='<div class="grid g4">'+[["Constructor 4D","Tu semana completa con el Método 4D: Vector A/B/C y DARK FINISHER 50+20."],["Calculadora D3","Series semanales por músculo según nivel y frecuencia."],["Exercise Finder","Recomendaciones según músculo, material y nivel."],["Workout Builder","Crea tu sesión con series, reps y descansos."]].map(function(x){return '<a class="card" href="#/herramientas"><h3>'+x[0]+'</h3><p>'+x[1]+'</p></a>'}).join("")+'</div></section>';
  h+='<section class="blk">'+secHead('Nuevos <span>contenidos</span>','Ejercicios y variantes incorporados a la biblioteca.');
  h+='<div class="grid g2">'+NEWEST.slice(0,4).map(function(s){return exCard(exBySlug(s))}).join("")+'</div></section>';
- h+='<section class="blk">'+secHead('Aprende <span>sin humo</span>','Anatomía, biomecánica, hipertrofia y evidencia explicadas para entrenar mejor.','<a class="btn ghost" href="#/aprende">Todos los artículos</a>');
+ h+='<section class="blk">'+secHead('Aprende <span>con criterio</span>','Anatomía, biomecánica, hipertrofia y evidencia explicadas para entrenar mejor.','<a class="btn ghost" href="#/aprende">Todos los artículos</a>');
  h+='<div class="grid g2">'+ARTICLES.slice(0,4).map(articleCard).join("")+'</div></section>';
  h+='<section class="blk">'+secHead('Retos de <span>aprendizaje</span>','Retos educativos con XP real por acciones reales. Sin rankings inventados: tu progreso, medido de verdad.');
  h+=challengesHTML()+'</section>';
@@ -2137,7 +2441,7 @@ function articleCard(a){return '<a class="card" href="#/aprende/'+a.slug+'"><spa
 function founderHTML(){
  return '<div class="card" style="border-color:#571512;background:linear-gradient(135deg,#160607,#111114 55%)"><div class="kicker">Creado por DARK MUSCLE</div>'+
  '<h2 style="font-size:clamp(32px,5vw,48px);margin:8px 0">Alexey Martínez</h2>'+
- '<p style="color:#d6d6de;max-width:760px">Fundador y divulgador de <strong style="color:#fff">DARK MUSCLE</strong>. Culturista y estudiante de TSAF (formación en curso), creador del <strong style="color:#fff">DARK MUSCLE METHOD 4D™</strong>, construye esta plataforma para que cualquier persona —principiante, atleta o estudiante del ejercicio físico— entienda qué está entrenando y por qué. Ciencia, anatomía y biomecánica explicadas sin humo y sin atajos.</p>'+
+ '<p style="color:#d6d6de;max-width:760px">Fundador y divulgador de <strong style="color:#fff">DARK MUSCLE</strong>. Culturista y estudiante de TSAF (formación en curso), creador del <strong style="color:#fff">DARK MUSCLE METHOD 4D™</strong>, construye esta plataforma para que cualquier persona —principiante, atleta o estudiante del ejercicio físico— entienda qué está entrenando y por qué. Ciencia, anatomía y biomecánica explicadas con criterio, en abierto y gratis para todo el mundo.</p>'+
  '<p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://www.instagram.com/alexeymbonafau" target="_blank" rel="noopener">@alexeymbonafau en Instagram</a><a class="btn ghost" href="#/metodo">Descubrir el Método 4D</a><a class="btn ghost" href="#/biblioteca">Explorar la biblioteca</a></p></div>';
 }
 var CHALLENGES=[
@@ -2282,7 +2586,7 @@ function viewFicha(slug){
   var mc=document.getElementById("f-method-card");
   if(mc)mc.onclick=function(){var v=vectorOf(ex),sc=schemeFor(ex);
    shareCard(ex.name,["Método 4D · Vector "+v.v,sc.sets+" series × "+sc.reps+" · descanso "+sc.rest,
-    "D2: excéntrico 2-3 s + pausa 1 s","Serie Dark: "+(serieDarkInfo(ex).ok?"sí, al final del músculo":"no en este ejercicio"),
+    "D2: excéntrico 2-3 s + pausa 1 s","DARK FINISHER 50+20: "+(serieDarkInfo(ex).ok?"sí, al final del músculo":"no en este ejercicio"),
     "DARK MUSCLE METHOD 4D™"],"dark-muscle-4d-"+slug+".png")};
  },0);
  return h;
@@ -2533,10 +2837,9 @@ function viewCompare(aSlug,bSlug){
  h+=row("Limitaciones",esc((profA.cons||pa.cons)+" "+profA.caution),esc((profB.cons||pb.cons)+" "+profB.caution));
  h+=row("Aplicaciones",esc(profA.apps||pa.apps),esc(profB.apps||pb.apps));
  h+=row("Dosificación orientativa",esc(profA.tempo),esc(profB.tempo));
- h+=row("Ejecútalo con el Método 4D",esc(schemeFor(a).sets+" series × "+schemeFor(a).reps+" · descanso "+schemeFor(a).rest+" · "+schemeFor(a).rir+". Serie Dark: "+(serieDarkInfo(a).ok?"sí, como cierre del músculo":"no en este ejercicio")),esc(schemeFor(b).sets+" series × "+schemeFor(b).reps+" · descanso "+schemeFor(b).rest+" · "+schemeFor(b).rir+". Serie Dark: "+(serieDarkInfo(b).ok?"sí, como cierre del músculo":"no en este ejercicio")));
- if(S.pro)h+=row("Informe PRO: lectura DARK MUSCLE","Prioriza "+esc(a.name)+" si buscas "+esc(pa.apps.toLowerCase())+" con material "+esc(a.equip.toLowerCase())+".","Prioriza "+esc(b.name)+" si buscas "+esc(pb.apps.toLowerCase())+" con material "+esc(b.equip.toLowerCase())+".");
+ h+=row("Ejecútalo con el Método 4D",esc(schemeFor(a).sets+" series × "+schemeFor(a).reps+" · descanso "+schemeFor(a).rest+" · "+schemeFor(a).rir+". DARK FINISHER 50+20: "+(serieDarkInfo(a).ok?"sí, como cierre del músculo":"no en este ejercicio")),esc(schemeFor(b).sets+" series × "+schemeFor(b).reps+" · descanso "+schemeFor(b).rest+" · "+schemeFor(b).rir+". DARK FINISHER 50+20: "+(serieDarkInfo(b).ok?"sí, como cierre del músculo":"no en este ejercicio")));
+ h+=row("Lectura DARK MUSCLE","Prioriza "+esc(a.name)+" si buscas "+esc(pa.apps.toLowerCase())+" con material "+esc(a.equip.toLowerCase())+".","Prioriza "+esc(b.name)+" si buscas "+esc(pb.apps.toLowerCase())+" con material "+esc(b.equip.toLowerCase())+".");
  h+='</table></div>';
- if(!S.pro)h+='<div class="notice" style="margin-top:14px">La <strong>comparación avanzada PRO</strong> añade lectura aplicada según objetivo y material. <a href="#/pro" style="text-decoration:underline">Ver PRO</a></div>';
  h+='<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px"><button class="btn" id="cmp-card">Compartir tarjeta comparativa</button><button class="btn ghost" id="cmp-copy">Copiar comparación</button><button class="btn ghost" id="cmp-adda">+ A a mi sesión</button><button class="btn ghost" id="cmp-addb">+ B a mi sesión</button></div>';
  h+='<section class="blk">'+secHead('Comparativas <span>populares</span>','');
  h+='<div class="chips">'+[["sentadilla-con-barra","prensa-de-piernas"],["dominadas-pronas","jalon-al-pecho-en-polea"],["hip-thrust-con-barra","puente-de-gluteo"],["curl-con-barra","curl-inclinado-con-mancuernas"]].map(function(p){return '<a class="chip" href="#/comparar/'+p[0]+'-vs-'+p[1]+'">'+esc(exBySlug(p[0]).name)+' vs '+esc(exBySlug(p[1]).name)+'</a>'}).join("")+'</div></section></div>';
@@ -2566,7 +2869,7 @@ function viewTools(){
 }
 function toolConstructor(){
  var el=document.getElementById("tool-body");
- el.innerHTML='<div class="card"><h3>Constructor 4D</h3><p>Elige tu grupo prioritario, tu nivel y tus días disponibles. El Constructor genera tu semana aplicando el <a href="#/metodo" style="text-decoration:underline">Método 4D</a> completo: orden Vector A → B → C, esquemas D3 por tipo de ejercicio, Serie Dark marcada ★ en el ejercicio final de cada músculo y reglas D4 de progresión semana a semana.</p>'+
+ el.innerHTML='<div class="card"><h3>Constructor 4D</h3><p>Elige tu grupo prioritario, tu nivel y tus días disponibles. El Constructor genera tu semana aplicando el <a href="#/metodo" style="text-decoration:underline">Método 4D</a> completo: orden Vector A → B → C, esquemas D3 por tipo de ejercicio, DARK FINISHER 50+20 marcado ★ en el ejercicio final seguro de cada músculo (si un músculo solo trae un Vector A, el Constructor añade su finalizador) y reglas D4 de progresión semana a semana.</p>'+
  '<div class="formgrid" style="margin-top:14px"><div><label class="fl">Grupo prioritario</label>'+groupSelect("c4-group",C4D.group)+'</div>'+
  '<div><label class="fl">Tu nivel</label><select id="c4-level">'+["Principiante","Intermedio","Avanzado"].map(function(l){return '<option'+(C4D.level===l?" selected":"")+'>'+l+'</option>'}).join("")+'</select></div>'+
  '<div><label class="fl">Días disponibles / semana</label><select id="c4-days">'+[2,3,4,5,6].map(function(d){return '<option value="'+d+'"'+(C4D.days===d?" selected":"")+'>'+d+' días</option>'}).join("")+'</select></div>'+
@@ -2588,14 +2891,14 @@ function toolConstructor(){
    })});
    var name="Método 4D · "+C4D.days+" días · prioridad "+groupById(C4D.group).name+" ("+C4D.level+")";
    S.workouts.push({name:name,items:items,method:true,priority:C4D.group,level:C4D.level,days:C4D.days,
-    structure:C4D.result.map(function(d){return d.name+": "+d.items.map(function(it){return exBySlug(it.slug).name+" "+it.sets+"×"+it.reps+(it.serieDark?" ★Serie Dark":"")}).join(" · ")}).join("\n")});
+    structure:C4D.result.map(function(d){return d.name+": "+d.items.map(function(it){return exBySlug(it.slug).name+" "+it.sets+"×"+it.reps+(it.serieDark?" ★DARK FINISHER 50+20":"")}).join(" · ")}).join("\n")});
    addXP(20,"Semana 4D guardada");saveState(true);
    toast("Semana 4D guardada en tu cuenta ("+items.length+" ejercicios). La tienes en Mi cuenta y en el Workout Builder.");
   };
   document.getElementById("c4-card").onclick=function(){
    shareCard("Mi semana 4D",["DARK MUSCLE METHOD 4D™",C4D.days+" días · "+C4D.level,"Prioridad: "+groupById(C4D.group).name,
     C4D.result.map(function(d){return d.name.split("·")[1].trim()}).join(" / ").slice(0,44),
-    "Vector A/B/C + Serie Dark ★"],"dark-muscle-semana-4d.png");
+    "Vector A/B/C + DARK FINISHER 50+20 ★"],"dark-muscle-semana-4d.png");
   };
   document.getElementById("c4-send").onclick=function(){
    WO=[];C4D.result.forEach(function(day){day.items.forEach(function(it){
@@ -2606,7 +2909,7 @@ function toolConstructor(){
   document.getElementById("c4-copy").onclick=function(){
    copyText("DARK MUSCLE METHOD 4D™ — Mi semana ("+C4D.days+" días, "+C4D.level+", prioridad "+groupById(C4D.group).name+")\n\n"+
     C4D.result.map(function(d){return d.name+"\n"+d.items.map(function(it){var e=exBySlug(it.slug);
-     return "- [Vector "+it.vector+"] "+e.name+": "+it.sets+" × "+it.reps+" · descanso "+it.rest+(it.serieDark?" · ★ SERIE DARK":"")}).join("\n")}).join("\n\n")+
+     return "- [Vector "+it.vector+"] "+e.name+": "+it.sets+" × "+it.reps+" · descanso "+it.rest+(it.serieDark?" · ★ DARK FINISHER 50+20":"")}).join("\n")}).join("\n\n")+
     "\n\nTempo D2: excéntrico 2-3 s + pausa 1 s en estiramiento. Doble progresión D4 y registro de cada sesión.\nUNDERSTAND THE MOVEMENT. MASTER THE MUSCLE.");
   };
  }
@@ -2725,8 +3028,7 @@ function toolCoverage(){
  var el=document.getElementById("tool-body");
  el.innerHTML='<div class="card"><h3>Muscle Coverage</h3><p>Cobertura muscular de tu sesión actual del Workout Builder ('+WO.length+' ejercicios). Los secundarios cuentan medio punto.</p><div style="margin-top:16px">'+
  (WO.length?coverageHTML(WO):'<div class="notice">Tu sesión está vacía. Añade ejercicios desde la biblioteca o el Muscle Builder y vuelve aquí.</div>')+'</div>'+
- (WO.length?(S.pro?'<p style="margin-top:14px"><button class="btn" id="cov-report">Descargar informe de cobertura PRO</button></p>'
-  :'<div class="notice" style="margin-top:14px">El <strong>informe de cobertura descargable</strong> es una función PRO. <a href="#/pro" style="text-decoration:underline">Ver PRO</a></div>'):"")+'</div>';
+ (WO.length?'<p style="margin-top:14px"><button class="btn" id="cov-report">Descargar informe de cobertura</button></p>':"")+'</div>';
  var btn=document.getElementById("cov-report");
  if(btn)btn.onclick=function(){var d=coverageData(WO);
   download("dark-muscle-cobertura.txt","DARK MUSCLE EXERCISE INTELLIGENCE\nInforme de cobertura muscular\nCobertura: "+d.pct+"% ("+d.covered+"/11 grupos)\n\n"+GROUPS.map(function(g){return g.name+": "+d.counts[g.id]}).join("\n")+"\n\nUNDERSTAND THE MOVEMENT. MASTER THE MUSCLE.")};
@@ -2812,7 +3114,7 @@ function toolQuiz(){
 /* ============ Aprende ============ */
 function viewLearn(){
  var h='<div class="wrap"><div class="crumbs"><a href="#/">Inicio</a> / Aprende</div>';
- h+=secHead('Aprende <span>sin humo</span>','Anatomía, biomecánica, técnica, hipertrofia, fuerza, errores, comparaciones y evidencia. Artículos originales con enlaces a la biblioteca.');
+ h+=secHead('Aprende <span>con criterio</span>','Anatomía, biomecánica, técnica, hipertrofia, fuerza, errores, comparaciones y evidencia. Artículos originales con enlaces a la biblioteca.');
  h+='<div class="grid g2">'+ARTICLES.map(articleCard).join("")+'</div>';
  h+='<section class="blk">'+founderHTML()+'</section></div>';
  return h;
@@ -2827,24 +3129,6 @@ function viewArticle(slug){
  h+='<h3>Sigue explorando</h3><div style="display:grid;gap:9px">'+a.links.map(function(l){return '<a href="#/'+l[0]+'" style="font-weight:600">→ '+esc(l[1])+'</a>'}).join("")+'</div>';
  h+='<p style="margin-top:22px"><button class="btn ghost" id="art-copy">Copiar resumen del artículo</button></p></article></div>';
  setTimeout(function(){document.getElementById("art-copy").onclick=function(){copyText("DARK MUSCLE · "+a.cat+"\n"+a.title+"\n"+a.body[0]+"\nUNDERSTAND THE MOVEMENT. MASTER THE MUSCLE.")}},0);
- return h;
-}
-/* ============ PRO / Freemium ============ */
-function viewPro(){
- var h='<div class="wrap"><div class="crumbs"><a href="#/">Inicio</a> / PRO</div>';
- h+=secHead('DARK MUSCLE <span>PRO</span>','La biblioteca, el buscador, las fichas y las herramientas esenciales son gratuitos y seguirán siéndolo. PRO añade profundidad, no candados a lo básico.');
- h+='<div class="grid g2"><div class="card"><h3>Free</h3><div class="price">0 €</div><p style="margin:8px 0 14px">Para siempre</p><ul class="tight">'+
- ["Biblioteca completa de "+liveEx().length+" ejercicios con fichas","Buscador y filtros avanzados","Anatomía interactiva y comparador","Finder, Muscle Builder, Swap y Workout Builder","Quiz completo con XP e insignias","Hasta 3 colecciones personales"].map(function(x){return "<li>"+x+"</li>"}).join("")+'</ul>'+
- '<p style="margin-top:16px"><a class="btn ghost" href="#/biblioteca">Empezar gratis</a></p></div>';
- h+='<div class="card" style="border-color:var(--red)"><span class="tag red">Próximamente</span><h3 style="margin-top:8px">PRO</h3><div class="price">— €</div><p style="margin:8px 0 14px">Precio por anunciar · sin cobros hasta activar pagos</p><ul class="tight">'+
- ["Todo lo de Free","Informe de cobertura muscular descargable","Comparaciones avanzadas con lectura aplicada","Colecciones ilimitadas","Recursos educativos extra y guías por grupo","Prioridad en nuevas funciones"].map(function(x){return "<li>"+x+"</li>"}).join("")+'</ul>'+
- (S.pro?'<div class="notice ok" style="margin-top:16px">PRO está activo en este navegador (activado desde el editor local para probar permisos).</div>'
- :'<form id="waitlist" style="margin-top:16px"><label class="fl" for="wl-email">Lista de espera PRO</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input type="email" id="wl-email" placeholder="tu@email.com" required style="flex:1;min-width:200px"><button class="btn" type="submit">Avísame</button></div></form>')+
- '</div></div>';
- h+='<div class="notice" style="margin-top:18px"><strong>Estado de pagos:</strong> el checkout está preparado pero <strong>no activado</strong>. No se realiza ningún cobro ni se simula ninguna transacción. La activación requiere conectar Stripe (claves, productos y webhook) al conectar Stripe (fase 2).</div></div>';
- setTimeout(function(){var f=document.getElementById("waitlist");if(f)f.onsubmit=function(e){e.preventDefault();var em=document.getElementById("wl-email").value.trim();
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){toast("Introduce un email válido");return}
-  if(S.waitlist.indexOf(em)<0)S.waitlist.push(em);saveState(true);toast("Apuntado a la lista de espera PRO. Te avisaremos cuando se active.")}},0);
  return h;
 }
 /* ============ Cuenta, gamificación, ajustes ============ */
@@ -2873,7 +3157,7 @@ function viewAccount(){
   setTimeout(bindAuth,0);
   return h;
  }
- h+=secHead('Hola, <span>'+esc(S.user.name)+'</span>',esc(S.user.email)+(S.pro?' · <strong style="color:var(--gold)">PRO activo</strong>':' · Plan Free')+' · Datos guardados en este navegador y separados por usuario.');
+ h+=secHead('Hola, <span>'+esc(S.user.name)+'</span>',esc(S.user.email)+' · Cuenta gratuita, todo incluido · Datos guardados en este navegador y separados por usuario.');
  h+='<div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px"><button class="btn ghost sm" id="logout">Cerrar sesión</button><a class="btn ghost sm" href="#/admin">Editor local</a></div>';
  if(LAST_REC)h+='<div class="notice warn" style="margin-bottom:18px"><strong>Guarda tu código de recuperación:</strong> <span style="font-size:18px;font-weight:800;color:#fff">'+esc(LAST_REC)+'</span><br>Es la única forma de restablecer tu contraseña en este navegador. Apúntalo fuera de aquí. <button class="btn sm ghost" id="rec-dismiss" style="margin-left:8px">Ya lo guardé</button></div>';
  h+=progressHTML();
@@ -2881,7 +3165,7 @@ function viewAccount(){
  h+='<section class="blk">'+secHead('Favoritos <span>(' +favs.length+')</span>','');
  h+=favs.length?'<div class="grid g2">'+favs.map(exCard).join("")+'</div>':'<div class="notice">Aún no tienes favoritos. Toca el corazón en cualquier ejercicio.</div>';
  h+='</section>';
- h+='<section class="blk">'+secHead('Colecciones <span>personales</span>','Crea colecciones, añade ejercicios desde aquí y compártelas con un código importable.'+(S.pro?"":" En Free: máximo 3 colecciones."));
+ h+='<section class="blk">'+secHead('Colecciones <span>personales</span>','Crea colecciones, añade ejercicios desde aquí y compártelas con un código importable. Colecciones ilimitadas, gratis.');
  h+='<form id="col-form" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><input type="text" id="col-name" placeholder="Nombre de la colección (ej.: Empuje A)" required style="flex:1;min-width:220px"><button class="btn" type="submit">Crear colección</button></form>';
  h+='<div id="col-list">'+collectionsHTML()+'</div>';
  h+='<h4 style="margin:18px 0 8px">Importar colección con código</h4><div style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" id="col-import" placeholder="Pega un código DM-COL-…" style="flex:1;min-width:220px"><button class="btn ghost" id="col-importbtn">Importar</button></div></section>';
@@ -2982,7 +3266,6 @@ function bindAuth(){
 function bindAccount(){
  document.getElementById("logout").onclick=function(){switchUser(null);toast("Sesión cerrada. Tus datos quedan guardados en tu cuenta.");route()};
  document.getElementById("col-form").onsubmit=function(e){e.preventDefault();
-  if(!S.pro&&S.collections.length>=3){toast("Free permite 3 colecciones. PRO las hace ilimitadas.");location.hash="#/pro";return}
   var name=document.getElementById("col-name").value.trim();if(!name)return;
   S.collections.push({name:name,items:[]});addXP(10,"Colección creada");route()};
  document.querySelectorAll("[data-coladd]").forEach(function(b){b.onclick=function(){var i=+b.getAttribute("data-coladd");
@@ -2996,7 +3279,6 @@ function bindAccount(){
  document.getElementById("col-importbtn").onclick=function(){
   var v=document.getElementById("col-import").value.trim();
   try{if(v.indexOf("DM-COL-")!==0)throw 0;var c=JSON.parse(decodeURIComponent(escape(atob(v.slice(7)))));
-   if(!S.pro&&S.collections.length>=3){toast("Free permite 3 colecciones. PRO las hace ilimitadas.");return}
    c.items=(c.items||[]).filter(function(s){return exBySlug(s)});S.collections.push(c);saveState(true);toast("Colección importada: "+c.name);route()}
   catch(e){toast("Ese código no es válido")}};
  document.getElementById("pref-save").onclick=function(){S.prefs.publicProfile=document.getElementById("pref-public").checked;
@@ -3045,7 +3327,7 @@ function viewAdmin(){
  h+=secHead('Editor <span>local</span>','Hola, '+esc(S.user.name)+'. Edita el catálogo en este navegador: crear, corregir y archivar ejercicios se guarda al instante y se mantiene al recargar. Exporta el catálogo para enviar tus cambios a publicación; el panel con roles reales llega con Supabase.');
  h+='<div class="grid g4" style="margin-bottom:18px">'+
   [["Ejercicios totales",EXERCISES.length],["Activos en biblioteca",liveEx().length],["Archivados",EXERCISES.length-liveEx().length],["Artículos",ARTICLES.length],
-   ["Cuentas en este navegador",S.users.length],["Tus favoritos",Object.keys(S.favs).length],["Tus colecciones",S.collections.length],["Lista de espera PRO",S.waitlist.length]]
+   ["Cuentas en este navegador",S.users.length],["Tus favoritos",Object.keys(S.favs).length],["Tus colecciones",S.collections.length],["Entrenamientos guardados",S.workouts.length]]
   .map(function(x){return '<div class="card"><div class="price" style="font-size:40px">'+x[1]+'</div><p>'+x[0]+'</p></div>'}).join("")+'</div>';
  h+='<div class="grid g2"><div class="card"><h3>Crear / editar ejercicio</h3><form id="adm-form"><div style="display:grid;gap:11px;margin-top:10px">'+
  '<div><label class="fl">Nombre</label><input type="text" id="adm-name" required minlength="3" placeholder="Ej.: Press banca con barra"></div>'+
@@ -3065,12 +3347,11 @@ function viewAdmin(){
  '<label class="btn ghost" for="adm-import" style="cursor:pointer">Importar catálogo</label><input type="file" id="adm-import" accept="application/json" style="display:none">'+
  '<button class="btn ghost" id="adm-reset" style="border-color:#7a1712;color:#ff8a80">Restablecer catálogo original</button></div>'+
  '<p id="adm-cat-out" style="color:var(--mut);font-size:14px;margin-top:10px"></p></div>';
- h+='<div class="card"><h3>Cuentas en este navegador y PRO local</h3>'+(S.users.length?S.users.map(function(u){return '<p>'+esc(u.name)+' · '+esc(u.email)+(S.user&&u.email===S.user.email?' <strong style="color:var(--ok)">(tú)</strong>':'')+'</p>'}).join(""):'<p>Sin cuentas registradas en este navegador.</p>')+
- '<label style="display:flex;gap:10px;align-items:center;min-height:44px;margin-top:8px"><input type="checkbox" id="adm-pro" style="width:20px;height:20px"'+(S.pro?" checked":"")+'> Activar PRO en tu cuenta de este navegador (probar permisos)</label></div>';
+ h+='<div class="card"><h3>Cuentas en este navegador</h3>'+(S.users.length?S.users.map(function(u){return '<p>'+esc(u.name)+' · '+esc(u.email)+(S.user&&u.email===S.user.email?' <strong style="color:var(--ok)">(tú)</strong>':'')+'</p>'}).join(""):'<p>Sin cuentas registradas en este navegador.</p>')+'</div>';
  h+=supabaseCard();
  h+='<div class="card"><h3>Fase 2: publicación completa</h3><ul class="tight">'+
  '<li><strong>Supabase:</strong> cuentas entre dispositivos, recuperación por email, roles de administración reales y comunidad con ranking semanal.</li>'+
- '<li><strong>Stripe:</strong> productos/precios PRO y webhook de suscripciones. Sin esto no se cobra nada.</li>'+
+ '<li><strong>Todo gratuito:</strong> la plataforma y el método se mantienen gratuitos, con cuentas y favoritos sin pago.</li>'+
  '<li><strong>Modelo 3D profesional:</strong> archivo GLTF anatómico mapeado a los 11 grupos (interfaz ya preparada).</li>'+
  '<li><strong>SEO:</strong> cada ruta ya actualiza título, descripción, Open Graph y datos estructurados; la fase 2 genera además páginas estáticas indexables por ejercicio y grupo.</li></ul>'+
  '<p style="margin-top:12px"><a class="btn ghost" href="#/cuenta">Volver a mi cuenta</a></p></div></div></div>';
@@ -3100,7 +3381,6 @@ function bindAdmin(){
   exBySlug(slug).archived=true;pending=null;saveState(true);toast("Archivado: "+exBySlug(slug).name);route()};
  document.getElementById("adm-restorebtn").onclick=function(){var slug=document.getElementById("adm-arch").value;
   exBySlug(slug).archived=false;saveState(true);toast("Restaurado: "+exBySlug(slug).name);route()};
- document.getElementById("adm-pro").onchange=function(){S.pro=this.checked;saveState(true);toast(S.pro?"PRO activado en tu cuenta de este navegador":"PRO desactivado")};
  document.getElementById("adm-export").onclick=function(){
   saveState(true);
   download("dark-muscle-catalogo.json",JSON.stringify({app:"DARK MUSCLE EXERCISE INTELLIGENCE",version:2,
@@ -3153,10 +3433,10 @@ function updateMeta(parts){
    "Comparativa sin ganador universal: músculos, trayectoria, estabilidad, libertad de movimiento y aplicaciones de "+ea.name+" frente a "+eb.name+".");return}}
  var titles={metodo:"El Método 4D — DARK MUSCLE METHOD 4D™ creado por Alexey | "+base,biblioteca:"Biblioteca de "+liveEx().length+" ejercicios | "+base,anatomia:"Anatomía 3D interactiva | "+base,
   comparar:"Comparador inteligente de ejercicios | "+base,herramientas:"Herramientas de entrenamiento | "+base,
-  aprende:"Aprende anatomía, biomecánica e hipertrofia | "+base,pro:"DARK MUSCLE PRO | "+base,
+  aprende:"Aprende anatomía, biomecánica e hipertrofia | "+base,
   cuenta:"Mi cuenta | "+base,admin:"Editor local | "+base};
  setMeta(titles[parts[0]]||(base+" — Entiende el movimiento. Domina el músculo."),
-  (parts[0]==="metodo"?"DARK MUSCLE METHOD 4D™, el sistema de entrenamiento creado por Alexey: D1 Tension, D2 Execution, D3 Dosage, D4 Adaptation, Vector Protocol A/B/C y la Serie Dark. Constructor 4D y calculadora D3 incluidos.":"Biblioteca profesional de "+liveEx().length+" ejercicios de musculación con fichas técnicas completas, el Método 4D creado por Alexey, anatomía interactiva, comparador biomecánico y herramientas de entrenamiento."));
+  (parts[0]==="metodo"?"DARK MUSCLE METHOD 4D™, el sistema de entrenamiento creado por Alexey: D1 Tension, D2 Execution, D3 Dosage, D4 Adaptation, Vector Protocol A/B/C y el DARK FINISHER 50+20. Constructor 4D y calculadora D3 incluidos.":"Biblioteca profesional de "+liveEx().length+" ejercicios de musculación con fichas técnicas completas, el Método 4D creado por Alexey, anatomía interactiva, comparador biomecánico y herramientas de entrenamiento."));
 }
 /* ============ Router ============ */
 function route(){
@@ -3176,7 +3456,7 @@ function route(){
  else if(parts[0]==="herramientas"){html=viewTools();navKey="#/herramientas"}
  else if(parts[0]==="aprende"&&parts[1]){html=viewArticle(parts[1]);navKey="#/aprende"}
  else if(parts[0]==="aprende"){html=viewLearn();navKey="#/aprende"}
- else if(parts[0]==="pro"){html=viewPro();navKey="#/pro"}
+ else if(parts[0]==="pro"){html=viewMethod();navKey="#/metodo"}
  else if(parts[0]==="cuenta"){html=viewAccount();navKey="#/cuenta"}
  else if(parts[0]==="admin"){html=viewAdmin();navKey="#/cuenta"}
  else{html=viewHome();navKey="#/"}
