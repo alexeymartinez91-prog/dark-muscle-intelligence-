@@ -225,6 +225,43 @@ footer .logo{color:#fff}
 @media(max-width:980px){.dim-grid{grid-template-columns:repeat(2,1fr)}.vec-grid{grid-template-columns:1fr}}
 @media(max-width:640px){.sd-days{grid-template-columns:repeat(4,1fr)}.dim-grid,.d4grid{grid-template-columns:1fr}.method-hero{padding:22px}.dim-detail{grid-template-columns:1fr}.dim-detail .dcode{font-size:64px}.week-item{grid-template-columns:1fr}}
 
+/* ===== Muñeco 3D que ejecuta el método ===== */
+.mq-open{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.mq-note{color:var(--mut);font-size:13.5px}
+.mq-viewer{margin-top:14px;background:radial-gradient(800px 380px at 75% 0%,rgba(225,6,0,.20),transparent 60%),linear-gradient(180deg,#101013,#070708);border:1px solid #3a3a44;border-radius:16px;overflow:hidden}
+.mq-stage{position:relative}
+.mq-stage canvas{display:block;width:100%;height:460px;touch-action:none;cursor:grab}
+.mq-stage canvas:active{cursor:grabbing}
+.mq-badge{position:absolute;top:12px;left:12px;background:rgba(5,5,5,.82);border:1px solid #4a1210;color:#ffb3ab;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
+.mq-phase{position:absolute;top:12px;right:12px;background:rgba(225,6,0,.92);color:#fff;border-radius:999px;padding:7px 14px;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:18px;letter-spacing:.06em;text-transform:uppercase;pointer-events:none;text-align:center}
+.mq-subtitle{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(5,5,5,.85);border:1px solid #3a3a44;border-radius:12px;padding:9px 13px;font-size:16px;font-weight:700;color:#fff;text-align:center;pointer-events:none}
+.mq-counter{position:absolute;right:16px;bottom:76px;font-family:"Barlow Condensed",sans-serif;font-size:84px;font-weight:800;line-height:.9;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.8);pointer-events:none}
+.mq-counter small{display:block;font-size:16px;color:#ff8a80;letter-spacing:.14em;text-align:right}
+.mq-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px;border-top:1px solid var(--line);background:rgba(5,5,5,.6)}
+.mq-controls .spacer{flex:1}
+.mq-steps{display:flex;gap:7px;flex-wrap:wrap;padding:0 12px 12px;background:rgba(5,5,5,.6)}
+.mq-step{border:1px solid #3d3d48;background:var(--panel2);color:var(--mut);border-radius:999px;padding:8px 13px;font-weight:700;font-size:13.5px}
+.mq-step.on{background:var(--red);border-color:var(--red);color:#fff}
+.mq-progress{height:6px;background:#26262e}
+.mq-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--reddark),var(--red2))}
+.mq-viewer.demo-full{position:fixed;inset:0;z-index:220;margin:0;border:0;border-radius:0;display:flex;flex-direction:column;background:#050505}
+.mq-viewer.demo-full .mq-stage{flex:1;min-height:0}
+.mq-viewer.demo-full .mq-stage canvas{height:100%}
+.mq-viewer.demo-full .mq-subtitle{font-size:clamp(24px,5.4vw,40px);padding:16px 20px;bottom:18px}
+.mq-viewer.demo-full .mq-phase{font-size:clamp(20px,4.6vw,30px)}
+.mq-viewer.demo-full .mq-counter{font-size:clamp(90px,20vw,150px);bottom:110px}
+.mq-viewer.demo-full .mq-controls{padding:14px 14px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.mq-viewer.demo-full .mq-controls .btn{min-height:56px;font-size:17px;padding:12px 20px}
+.mq-viewer.demo-full .mq-hide-demo{display:none}
+@media(max-width:640px){.mq-stage canvas{height:430px}.mq-subtitle{font-size:15px}.mq-badge{font-size:10px;padding:5px 9px;top:52px}.mq-counter{font-size:64px;bottom:88px}.mq-phase{font-size:15px;max-width:52vw}}
+
+.wo-actions{grid-column:1/-1;display:flex;gap:7px;flex-wrap:wrap}
+.wo-handle{background:var(--panel2);border:1px solid #3d3d48;color:#fff;border-radius:8px;width:28px;height:34px;min-height:34px;font-size:17px;cursor:grab;touch-action:none;vertical-align:middle}
+.wo-handle:active{cursor:grabbing}
+.wo-item.wo-finisher{border-color:#571512;background:linear-gradient(180deg,#1d0708,var(--panel))}
+.wo-item.wo-dragging{position:relative;z-index:30;box-shadow:0 18px 44px rgba(0,0,0,.65),0 0 0 2px var(--red);opacity:.97;pointer-events:none}
+.wo-placeholder{border:2px dashed var(--red);border-radius:12px;margin-bottom:10px;background:rgba(225,6,0,.07)}
+
 </style>
 </head>
 <body>
@@ -238,7 +275,7 @@ footer .logo{color:#fff}
 <footer><div class="wrap">
 <div class="logo">DARK <b>MUSCLE</b><small>EXERCISE INTELLIGENCE</small></div>
 <p><strong style="color:#fff">UNDERSTAND THE MOVEMENT. MASTER THE MUSCLE.</strong><br>
-Creado por <strong style="color:#fff">Alexey Martínez</strong>, fundador y divulgador de DARK MUSCLE · Culturista y estudiante de TSAF (formación en curso). Contenido educativo general: no sustituye la valoración de un profesional sanitario ni de un entrenador titulado. Ante dolor o lesión, detén el ejercicio y consulta a un profesional. La plataforma y el método son <strong style="color:#fff">gratuitos</strong>: biblioteca, cuentas, favoritos y herramientas sin pago.</p>
+Creado por <strong style="color:#fff">Alexey Martínez</strong>, fundador de DARK MUSCLE, culturista en proceso, divulgador y estudiante TSAF (formación en curso). Contenido educativo general: no sustituye la valoración de un profesional sanitario ni de un entrenador titulado. Ante dolor o lesión, detén el ejercicio y consulta a un profesional. La plataforma y el método son <strong style="color:#fff">gratuitos</strong>: biblioteca, cuentas, favoritos y herramientas sin pago.</p>
 <p><a href="#/metodo" style="text-decoration:underline">El Método 4D</a> · <a href="#/aprende" style="text-decoration:underline">Aprende</a> · <a href="#/biblioteca" style="text-decoration:underline">Biblioteca</a> · <a href="#/anatomia" style="text-decoration:underline">Anatomía</a> · <a href="https://www.instagram.com/alexeymbonafau" target="_blank" rel="noopener" style="text-decoration:underline">@alexeymbonafau en Instagram</a></p>
 </div></footer>
 <nav class="bottomnav" id="bottomnav"></nav>
@@ -1420,9 +1457,9 @@ function exerciseVisual(ex){
  '<text x="336" y="218" fill="#6f6f7c" font-size="11" text-anchor="end">Animación ilustrativa de la ejecución · trayectoria orientativa</text></svg>';
  return '<div class="exec-anim" data-exec-anim="'+ex.slug+'">'+svg+
  '<div class="anim-controls"><button class="btn sm" data-anim-play aria-label="Reproducir o pausar la animación">❚❚ Pausar</button>'+
- '<span class="anim-phase">Fase: <span data-anim-phase>Inicio · estiramiento</span></span><span class="spacer"></span>'+
+ '<span class="anim-phase">Fase: <span data-anim-phase>Estiramiento · 1 s</span></span><span class="spacer"></span>'+
  '<button class="btn sm ghost" data-anim-speed="0.5">0,5×</button><button class="btn sm" data-anim-speed="1">1×</button><button class="btn sm ghost" data-anim-speed="2">2×</button>'+
- '<button class="btn sm ghost" data-anim-seek="0">Inicio</button><button class="btn sm ghost" data-anim-seek="0.27">Recorrido</button><button class="btn sm ghost" data-anim-seek="0.48">Final</button></div></div>';
+ '<button class="btn sm ghost" data-anim-seek="0">Inicio</button><button class="btn sm ghost" data-anim-seek="0.31">Recorrido</button><button class="btn sm ghost" data-anim-seek="0.54">Aprieta</button></div></div>';
 }
 function initExecAnim(ex){
  var root=document.querySelector("[data-exec-anim]");if(!root)return;
@@ -1433,16 +1470,16 @@ function initExecAnim(ex){
   cable:q(".anim-cable"),label:q(".anim-phaselabel"),phase:q("[data-anim-phase]"),play:q("[data-anim-play]")};
  var mods=ex.mods||[],partial=mods.indexOf("parcial")>=0,slowEcc=mods.indexOf("excentrico")>=0,
      longPause=mods.indexOf("pausa")>=0,media=mods.indexOf("media")>=0;
- var cycle=3600,speed=1,playing=!window.matchMedia("(prefers-reduced-motion: reduce)").matches,start=performance.now(),offset=0,raf=0;
+ var cycle=6500,speed=1,playing=!window.matchMedia("(prefers-reduced-motion: reduce)").matches,start=performance.now(),offset=0,raf=0;
  function setLine(el,a,b){if(!el||!a||!b)return;el.setAttribute("x1",a[0]);el.setAttribute("y1",a[1]);el.setAttribute("x2",b[0]);el.setAttribute("y2",b[1])}
  function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
  function phaseAt(u){
-  var pEnd=longPause?0.16:0.10,cEnd=0.42,holdEnd=longPause?0.60:0.54,eEnd=slowEcc?0.97:0.92;
-  if(u<pEnd)return{t:0,label:"Inicio · estiramiento",short:"INICIO",work:0};
-  if(u<cEnd){var t=ease((u-pEnd)/(cEnd-pEnd));if(media)t=t<.66?t*1.5:1-(t-.66)*1.5;return{t:t,label:"Concéntrica · acorta el músculo",short:"CONCÉNTRICA",work:1}}
-  if(u<holdEnd)return{t:1,label:"Pausa · contracción",short:"PAUSA",work:.7};
-  if(u<eEnd)return{t:1-ease((u-holdEnd)/(eEnd-holdEnd)),label:"Excéntrica · controla la vuelta"+(slowEcc?" (3 s)":""),short:"EXCÉNTRICA",work:.45};
-  return{t:0,label:"Inicio · estiramiento"+(longPause?" (pausa 2 s)":""),short:"INICIO",work:0};
+  var pEnd=longPause?0.20:0.154,cEnd=0.462,holdEnd=longPause?0.66:0.615,eEnd=slowEcc?0.99:0.985;
+  if(u<pEnd)return{t:0,label:"Estiramiento · 1 s en tensión",short:"ESTIRAMIENTO · 1 S",work:0.6};
+  if(u<cEnd){var t=ease((u-pEnd)/(cEnd-pEnd));if(media)t=t<.66?t*1.5:1-(t-.66)*1.5;return{t:t,label:"Concéntrica lenta · mira el músculo trabajar",short:"CONCÉNTRICA LENTA",work:1}}
+  if(u<holdEnd)return{t:1,label:"Aprieta · 1 s en máxima contracción",short:"APRIETA · 1 S",work:1};
+  if(u<eEnd)return{t:1-ease((u-holdEnd)/(eEnd-holdEnd)),label:"Excéntrica lenta · controla la vuelta"+(slowEcc?" (3 s)":""),short:"EXCÉNTRICA",work:.45};
+  return{t:0,label:"Estiramiento · 1 s en tensión"+(longPause?" (pausa 2 s)":""),short:"INICIO",work:0};
  }
  function draw(u){
   var ph=phaseAt(u),t=partial?ph.t*0.55:ph.t,o=posePoints(ex,t);
@@ -1455,7 +1492,7 @@ function initExecAnim(ex){
   els.joint.setAttribute("cx",load[0]);els.joint.setAttribute("cy",load[1]);
   els.impl.setAttribute("transform","translate("+load[0]+" "+load[1]+")");
   if(els.cable){els.cable.setAttribute("x2",load[0]);els.cable.setAttribute("y2",load[1])}
-  els.muscle.setAttribute("opacity",0.14+ph.work*0.5);
+  els.muscle.setAttribute("opacity",Math.min(0.85,0.14+ph.work*0.5+(ph.work===1?Math.sin(performance.now()/160)*0.12:0)));
   els.label.textContent=ph.short;els.phase.textContent=ph.label;
  }
  function frame(now){
@@ -1486,6 +1523,735 @@ function initExecAnim(ex){
  window._animStop=function(){playing=false;cancelAnimationFrame(raf)};
  draw(0);
  if(playing)raf=requestAnimationFrame(frame);else els.play.textContent="▶ Reproducir";
+}
+
+
+/* ============ MUÑECO 3D QUE EJECUTA EL MÉTODO ============
+   Maniquí anatómico estilizado construido y animado por código (Three.js):
+   torso con pecho/abdomen/espalda diferenciados, brazos y piernas segmentados
+   con vientres musculares, articulaciones, manos y pies. La pose se deriva del
+   patrón + equipamiento + modificadores del ejercicio y se ejecuta en bucle con
+   el tempo D2. Maniquí 3D ilustrativo: no es un vídeo real. El 3D solo se crea
+   al abrir el visor, para no bloquear la ficha. */
+var MQ_SUPPORTED=["press-h","press-i","apertura","fondo","jalon","remo","pullover","encogimiento","press-v","elev-lat","elev-front","pajaro","curl","curl-estirado","curl-apoyo","ext-codo","ext-sobre-cabeza","press-cerrado","muneca-flex","muneca-ext","agarre","sentadilla","prensa","ext-rodilla","zancada","bisagra","curl-femoral","empuje-cadera","extension-cadera","abduccion","flexion-plantar","flexion-tronco","anti-extension","rotacion"];
+function mqFamily(ex){
+ var n=norm(ex.name),p=ex.pattern;
+ if(p==="press-i"||(/inclinad/.test(n)&&/press|apertura/.test(n)))return "incline";
+ if(p==="apertura")return /polea|pec deck|contractora|maquina/.test(n)?"flystand":"fly";
+ if(p==="press-h"||p==="press-cerrado")return "lying";
+ if(p==="press-v")return "vpress";
+ if(p==="elev-front")return "frontraise";
+ if(p==="jalon")return /dominada/.test(n)?"pullup":"pulldown";
+ if(p==="remo")return /polea|maquina|sentado/.test(n)?"rowseat":"row";
+ if(p==="bisagra")return "hinge";
+ if(p==="sentadilla")return "squat";
+ if(p==="prensa")return "legpress";
+ if(p==="zancada")return "lunge";
+ if(p==="ext-rodilla")return "legext";
+ if(p==="curl-femoral")return /sentado/.test(n)?"legcurlseat":"legcurl";
+ if(p==="empuje-cadera")return "hipthrust";
+ if(p==="curl")return "curl";
+ if(p==="curl-estirado")return /inclinad/.test(n)?"curlincline":"curlstretch";
+ if(p==="curl-apoyo")return "curlpreacher";
+ if(p==="ext-codo")return "pushdown";
+ if(p==="ext-sobre-cabeza")return "overhead";
+ if(p==="elev-lat")return "lateral";
+ if(p==="pajaro")return "rear";
+ if(p==="flexion-plantar")return "calf";
+ if(p==="flexion-tronco")return "crunch";
+ if(p==="anti-extension")return "plank";
+ if(p==="rotacion")return "rotation";
+ if(p==="muneca-flex"||p==="muneca-ext")return "wrist";
+ if(p==="agarre")return "grip";
+ if(p==="encogimiento")return "shrug";
+ if(p==="pullover")return "pullover";
+ if(p==="fondo")return "dip";
+ if(p==="abduccion")return "abduction";
+ if(p==="extension-cadera")return "kickback";
+ return "curl";
+}
+/* Poses: articulaciones en metros aprox. El muñeco mira hacia +z.
+   Claves sin lado (sh/el/wr/hip/kn/an) se espejan; con L/R son explícitas.
+   [0]=posición de estiramiento/inicio, [1]=contracción/final. */
+function mqBase(){return{
+ pelvis:[0,1.72,0],chest:[0,2.42,0],neck:[0,2.66,0.01],head:[0,2.96,0.03],
+ sh:[0.47,2.58,0],el:[0.58,1.98,0.02],wr:[0.60,1.42,0.06],
+ hip:[0.21,1.68,0],kn:[0.23,0.88,0.02],an:[0.24,0.10,-0.02]}}
+function mqPose(fam,ex){
+ var B=mqBase(),n=norm(ex.name);
+ function P(a,b){return{start:Object.assign({},B,a||{}),end:Object.assign({},B,a||{},b||{})}}
+ var lying={pelvis:[0,1.04,0.28],chest:[0,1.08,-0.34],neck:[0,1.10,-0.60],head:[0,1.12,-0.86],
+  sh:[0.47,1.10,-0.38],hip:[0.21,1.02,0.32],kn:[0.31,0.74,0.80],an:[0.33,0.10,0.94]};
+ var seated={pelvis:[0,1.10,0],chest:[0,1.80,0],neck:[0,2.04,0.01],head:[0,2.32,0.03],
+  sh:[0.47,1.96,0],hip:[0.21,1.06,0.06],kn:[0.28,1.02,0.64],an:[0.29,0.10,0.68]};
+ var hingeEnd={pelvis:[0,1.84,-0.40],chest:[0,2.08,0.28],neck:[0,2.16,0.54],head:[0,2.22,0.80],
+  sh:[0.47,2.08,0.26],el:[0.58,1.60,0.34],wr:[0.58,1.06,0.38],
+  hip:[0.21,1.80,-0.42],kn:[0.24,0.94,-0.38],an:[0.25,0.10,-0.46]};
+ switch(fam){
+ case "lying":return P(Object.assign({},lying,{el:[0.58,0.82,-0.40],wr:[0.58,1.34,-0.40]}),
+   {el:[0.60,1.56,-0.42],wr:[0.58,2.04,-0.42]});
+ case "incline":return P({pelvis:[0,0.94,0.44],chest:[0,1.40,-0.10],neck:[0,1.58,-0.32],head:[0,1.74,-0.54],
+   sh:[0.47,1.46,-0.14],el:[0.58,1.14,-0.02],wr:[0.58,1.66,-0.04],
+   hip:[0.21,0.92,0.48],kn:[0.31,0.68,0.86],an:[0.33,0.10,0.98]},
+   {el:[0.60,1.84,-0.24],wr:[0.58,2.32,-0.26]});
+ case "fly":return P(Object.assign({},lying,{el:[0.80,0.98,-0.38],wr:[0.98,1.28,-0.38]}),
+   {el:[0.56,1.58,-0.40],wr:[0.20,2.02,-0.40]});
+ case "flystand":return P({el:[0.82,2.44,-0.28],wr:[1.06,2.52,-0.52]},
+   {el:[0.62,2.50,0.34],wr:[0.24,2.56,0.62]});
+ case "dip":return P({pelvis:[0,1.98,0],chest:[0,2.64,0.04],neck:[0,2.88,0.05],head:[0,3.16,0.07],
+   sh:[0.47,2.80,0.02],el:[0.70,2.34,-0.20],wr:[0.56,1.86,0],
+   hip:[0.21,1.94,0],kn:[0.25,1.30,0.10],an:[0.25,0.70,-0.04]},
+   {pelvis:[0,2.38,0],chest:[0,3.04,0.02],neck:[0,3.28,0.03],head:[0,3.56,0.05],
+    sh:[0.47,3.20,0],el:[0.60,2.74,-0.04],hip:[0.21,2.34,0],kn:[0.25,1.70,0.10],an:[0.25,1.10,-0.04]});
+ case "pulldown":return P(Object.assign({},seated,{el:[0.68,2.42,0.08],wr:[0.64,2.86,0.14]}),
+   {el:[0.74,1.66,0.10],wr:[0.58,2.08,0.32]});
+ case "pullup":return P({pelvis:[0,1.58,0],chest:[0,2.28,0],neck:[0,2.52,0.01],head:[0,2.80,0.03],
+   sh:[0.47,2.44,0],el:[0.66,2.86,0.02],wr:[0.62,3.28,0.02],
+   hip:[0.21,1.54,0],kn:[0.23,0.78,0.04],an:[0.24,0.06,-0.02]},
+   {pelvis:[0,2.10,0.06],chest:[0,2.80,0.08],neck:[0,3.04,0.09],head:[0,3.32,0.11],
+    sh:[0.47,2.96,0.06],el:[0.76,2.68,-0.04],hip:[0.21,2.06,0.06],kn:[0.23,1.30,0.10],an:[0.24,0.58,0.04]});
+ case "row":return P(Object.assign({},hingeEnd,{el:[0.58,1.56,0.44],wr:[0.56,1.04,0.48]}),
+   {el:[0.68,2.08,-0.04],wr:[0.50,1.80,0.30]});
+ case "rowseat":return P(Object.assign({},seated,{el:[0.56,1.52,0.42],wr:[0.48,1.52,0.92]}),
+   {el:[0.72,1.78,-0.16],wr:[0.46,1.66,0.34]});
+ case "hinge":return P({el:[0.58,1.98,0.12],wr:[0.58,1.42,0.20]},hingeEnd);
+ case "squat":{var sumo=/sumo/.test(n),front=/frontal|goblet|hack/.test(n);
+   var a={el:[0.66,2.14,-0.30],wr:[0.74,2.56,-0.34],hip:[sumo?0.30:0.21,1.68,0],kn:[sumo?0.38:0.23,0.88,0.02],an:[sumo?0.42:0.26,0.10,-0.02]};
+   if(front){a.el=[0.52,2.06,0.34];a.wr=[0.30,2.48,0.30]}
+   var b={pelvis:[0,1.10,-0.30],chest:[0,1.80,-0.02],neck:[0,2.02,0.06],head:[0,2.30,0.12],
+    sh:[0.47,1.94,0],hip:[sumo?0.34:0.25,1.06,-0.32],kn:[sumo?0.52:0.36,0.72,0.34],an:[sumo?0.46:0.30,0.10,0.0]};
+   if(front){b.el=[0.52,1.44,0.32];b.wr=[0.30,1.86,0.28]}else{b.el=[0.66,1.52,-0.32];b.wr=[0.74,1.94,-0.36]}
+   return P(a,b)}
+ case "legpress":return P({pelvis:[0,0.88,-0.34],chest:[0,1.28,-0.78],neck:[0,1.44,-1.0],head:[0,1.60,-1.24],
+   sh:[0.47,1.36,-0.80],el:[0.62,1.02,-0.55],wr:[0.58,0.78,-0.30],
+   hip:[0.24,0.86,-0.26],kn:[0.38,1.30,0.30],an:[0.34,0.98,0.82]},
+   {kn:[0.30,1.02,0.62],an:[0.34,0.94,1.42]});
+ case "lunge":return P({},
+   {pelvis:[0,1.14,0],chest:[0,1.84,0.04],neck:[0,2.08,0.05],head:[0,2.36,0.07],
+    sh:[0.47,1.96,0.02],el:[0.58,1.40,0.06],wr:[0.60,0.86,0.10],
+    hipR:[0.21,1.10,0.02],knR:[0.27,0.72,0.54],anR:[0.27,0.10,0.60],
+    hipL:[-0.21,1.10,-0.02],knL:[-0.27,0.46,-0.44],anL:[-0.27,0.16,-0.82]});
+ case "legext":return P(Object.assign({},seated,{el:[0.58,1.48,0.02],wr:[0.56,1.06,0.10],
+   kn:[0.27,1.02,0.66],an:[0.27,0.24,0.70]}),{an:[0.27,1.04,1.40]});
+ case "legcurl":return P({pelvis:[0,1.04,0.22],chest:[0,1.02,-0.38],neck:[0,1.04,-0.64],head:[0,1.06,-0.90],
+   sh:[0.47,1.04,-0.42],el:[0.62,0.72,-0.30],wr:[0.58,0.98,-0.05],
+   hip:[0.21,1.02,0.28],kn:[0.25,0.98,0.88],an:[0.25,0.94,1.66]},
+   {an:[0.25,1.68,1.10]});
+ case "legcurlseat":return P(Object.assign({},seated,{el:[0.58,1.48,0.02],wr:[0.56,1.06,0.10],
+   kn:[0.27,1.02,0.66],an:[0.27,1.00,1.40]}),{an:[0.27,0.24,0.72]});
+ case "hipthrust":return P({pelvis:[0,0.64,0.30],chest:[0,1.14,-0.36],neck:[0,1.24,-0.60],head:[0,1.32,-0.86],
+   sh:[0.47,1.18,-0.38],el:[0.62,0.80,-0.28],wr:[0.56,0.58,-0.10],
+   hip:[0.22,0.60,0.32],kn:[0.31,0.80,0.80],an:[0.31,0.10,0.86]},
+   {pelvis:[0,1.04,0.24],hip:[0.22,1.00,0.26],wr:[0.56,0.98,-0.04]});
+ case "curl":return P({el:[0.58,1.98,0.04],wr:[0.60,1.40,0.10]},{el:[0.56,1.96,0.10],wr:[0.50,2.52,0.28]});
+ case "curlstretch":return P({el:[0.56,1.96,-0.22],wr:[0.58,1.38,-0.30]},{el:[0.56,1.94,-0.14],wr:[0.50,2.50,0.06]});
+ case "curlincline":return P({pelvis:[0,1.02,0.30],chest:[0,1.58,-0.16],neck:[0,1.76,-0.36],head:[0,1.94,-0.56],
+   sh:[0.47,1.64,-0.18],el:[0.58,1.08,-0.34],wr:[0.60,0.52,-0.40],
+   hip:[0.21,1.0,0.36],kn:[0.30,0.72,0.84],an:[0.32,0.10,0.96]},
+   {el:[0.58,1.10,-0.26],wr:[0.50,1.64,0.02]});
+ case "curlpreacher":return P(Object.assign({},seated,{el:[0.42,1.42,0.52],wr:[0.40,1.02,0.96]}),
+   {el:[0.42,1.44,0.52],wr:[0.38,1.94,0.78]});
+ case "pushdown":return P({el:[0.56,2.02,0.20],wr:[0.50,2.38,0.44]},{el:[0.56,2.02,0.20],wr:[0.52,1.46,0.32]});
+ case "overhead":return P({el:[0.52,2.98,-0.02],wr:[0.34,2.56,-0.40]},{el:[0.50,3.02,0],wr:[0.44,3.58,-0.02]});
+ case "lateral":return P({},{el:[0.96,2.50,0.02],wr:[1.44,2.58,0.04]});
+ case "vpress":return P({el:[0.74,2.40,0.06],wr:[0.64,2.98,0.08]},{el:[0.58,3.06,0.02],wr:[0.54,3.64,0.02]});
+ case "frontraise":return P({},{el:[0.56,2.56,0.64],wr:[0.56,2.62,1.20]});
+ case "rear":return P(Object.assign({},hingeEnd,{el:[0.60,1.54,0.44],wr:[0.62,1.02,0.50]}),
+   {el:[0.98,2.06,0.34],wr:[1.44,2.12,0.30]});
+ case "calf":return P({an:[0.24,0.10,-0.04]},
+   {pelvis:[0,1.90,0],chest:[0,2.60,0],neck:[0,2.84,0.01],head:[0,3.14,0.03],
+    sh:[0.47,2.76,0],el:[0.58,2.16,0.02],wr:[0.60,1.60,0.06],
+    hip:[0.21,1.86,0],kn:[0.23,1.06,0.04],an:[0.24,0.34,-0.10]});
+ case "crunch":return P({pelvis:[0,1.02,0.36],chest:[0,1.04,-0.24],neck:[0,1.06,-0.48],head:[0,1.08,-0.74],
+   sh:[0.47,1.06,-0.28],el:[0.66,1.30,-0.30],wr:[0.30,1.30,-0.52],
+   hip:[0.21,1.0,0.42],kn:[0.31,1.38,0.88],an:[0.33,1.02,1.30]},
+   {chest:[0,1.38,-0.02],neck:[0,1.56,-0.20],head:[0,1.76,-0.42],
+    sh:[0.47,1.44,-0.06],el:[0.66,1.62,-0.08],wr:[0.30,1.62,-0.30]});
+ case "plank":return P({pelvis:[0,1.08,0.58],chest:[0,1.22,-0.22],neck:[0,1.28,-0.46],head:[0,1.34,-0.72],
+   sh:[0.47,1.24,-0.26],el:[0.52,0.98,-0.30],wr:[0.46,0.98,0.14],
+   hip:[0.21,1.06,0.64],kn:[0.23,1.02,1.18],an:[0.24,1.0,1.72]},
+   {pelvis:[0,1.12,0.58],chest:[0,1.26,-0.22],head:[0,1.38,-0.72],sh:[0.47,1.28,-0.26]});
+ case "rotation":return P({chest:[0,2.42,0],shR:[0.47,2.58,0.10],shL:[-0.47,2.58,-0.10],
+   elR:[0.72,2.36,0.42],elL:[-0.30,2.36,0.48],wrR:[0.92,2.40,0.72],wrL:[0.72,2.40,0.78],head:[0.06,2.96,0.03]},
+   {shR:[0.47,2.58,-0.10],shL:[-0.47,2.58,0.10],
+    elR:[0.30,2.36,0.48],elL:[-0.72,2.36,0.42],wrR:[-0.72,2.40,0.78],wrL:[-0.92,2.40,0.72],head:[-0.06,2.96,0.03]});
+ case "wrist":return P(Object.assign({},seated,{el:[0.46,1.52,0.34],wr:[0.42,1.22,0.80]}),
+   {wr:[0.42,1.44,0.84]});
+ case "grip":return P({},{wr:[0.60,1.46,0.10],el:[0.58,2.0,0.04]});
+ case "shrug":return P({},{sh:[0.47,2.80,0],el:[0.58,2.20,0.02],wr:[0.60,1.64,0.06],neck:[0,2.70,0.01]});
+ case "pullover":return P(Object.assign({},lying,{el:[0.44,1.38,-0.88],wr:[0.32,1.58,-1.18]}),
+   {el:[0.46,1.62,-0.42],wr:[0.32,2.04,-0.36]});
+ case "abduction":return P({el:[0.58,1.98,0.02],wr:[0.60,1.42,0.06]},
+   {hipR:[0.21,1.68,0],knR:[0.72,0.98,0.02],anR:[1.08,0.38,0],
+    hipL:[-0.21,1.68,0],knL:[-0.23,0.88,0.02],anL:[-0.24,0.10,-0.02]});
+ case "kickback":return P({pelvis:[0,1.76,-0.10],chest:[0,2.34,0.24],neck:[0,2.56,0.32],head:[0,2.84,0.36],
+   sh:[0.47,2.46,0.24],el:[0.58,1.92,0.34],wr:[0.60,1.40,0.42]},
+   {hipR:[0.21,1.72,-0.14],knR:[0.27,1.18,-0.58],anR:[0.27,0.80,-1.10],
+    hipL:[-0.21,1.72,-0.10],knL:[-0.23,0.88,-0.04],anL:[-0.24,0.10,-0.08]});
+ }
+ return P({},{});
+}
+function mqJoints(pose,t,uni){
+ var o={},keys=["pelvis","chest","neck","head"];
+ keys.forEach(function(k){o[k]=mqLerp(pose.start[k],pose.end[k],t)});
+ ["sh","el","wr","hip","kn","an"].forEach(function(k){
+  ["R","L"].forEach(function(sd){
+   var s=sd==="R"?1:-1;
+   var a=pose.start[k+sd]||mqMirror(pose.start[k],s);
+   var b=pose.end[k+sd]||mqMirror(pose.end[k],s);
+   if(uni&&sd==="L"&&(k==="sh"||k==="el"||k==="wr"||k==="hip"||k==="kn"||k==="an")&&!pose.end[k+"L"])b=a;
+   o[k+sd]=mqLerp(a,b,t);
+  });
+ });
+ return o;
+}
+function mqMirror(p,s){return[s*Math.abs(p[0]),p[1],p[2]]}
+function mqLerp(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+function mqUni(ex){return /unilateral|a una mano|una pierna|bulgara|pistol|meadows|arqueras|concentrado|patada|step-up|subida/.test(norm(ex.name))||(ex.mods&&ex.mods.indexOf("unilateral")>=0)}
+function mqGrip(ex){var n=norm(ex.name);
+ if(/supin/.test(n))return "Agarre supino";
+ if(/neutro|martillo/.test(n))return "Agarre neutro";
+ if(/prono|pronad/.test(n))return "Agarre prono";
+ if(/cerrado/.test(n))return "Agarre cerrado";
+ if(/abierto/.test(n))return "Agarre abierto";
+ return ""}
+
+/* ---- Construcción del maniquí ---- */
+function mqBuildMannequin(scene,group){
+ var M={
+  body:new THREE.MeshStandardMaterial({color:0x33333b,roughness:0.5,metalness:0.12}),
+  dark:new THREE.MeshStandardMaterial({color:0x1c1c21,roughness:0.6,metalness:0.1}),
+  joint:new THREE.MeshStandardMaterial({color:0x4a4a55,roughness:0.42,metalness:0.18}),
+  muscle:new THREE.MeshStandardMaterial({color:0x4d2b2f,roughness:0.52,metalness:0.08,emissive:0x120000}),
+  target:new THREE.MeshStandardMaterial({color:0xc1110c,roughness:0.4,metalness:0.08,emissive:0x550000}),
+  metal:new THREE.MeshStandardMaterial({color:0x9a9aa6,roughness:0.32,metalness:0.75}),
+  gold:new THREE.MeshStandardMaterial({color:0xf5b301,roughness:0.38,metalness:0.55}),
+  pad:new THREE.MeshStandardMaterial({color:0x17171c,roughness:0.72,metalness:0.08}),
+  red:new THREE.MeshStandardMaterial({color:0xe10600,roughness:0.45,metalness:0.15,emissive:0x330000})
+ };
+ var sph=new THREE.SphereGeometry(1,26,18);
+ var cap=THREE.CapsuleGeometry?new THREE.CapsuleGeometry(0.5,1,6,18):new THREE.CylinderGeometry(0.5,0.5,2,18);
+ var root=new THREE.Group();scene.add(root);
+ function mesh(geo,mat,parent){var m=new THREE.Mesh(geo,mat);m.castShadow=true;m.receiveShadow=true;(parent||root).add(m);return m}
+ /* Segmento orientado entre dos articulaciones, con vientres musculares */
+ function segment(r,bellyFront,bellyBack,matFront,matBack){
+  var g=new THREE.Group();root.add(g);
+  var core=mesh(cap,M.body,g);
+  var bf=bellyFront?mesh(sph,matFront||M.muscle,g):null;
+  var bb=bellyBack?mesh(sph,matBack||M.muscle,g):null;
+  return{g:g,core:core,bf:bf,bb:bb,r:r,
+   set:function(a,b,front){
+    var A=new THREE.Vector3(a[0],a[1],a[2]),B=new THREE.Vector3(b[0],b[1],b[2]);
+    var dir=B.clone().sub(A),len=dir.length();dir.normalize();
+    var F=new THREE.Vector3(front[0],front[1],front[2]);
+    var Z=F.clone().sub(dir.clone().multiplyScalar(F.dot(dir)));
+    if(Z.lengthSq()<0.001)Z=new THREE.Vector3(0,0,1).sub(dir.clone().multiplyScalar(dir.z));
+    Z.normalize();
+    var X=new THREE.Vector3().crossVectors(dir,Z).normalize();
+    var mtx=new THREE.Matrix4().makeBasis(X,dir,Z);
+    g.quaternion.setFromRotationMatrix(mtx);
+    g.position.copy(A.clone().add(B).multiplyScalar(0.5));
+    core.scale.set(r*2,len*0.72,r*2);
+    if(bf){bf.position.set(0,len*0.16,r*0.55);bf.scale.set(r*0.92,len*0.34,r*0.78)}
+    if(bb){bb.position.set(0,len*0.10,-r*0.55);bb.scale.set(r*0.9,len*0.36,r*0.8)}
+   }};
+ }
+ function ball(r,mat){var m=mesh(sph,mat);m.scale.set(r,r,r);return m}
+ function ell(mat){return mesh(sph,mat)}
+ var T=function(g){return group===g?M.target:M.muscle};
+ var parts={
+  torso:segment(0.30,null,null),
+  neckSeg:segment(0.11,null,null),
+  upperR:segment(0.145,true,true,T("biceps"),T("triceps")),
+  upperL:segment(0.145,true,true,T("biceps"),T("triceps")),
+  foreR:segment(0.105,true,true,T("antebrazos"),T("antebrazos")),
+  foreL:segment(0.105,true,true,T("antebrazos"),T("antebrazos")),
+  thighR:segment(0.215,true,true,T("cuadriceps"),T("isquiotibiales")),
+  thighL:segment(0.215,true,true,T("cuadriceps"),T("isquiotibiales")),
+  shinR:segment(0.135,false,true,null,T("gemelos")),
+  shinL:segment(0.135,false,true,null,T("gemelos"))
+ };
+ var solids={
+  pelvis:ell(M.dark),chest:ell(M.body),pecR:ell(T("pecho")),pecL:ell(T("pecho")),
+  latR:ell(T("espalda")),latL:ell(T("espalda")),trap:ell(T("espalda")),
+  abs:ell(T("abdominales")),gluteR:ell(T("gluteos")),gluteL:ell(T("gluteos")),
+  deltR:ell(T("hombros")),deltL:ell(T("hombros")),
+  head:ell(M.joint),jaw:ell(M.joint),
+  handR:ell(M.joint),handL:ell(M.joint),footR:ell(M.dark),footL:ell(M.dark)
+ };
+ var joints={};
+ ["shR","shL","elR","elL","wrR","wrL","hipR","hipL","knR","knL","anR","anL"].forEach(function(k){
+  joints[k]=ball(k.indexOf("kn")===0||k.indexOf("hip")===0?0.13:0.095,M.joint)});
+ function place(m,p,sx,sy,sz,rx,rz){m.position.set(p[0],p[1],p[2]);m.scale.set(sx,sy,sz);
+  m.rotation.set(rx||0,0,rz||0)}
+ function update(j,grip){
+  var front=mqFront(j);
+  parts.torso.set(j.pelvis,j.neck,front);
+  parts.neckSeg.set(j.neck,j.head,front);
+  parts.upperR.set(j.shR,j.elR,front);parts.upperL.set(j.shL,j.elL,front);
+  parts.foreR.set(j.elR,j.wrR,front);parts.foreL.set(j.elL,j.wrL,front);
+  parts.thighR.set(j.hipR,j.knR,front);parts.thighL.set(j.hipL,j.knL,front);
+  parts.shinR.set(j.knR,j.anR,front);parts.shinL.set(j.knL,j.anL,front);
+  Object.keys(joints).forEach(function(k){joints[k].position.set(j[k][0],j[k][1],j[k][2])});
+  var up=mqNorm(mqSub(j.neck,j.pelvis)),side=mqNorm(mqCross(up,front));
+  function off(p,s,f,u){return[p[0]+side[0]*s+front[0]*f+up[0]*u,
+   p[1]+side[1]*s+front[1]*f+up[1]*u,p[2]+side[2]*s+front[2]*f+up[2]*u]}
+  var tilt=Math.atan2(front[1],Math.hypot(front[0],front[2]));
+  var yaw=Math.atan2(front[0],front[2]);
+  function orient(m){m.rotation.order="YXZ";m.rotation.y=yaw;m.rotation.x=-tilt}
+  place(solids.pelvis,j.pelvis,0.34,0.26,0.27);orient(solids.pelvis);
+  place(solids.chest,off(j.chest,0,0,0.10),0.46,0.40,0.30);orient(solids.chest);
+  place(solids.pecR,off(j.chest,0.22,0.24,0.16),0.24,0.20,0.13);orient(solids.pecR);
+  place(solids.pecL,off(j.chest,-0.22,0.24,0.16),0.24,0.20,0.13);orient(solids.pecL);
+  place(solids.latR,off(j.chest,0.34,-0.20,-0.12),0.20,0.38,0.13);orient(solids.latR);
+  place(solids.latL,off(j.chest,-0.34,-0.20,-0.12),0.20,0.38,0.13);orient(solids.latL);
+  place(solids.trap,off(j.neck,0,-0.14,-0.04),0.34,0.16,0.16);orient(solids.trap);
+  place(solids.abs,off(j.pelvis,0,0.24,0.34),0.26,0.34,0.13);orient(solids.abs);
+  place(solids.gluteR,off(j.pelvis,0.20,-0.22,-0.02),0.22,0.24,0.18);orient(solids.gluteR);
+  place(solids.gluteL,off(j.pelvis,-0.20,-0.22,-0.02),0.22,0.24,0.18);orient(solids.gluteL);
+  place(solids.deltR,j.shR,0.19,0.21,0.19);place(solids.deltL,j.shL,0.19,0.21,0.19);
+  place(solids.head,off(j.head,0,0.01,0.05),0.20,0.25,0.22);orient(solids.head);
+  place(solids.jaw,off(j.head,0,0.10,-0.16),0.15,0.12,0.15);orient(solids.jaw);
+  var hs=grip==="Agarre neutro"?[0.075,0.16,0.11]:grip==="Agarre supino"?[0.11,0.075,0.16]:[0.11,0.16,0.075];
+  place(solids.handR,j.wrR,hs[0],hs[1],hs[2]);place(solids.handL,j.wrL,hs[0],hs[1],hs[2]);
+  ["R","L"].forEach(function(sd){
+   var an=j["an"+sd],kn=j["kn"+sd];
+   var toe=[an[0],Math.max(0.055,an[1]-0.045),an[2]+0.13];
+   if(an[1]>0.5)toe=[an[0],an[1]-0.10,an[2]+0.10];
+   place(solids["foot"+sd],toe,0.105,0.065,0.21);
+  });
+ }
+ return{root:root,materials:M,update:update,mesh:mesh,ell:ell,ball:ball};
+}
+function mqSub(a,b){return[a[0]-b[0],a[1]-b[1],a[2]-b[2]]}
+function mqCross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+function mqNorm(a){var l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]}
+function mqFront(j){
+ var up=mqNorm(mqSub(j.neck,j.pelvis));
+ var side=mqNorm(mqSub(j.shR,j.shL));
+ var f=mqNorm(mqCross(side,up));
+ if(f[2]<-0.9&&up[1]>0.5)f=[0,0,1];
+ return f;
+}
+
+/* ---- Implementos y escenario ---- */
+function mqProps(scene,M,ex,fam){
+ var g=new THREE.Group();scene.add(g);
+ var sph=new THREE.SphereGeometry(1,22,16);
+ function box(w,h,d,x,y,z,mat,rx,rz){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat||M.pad);
+  m.position.set(x,y,z);if(rx)m.rotation.x=rx;if(rz)m.rotation.z=rz;
+  m.castShadow=true;m.receiveShadow=true;g.add(m);return m}
+ function cyl(r,len,x,y,z,mat,axis){var m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,18),mat||M.metal);
+  m.position.set(x,y,z);if(axis==="x")m.rotation.z=Math.PI/2;if(axis==="z")m.rotation.x=Math.PI/2;
+  m.castShadow=true;g.add(m);return m}
+ function bench(angle,y,z,len){box(0.62,0.10,len||1.9,0,y,z,M.pad,angle||0);
+  box(0.5,0.08,0.5,0,0.28,z+0.55,M.dark);box(0.5,0.08,0.5,0,0.28,z-0.55,M.dark);
+  cyl(0.035,0.56,-0.22,0.5,z+0.55);cyl(0.035,0.56,0.22,0.5,z+0.55);
+  cyl(0.035,0.56,-0.22,0.5,z-0.55);cyl(0.035,0.56,0.22,0.5,z-0.55)}
+ var n=norm(ex.name),incl=/inclinad/.test(n),decl=/declinad/.test(n);
+ if(["lying","fly","pullover","legcurl","crunch"].indexOf(fam)>=0)bench(decl?0.22:0,0.92,-0.05,2.1);
+ if(fam==="incline"||fam==="curlincline")bench(-0.62,1.02,-0.02,2.0);
+ if(fam==="hipthrust"){box(0.9,0.12,0.55,0,1.0,-0.72,M.pad);box(0.8,0.95,0.12,0,0.5,-0.95,M.dark)}
+ if(["pulldown","legext","legcurlseat","rowseat","wrist","curlpreacher"].indexOf(fam)>=0){
+  box(0.66,0.10,0.62,0,1.0,0.02,M.pad);box(0.6,0.95,0.1,0,0.5,-0.28,M.dark);
+  if(fam!=="rowseat")box(0.62,0.85,0.10,0,1.55,-0.34,M.pad,-0.1);
+ }
+ if(fam==="curlpreacher")box(0.72,0.09,0.85,0,1.32,0.62,M.pad,0.72);
+ if(fam==="legpress"){box(0.8,0.12,1.1,0,0.78,-0.55,M.pad,-0.5);box(1.0,1.15,0.1,0,1.05,1.55,M.dark,0.35);
+  cyl(0.04,1.9,-0.55,0.75,0.5,M.metal,"z");cyl(0.04,1.9,0.55,0.75,0.5,M.metal,"z")}
+ if(fam==="dip"){[-0.56,0.56].forEach(function(x){cyl(0.035,1.7,x,1.02,0);cyl(0.035,0.9,x,1.86,0,M.metal,"z");
+  box(0.34,0.07,0.9,x,0.05,0,M.dark)})}
+ if(fam==="pullup"){cyl(0.035,2.1,0,3.30,0.02,M.metal,"x");
+  cyl(0.045,3.3,-1.02,1.65,0.02,M.dark);cyl(0.045,3.3,1.02,1.65,0.02,M.dark)}
+ if(fam==="calf")box(1.0,0.09,0.5,0,0.045,0.02,M.dark);
+ if(ex.equip==="Multipower"||/smith|multipower/.test(n)){
+  cyl(0.04,3.4,-1.0,1.7,-0.2,M.metal);cyl(0.04,3.4,1.0,1.7,-0.2,M.metal);
+  box(2.15,0.1,0.7,0,3.42,-0.2,M.dark);box(2.15,0.09,0.9,0,0.05,-0.2,M.dark)}
+ var dyn={};
+ function barbell(plates){
+  var b=new THREE.Group();g.add(b);
+  var bar=new THREE.Mesh(new THREE.CylinderGeometry(0.028,0.028,2.25,16),M.metal);
+  bar.rotation.z=Math.PI/2;bar.castShadow=true;b.add(bar);
+  [-1,1].forEach(function(s){
+   [0.86,0.96].forEach(function(x,i){
+    var p=new THREE.Mesh(new THREE.CylinderGeometry(plates-i*0.07,plates-i*0.07,0.07,28),i?M.dark:M.red);
+    p.rotation.z=Math.PI/2;p.position.x=s*x;p.castShadow=true;b.add(p)});
+  });
+  return b;
+ }
+ function dumbbell(){
+  var d=new THREE.Group();g.add(d);
+  var bar=new THREE.Mesh(new THREE.CylinderGeometry(0.026,0.026,0.42,14),M.metal);
+  bar.rotation.z=Math.PI/2;d.add(bar);
+  [-0.17,0.17].forEach(function(x){
+   var p=new THREE.Mesh(new THREE.CylinderGeometry(0.155,0.155,0.09,24),M.dark);
+   p.rotation.z=Math.PI/2;p.position.x=x;p.castShadow=true;d.add(p);
+   var ring=new THREE.Mesh(new THREE.TorusGeometry(0.155,0.018,8,28),M.red);
+   ring.rotation.y=Math.PI/2;ring.position.x=x;d.add(ring)});
+  return d;
+ }
+ var uni=mqUni(ex);
+ if(ex.equip==="Barra"||ex.equip==="Multipower"||fam==="hipthrust"&&ex.equip!=="Mancuernas")
+  dyn.bar=barbell(fam==="squat"||fam==="hinge"?0.26:0.23);
+ if(ex.equip==="Mancuernas"){dyn.dbR=dumbbell();if(!uni)dyn.dbL=dumbbell()}
+ if(ex.equip==="Kettlebell"){
+  dyn.kb=new THREE.Group();g.add(dyn.kb);
+  var bell=new THREE.Mesh(sph,M.dark);bell.scale.set(0.17,0.19,0.17);bell.position.y=-0.24;bell.castShadow=true;dyn.kb.add(bell);
+  var handle=new THREE.Mesh(new THREE.TorusGeometry(0.13,0.028,10,24,Math.PI),M.metal);
+  handle.position.y=-0.05;dyn.kb.add(handle);
+ }
+ if(ex.equip==="Polea"||ex.equip==="Bandas"||fam==="flystand"&&ex.equip==="Polea"){
+  var tx=fam==="lateral"?-1.85:1.85,tz=fam==="pushdown"?1.15:fam==="rowseat"?1.9:-0.95;
+  if(fam==="pulldown"||fam==="flystand"){tx=0;tz=-0.95}
+  box(0.46,2.9,0.46,tx,1.45,tz,M.dark);
+  box(0.42,1.1,0.4,tx,0.75,tz,M.pad);
+  var py=fam==="rowseat"?1.45:fam==="lateral"?0.35:2.95;
+  var pulley=new THREE.Mesh(new THREE.TorusGeometry(0.11,0.03,10,24),M.gold);
+  pulley.position.set(tx,py,tz);g.add(pulley);
+  dyn.pulley=[tx,py,tz];
+  dyn.cableR=cyl(0.014,1,0,0,0,M.gold);dyn.cableL=uni?null:cyl(0.014,1,0,0,0,M.gold);
+  dyn.arrow=new THREE.Mesh(new THREE.ConeGeometry(0.06,0.18,14),M.red);g.add(dyn.arrow);
+ }
+ if(ex.equip==="Máquina"||fam==="legext"||fam==="legcurl"||fam==="legcurlseat"){
+  box(0.6,2.2,0.55,1.9,1.1,-0.95,M.dark);box(0.48,0.9,0.42,1.9,0.65,-0.95,M.pad);
+  if(fam==="legext"||fam==="legcurlseat"){dyn.pad=cyl(0.09,0.78,0,0,0,M.red,"x")}
+  if(fam==="legcurl"){dyn.pad=cyl(0.09,0.78,0,0,0,M.red,"x")}
+  if(fam==="flystand"){dyn.padR=box(0.1,0.55,0.34,0,0,0,M.pad);dyn.padL=box(0.1,0.55,0.34,0,0,0,M.pad)}
+ }
+ if(ex.equip==="Landmine"){
+  dyn.bar=barbell(0.24);dyn.pivot=[0.95,0.08,-0.9];
+  var base=new THREE.Mesh(sph,M.gold);base.scale.set(0.13,0.13,0.13);
+  base.position.set(0.95,0.1,-0.9);g.add(base);
+ }
+ function orientCyl(m,a,b){
+  var A=new THREE.Vector3(a[0],a[1],a[2]),B=new THREE.Vector3(b[0],b[1],b[2]);
+  var d=B.clone().sub(A),len=d.length();
+  m.position.copy(A.clone().add(B).multiplyScalar(0.5));
+  m.scale.set(1,len,1);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
+ }
+ function update(j){
+  var mid=[(j.wrR[0]+j.wrL[0])/2,(j.wrR[1]+j.wrL[1])/2,(j.wrR[2]+j.wrL[2])/2];
+  if(dyn.bar){
+   var p=mid;
+   if(fam==="squat"&&!/frontal|goblet/.test(n))p=[0,j.neck[1]+0.06,j.neck[2]-0.30];
+   if(fam==="hipthrust")p=[0,j.pelvis[1]+0.24,j.pelvis[2]+0.10];
+   if(dyn.pivot){orientCyl(dyn.bar.children[0],dyn.pivot,mid);
+    dyn.bar.position.set(0,0,0);
+    dyn.bar.children.forEach(function(c,i){if(i>0)c.position.set(mid[0]+(i%2?0.1:-0.1),mid[1],mid[2])});
+   }else dyn.bar.position.set(p[0],p[1],p[2]);
+  }
+  if(dyn.dbR)dyn.dbR.position.set(j.wrR[0],j.wrR[1],j.wrR[2]);
+  if(dyn.dbL)dyn.dbL.position.set(j.wrL[0],j.wrL[1],j.wrL[2]);
+  if(dyn.kb)dyn.kb.position.set(mid[0],mid[1],mid[2]);
+  if(dyn.cableR){orientCyl(dyn.cableR,dyn.pulley,j.wrR);
+   var dir=mqNorm(mqSub(dyn.pulley,j.wrR));
+   dyn.arrow.position.set(j.wrR[0]+dir[0]*0.42,j.wrR[1]+dir[1]*0.42,j.wrR[2]+dir[2]*0.42);
+   dyn.arrow.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),
+    new THREE.Vector3(dir[0],dir[1],dir[2]));}
+  if(dyn.cableL)orientCyl(dyn.cableL,dyn.pulley,j.wrL);
+  if(dyn.pad){
+   var am=[(j.anR[0]+j.anL[0])/2,(j.anR[1]+j.anL[1])/2,(j.anR[2]+j.anL[2])/2];
+   dyn.pad.position.set(am[0],am[1]+0.05,am[2]+(fam==="legcurl"?0.08:0.10));
+  }
+  if(dyn.padR){dyn.padR.position.set(j.elR[0]+0.1,j.elR[1],j.elR[2]);
+   dyn.padL.position.set(j.elL[0]-0.1,j.elL[1],j.elL[2])}
+ }
+ return{group:g,update:update};
+}
+
+/* ---- Visor reutilizable (ficha y demostración del finisher) ---- */
+var MQ_FIN_STEPS=[
+ {title:"1 · Termina los ejercicios del músculo",dur:4},
+ {title:"2 · Carga ligera en un finalizador seguro",dur:4},
+ {title:"3 · 50 repeticiones hasta el fallo técnico",dur:130},
+ {title:"4 · Sin soltar: 20 parciales en estiramiento",dur:32},
+ {title:"5 · Registra ejercicio y carga",dur:4.5}];
+function mqEase(t){return t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+function mqRepPhase(u){
+ if(u<0.42)return{t:mqEase(u/0.42),label:"Concéntrica lenta",work:1};
+ if(u<0.60)return{t:1,label:"Aprieta · 1 s",work:1};
+ if(u<0.88)return{t:1-mqEase((u-0.60)/0.28),label:"Excéntrica lenta",work:0.55};
+ return{t:0,label:"Estiramiento · 1 s",work:0.6};
+}
+function mqRepT(u){return mqRepPhase(u).t}
+function mqCreateViewer(container,ex,mode){
+ container.innerHTML=
+ '<div class="mq-viewer" data-mq-viewer>'+
+  '<div class="mq-stage"><canvas aria-label="Maniquí 3D ilustrativo ejecutando '+esc(ex.name)+'"></canvas>'+
+   '<div class="mq-badge">Maniquí 3D ilustrativo</div>'+
+   '<div class="mq-phase" data-mq-phase>Pausa en estiramiento</div>'+
+   '<div class="mq-counter" data-mq-counter style="display:none"></div>'+
+   '<div class="mq-subtitle" data-mq-subtitle></div></div>'+
+  '<div class="mq-progress"><i data-mq-progress></i></div>'+
+  '<div class="mq-controls">'+
+   '<button class="btn sm" data-mq-play>❚❚ Pausar</button>'+
+   (mode==="finisher"?'<button class="btn sm ghost" data-mq-restart>↺ Reiniciar demo</button>':"")+
+   '<span class="mq-note mq-hide-demo" data-mq-meta></span><span class="spacer"></span>'+
+   '<button class="btn sm ghost" data-mq-speed="0.5">0,5×</button>'+
+   '<button class="btn sm" data-mq-speed="1">1×</button>'+
+   '<button class="btn sm ghost" data-mq-speed="2">2×</button>'+
+   '<button class="btn sm ghost mq-hide-demo" data-mq-view="front">Frontal</button>'+
+   '<button class="btn sm ghost mq-hide-demo" data-mq-view="side">Lateral</button>'+
+   '<button class="btn sm ghost mq-hide-demo" data-mq-view="back">Posterior</button>'+
+   '<button class="btn sm ghost" data-mq-reset>Reiniciar vista</button>'+
+   '<button class="btn sm" data-mq-demo>⛶ Modo demostración</button>'+
+  '</div>'+
+  (mode==="finisher"?'<div class="mq-steps">'+MQ_FIN_STEPS.map(function(s,i){
+    return '<button class="mq-step" data-mq-step="'+i+'">'+esc(s.title)+'</button>'}).join("")+'</div>':"")+
+ '</div>';
+ var root=container.querySelector("[data-mq-viewer]");
+ var canvas=root.querySelector("canvas");
+ var phaseEl=root.querySelector("[data-mq-phase]"),
+     subEl=root.querySelector("[data-mq-subtitle]"),
+     counterEl=root.querySelector("[data-mq-counter]"),
+     progEl=root.querySelector("[data-mq-progress]"),
+     playBtn=root.querySelector("[data-mq-play]"),
+     metaEl=root.querySelector("[data-mq-meta]");
+ if(typeof THREE==="undefined"){
+  subEl.textContent="Tu navegador no ha podido cargar el 3D. La animación ilustrativa sigue disponible arriba.";
+  return{destroy:function(){}};
+ }
+ var renderer;
+ try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true})}
+ catch(e){subEl.textContent="WebGL no disponible en este navegador: usa la animación ilustrativa.";
+  return{destroy:function(){}}}
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+ if(renderer.shadowMap){renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap}
+ var scene=new THREE.Scene();
+ var camera=new THREE.PerspectiveCamera(40,1,0.1,60);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x1a0505,0.85));
+ var key=new THREE.DirectionalLight(0xffffff,2.1);key.position.set(3.5,6,4.5);
+ key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+ key.shadow.camera.left=-3.4;key.shadow.camera.right=3.4;
+ key.shadow.camera.top=4.2;key.shadow.camera.bottom=-1;
+ scene.add(key);
+ var rim=new THREE.DirectionalLight(0xff2a1f,1.5);rim.position.set(-4.5,3,-4);scene.add(rim);
+ var fill=new THREE.DirectionalLight(0xbfd4ff,0.55);fill.position.set(-3,2,4.5);scene.add(fill);
+ var floor=new THREE.Mesh(new THREE.CircleGeometry(2.6,48),
+  new THREE.MeshStandardMaterial({color:0x101014,roughness:0.55,metalness:0.25}));
+ floor.rotation.x=-Math.PI/2;floor.position.y=0.001;floor.receiveShadow=true;scene.add(floor);
+ var ring=new THREE.Mesh(new THREE.TorusGeometry(2.05,0.022,10,80),
+  new THREE.MeshStandardMaterial({color:0xe10600,emissive:0x550000,roughness:0.4}));
+ ring.rotation.x=Math.PI/2;ring.position.y=0.02;scene.add(ring);
+ var grid=new THREE.PolarGridHelper(2.55,12,6,48,0x3a3a44,0x26262e);
+ grid.position.y=0.012;scene.add(grid);
+
+ var curEx=ex,fam=mqFamily(ex),pose=mqPose(fam,ex),uni=mqUni(ex),grip=mqGrip(ex);
+ var man=mqBuildMannequin(scene,ex.group);
+ var props=mqProps(scene,man.materials,ex,fam);
+ var az=0.65,pol=1.18,dist=6.4,targetY=1.62;
+ function frameFor(){
+  if(["lying","fly","pullover","legcurl","crunch","hipthrust","incline","curlincline"].indexOf(fam)>=0){az=0.85;targetY=1.05;dist=5.3}
+  else if(fam==="dip"||fam==="pullup"){az=0.55;targetY=2.0;dist=6.7}
+  else if(fam==="squat"||fam==="hinge"||fam==="row"||fam==="lunge"||fam==="kickback"){az=0.95;targetY=1.48;dist=6.0}
+  else{az=0.62;targetY=1.56;dist=6.1}
+  pol=1.18;
+ }
+ frameFor();
+ var home={az:az,pol:pol,dist:dist,targetY:targetY};
+ function applyCamera(){
+  camera.position.set(
+   dist*Math.sin(pol)*Math.sin(az),
+   targetY+dist*Math.cos(pol),
+   dist*Math.sin(pol)*Math.cos(az));
+  camera.lookAt(0,targetY,0);
+ }
+ function resize(){
+  var w=canvas.clientWidth||root.clientWidth,h=canvas.clientHeight||460;
+  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+ }
+ resize();window.addEventListener("resize",resize);
+ /* Arrastre = rotación libre; rueda/pellizco = zoom */
+ var pointers={},pinch=0;
+ canvas.addEventListener("pointerdown",function(e){
+  canvas.setPointerCapture&&canvas.setPointerCapture(e.pointerId);
+  pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  var ids=Object.keys(pointers);
+  if(ids.length===2){var a=pointers[ids[0]],b=pointers[ids[1]];pinch=Math.hypot(a.x-b.x,a.y-b.y)}
+ });
+ canvas.addEventListener("pointermove",function(e){
+  if(!pointers[e.pointerId])return;
+  var p=pointers[e.pointerId],dx=e.clientX-p.x,dy=e.clientY-p.y;
+  pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  var ids=Object.keys(pointers);
+  if(ids.length===2){var a=pointers[ids[0]],b=pointers[ids[1]],d=Math.hypot(a.x-b.x,a.y-b.y);
+   if(pinch>0&&d>0)dist=Math.max(3.6,Math.min(10,dist*pinch/d));pinch=d;return}
+  az-=dx*0.008;pol=Math.max(0.45,Math.min(1.5,pol-dy*0.005));
+ });
+ function endP(e){delete pointers[e.pointerId];if(!Object.keys(pointers).length)pinch=0}
+ canvas.addEventListener("pointerup",endP);
+ canvas.addEventListener("pointercancel",endP);
+ canvas.addEventListener("wheel",function(e){e.preventDefault();
+  dist=Math.max(3.6,Math.min(10,dist*(e.deltaY>0?1.09:0.92)))},{passive:false});
+
+ var playing=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ var speed=1,elapsed=0,last=performance.now(),alive=true,raf=0;
+ var finTotal=MQ_FIN_STEPS.reduce(function(a,s){return a+s.dur},0);
+ function meta(){
+  metaEl.textContent=curEx.name+" · "+curEx.equip+(grip?" · "+grip:"")+
+   (uni?" · Unilateral":"")+" · Tempo D2";
+ }
+ meta();
+ function frameState(){
+  if(mode==="finisher"){
+   var t=elapsed%finTotal,acc=0,idx=0,local=0;
+   for(var i=0;i<MQ_FIN_STEPS.length;i++){
+    if(t<acc+MQ_FIN_STEPS[i].dur){idx=i;local=t-acc;break}
+    acc+=MQ_FIN_STEPS[i].dur;
+   }
+   var poseT=0,work=0.3,counter="",sub=MQ_FIN_STEPS[idx].title;
+   if(idx===0){poseT=mqRepT((local/2.6)%1)*0.85;work=0.7;
+    sub="1 · Termina los ejercicios del músculo con el protocolo 4D";}
+   else if(idx===1){poseT=0;work=0.25;
+    sub="2 · Carga ligera en "+curEx.name.toLowerCase()+", un finalizador seguro";}
+   else if(idx===2){var rep=Math.min(50,Math.floor(local/2.6)+1);
+    var rp=mqRepPhase((local/2.6)%1);poseT=rp.t;work=Math.max(rp.work,0.65+0.35*(rep/50));
+    counter=rep+"<small>de 50 · al fallo técnico</small>";
+    sub="3 · 50 repeticiones con tempo completo · "+rp.label;}
+   else if(idx===3){var pr=Math.min(20,Math.floor(local/1.6)+1);
+    var pp=mqRepPhase((local/1.6)%1);poseT=0.38*pp.t;work=1;
+    counter=pr+"<small>de 20 · parciales en estiramiento</small>";
+    sub="4 · Sin soltar: 20 parciales · "+pp.label;}
+   else{poseT=0;work=0.2;
+    sub="5 · Registra ejercicio y carga: la próxima sesión, un escalón más";}
+   return{t:poseT,work:work,phase:["Protocolo 4D","Carga ligera","50 al fallo","20 parciales","Registro D4"][idx],
+    sub:sub,counter:counter,prog:t/finTotal,step:idx,pulse:(idx===2||idx===3)?1:0};
+  }
+  var u=(elapsed%6.5),t,phase,work,pulse=0;
+  if(u<1){t=0;phase="Estiramiento · 1 s";work=0.6}
+  else if(u<3){t=mqEase((u-1)/2);phase="Concéntrica lenta";work=1;pulse=1}
+  else if(u<4){t=1;phase="Aprieta · 1 s";work=1;pulse=1}
+  else{t=1-mqEase((u-4)/2.5);phase="Excéntrica lenta";work=0.55}
+  if(curEx.mods&&curEx.mods.indexOf("parcial")>=0)t=t*0.55;
+  return{t:t,work:work,phase:phase,
+   sub:phase+" · "+curEx.primary.split(" (")[0],
+   counter:"",prog:u/6.5,step:-1,pulse:pulse};
+ }
+ function draw(){
+  var st=frameState();
+  var j=mqJoints(pose,st.t,uni);
+  man.update(j,grip);props.update(j);
+  man.materials.target.emissiveIntensity=0.55+st.work*1.5+(st.pulse?Math.sin(performance.now()/160)*0.35:0);
+  man.materials.target.color.setHSL(0.995,0.92,0.34+st.work*0.14);
+  phaseEl.textContent=st.phase;
+  if(subEl.textContent!==st.sub)subEl.textContent=st.sub;
+  if(st.counter){counterEl.style.display="";counterEl.innerHTML=st.counter}
+  else counterEl.style.display="none";
+  progEl.style.width=(st.prog*100).toFixed(1)+"%";
+  if(mode==="finisher")root.querySelectorAll("[data-mq-step]").forEach(function(b,i){
+   b.classList.toggle("on",i===st.step)});
+  applyCamera();
+  renderer.render(scene,camera);
+ }
+ function loop(now){
+  if(!alive)return;raf=requestAnimationFrame(loop);
+  var dt=Math.min(0.05,(now-last)/1000);last=now;
+  if(playing)elapsed+=dt*speed;
+  draw();
+ }
+ raf=requestAnimationFrame(loop);
+ function setPlaying(p){playing=p;last=performance.now();
+  playBtn.textContent=playing?"❚❚ Pausar":"▶ Reproducir"}
+ setPlaying(playing);
+ playBtn.onclick=function(){setPlaying(!playing)};
+ root.querySelectorAll("[data-mq-speed]").forEach(function(b){b.onclick=function(){
+  speed=parseFloat(b.getAttribute("data-mq-speed"));
+  root.querySelectorAll("[data-mq-speed]").forEach(function(x){
+   x.classList.toggle("ghost",x!==b)})}});
+ root.querySelectorAll("[data-mq-view]").forEach(function(b){b.onclick=function(){
+  var v=b.getAttribute("data-mq-view");
+  az=v==="front"?0:v==="side"?Math.PI/2:Math.PI;pol=1.18}});
+ root.querySelector("[data-mq-reset]").onclick=function(){
+  az=home.az;pol=home.pol;dist=home.dist;targetY=home.targetY};
+ var restart=root.querySelector("[data-mq-restart]");
+ if(restart)restart.onclick=function(){elapsed=0;setPlaying(true)};
+ root.querySelectorAll("[data-mq-step]").forEach(function(b){b.onclick=function(){
+  var idx=parseInt(b.getAttribute("data-mq-step"),10),acc=0;
+  for(var i=0;i<idx;i++)acc+=MQ_FIN_STEPS[i].dur;
+  elapsed=acc+0.01;setPlaying(true)}});
+ var demoBtn=root.querySelector("[data-mq-demo]"),demo=false;
+ demoBtn.onclick=function(){
+  demo=!demo;root.classList.toggle("demo-full",demo);
+  demoBtn.textContent=demo?"✕ Salir de demostración":"⛶ Modo demostración";
+  document.body.style.overflow=demo?"hidden":"";
+  if(demo&&root.requestFullscreen){try{var p=root.requestFullscreen();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+  if(!demo&&document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();
+  setTimeout(resize,60);setTimeout(resize,350);
+ };
+ function onFs(){if(!document.fullscreenElement&&demo){
+   demo=false;root.classList.remove("demo-full");
+   demoBtn.textContent="⛶ Modo demostración";document.body.style.overflow="";
+   setTimeout(resize,60)}}
+ document.addEventListener("fullscreenchange",onFs);
+ draw();
+ var api={
+  setExercise:function(newEx){
+   curEx=newEx;fam=mqFamily(newEx);pose=mqPose(fam,newEx);
+   uni=mqUni(newEx);grip=mqGrip(newEx);
+   scene.remove(man.root);scene.remove(props.group);
+   man=mqBuildMannequin(scene,newEx.group);
+   props=mqProps(scene,man.materials,newEx,fam);
+   frameFor();home={az:az,pol:pol,dist:dist,targetY:targetY};
+   elapsed=0;meta();draw();
+  },
+  destroy:function(){
+   alive=false;cancelAnimationFrame(raf);
+   window.removeEventListener("resize",resize);
+   document.removeEventListener("fullscreenchange",onFs);
+   document.body.style.overflow="";
+   scene.traverse(function(o){if(o.geometry)o.geometry.dispose();
+    if(o.material)o.material.dispose()});
+   renderer.dispose();if(renderer.forceContextLoss)renderer.forceContextLoss();
+  }
+ };
+ window._mqStops=window._mqStops||[];window._mqStops.push(api.destroy);
+ return api;
+}
+function mannequinBlockHTML(ex){
+ if(MQ_SUPPORTED.indexOf(ex.pattern)<0)return "";
+ return '<div class="mq-open"><button class="btn" data-mq-open>▶ Muñeco 3D: ver cómo se hace</button>'+
+  '<span class="mq-note">Maniquí 3D ilustrativo que ejecuta el ejercicio con el tempo D2 '+
+  '(cuatro tiempos: concéntrica lenta de unos 2 s, aprieta 1 s en contracción, excéntrica lenta de 2-3 s y 1 s en estiramiento), con el músculo '+
+  'principal en rojo. Arrastra para girarlo. No es un vídeo real.</span></div>'+
+  '<div data-mq-slot></div>';
+}
+function bindMannequinFicha(ex){
+ var btn=document.querySelector("[data-mq-open]");if(!btn)return;
+ btn.onclick=function(){
+  var slot=document.querySelector("[data-mq-slot]");
+  btn.disabled=true;btn.textContent="Muñeco 3D en marcha ↓";
+  mqCreateViewer(slot,ex,"ficha");
+  slot.scrollIntoView({behavior:"smooth",block:"center"});
+ };
+}
+function finisherDemoHTML(){
+ var opts=GROUPS.map(function(g){var f=finisherPick(g.id);
+  return f?'<option value="'+g.id+'"'+(g.id==="cuadriceps"?" selected":"")+'>'+
+   g.name+" · "+esc(f.name)+"</option>":""}).join("");
+ return '<section class="blk">'+secHead('Míralo en <span>3D</span>: el DARK FINISHER paso a paso',
+  'El muñeco 3D de DARK MUSCLE ejecuta la demostración guiada del 50+20 con subtítulos y contador de repeticiones, para que puedas enseñarla en persona desde el móvil.')+
+  '<div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">'+
+  '<div style="flex:1;min-width:230px"><label class="fl" for="fin-demo-group">Finalizador por grupo muscular</label>'+
+  '<select id="fin-demo-group">'+opts+'</select></div>'+
+  '<button class="btn" id="fin-demo-open">▶ Ver demostración 3D del 50+20</button></div>'+
+  '<p class="mq-note" style="margin-top:10px">Ejemplo por defecto: extensión de cuádriceps en máquina, el finalizador de Alexey. '+
+  'Maniquí 3D ilustrativo, no un vídeo real: contenido educativo general, con carga ligera y solo en finalizadores seguros.</p>'+
+  '<div data-fin-demo-slot></div></div></section>';
+}
+function bindFinisherDemo(){
+ var btn=document.getElementById("fin-demo-open");if(!btn)return;
+ var sel=document.getElementById("fin-demo-group"),viewer=null;
+ btn.onclick=function(){
+  var ex=finisherPick(sel.value)||exBySlug("extension-de-cuadriceps-en-maquina");
+  var slot=document.querySelector("[data-fin-demo-slot]");
+  if(viewer&&viewer.setExercise)viewer.setExercise(ex);
+  else viewer=mqCreateViewer(slot,ex,"finisher");
+  btn.textContent="↺ Cambiar finalizador y reiniciar demo";
+  slot.scrollIntoView({behavior:"smooth",block:"center"});
+ };
+ sel.onchange=function(){if(viewer&&viewer.setExercise){
+  var ex=finisherPick(sel.value);if(ex)viewer.setExercise(ex)}};
 }
 
 /* ============ Artículos educativos ============ */
@@ -1689,40 +2455,108 @@ function toggleFav(slug){
  saveState(true);
 }
 function addToWorkout(slug){
- for(var i=0;i<WO.length;i++)if(WO[i].slug===slug){toast("Ya está en tu sesión");return}
- WO.push({slug:slug,sets:3,reps:10,rest:90});saveState(true);toast(exBySlug(slug).name+" añadido a tu sesión ("+WO.length+")");
+ WO.push({slug:slug,sets:3,reps:10,rest:90,rir:1,tempo:"D2 completo",finisher:false,partials:0});
+ saveState(true);
+ var copies=WO.filter(function(w){return w.slug===slug}).length;
+ toast(exBySlug(slug).name+" añadido a tu sesión ("+WO.length+" entradas"+(copies>1?", copia "+copies:"")+")");
 }
 function variantsOf(ex){return liveEx().filter(function(e){return e.slug!==ex.slug&&e.group===ex.group&&e.pattern===ex.pattern}).slice(0,4)}
 function alternativesOf(ex){var v=liveEx().filter(function(e){return e.slug!==ex.slug&&e.group===ex.group&&e.pattern!==ex.pattern});
  v.sort(function(a,b){return (a.equip===ex.equip?1:0)-(b.equip===ex.equip?1:0)});return v.slice(0,4)}
-/* Tarjeta visual descargable (canvas) con identidad DARK MUSCLE */
+/* Tarjeta visual descargable (canvas) con identidad DARK MUSCLE.
+   Ajuste de raíz: wrap por palabras midiendo el ancho real con measureText,
+   márgenes seguros del 8% y autoajuste de fuente hasta que título y cuerpo
+   quepan completos sin tocar el pie de marca. Ninguna línea se corta. */
+function cardWrap(x,text,maxW){
+ var words=String(text).split(/\s+/).filter(Boolean),lines=[],line="";
+ words.forEach(function(w){
+  while(x.measureText(w).width>maxW&&w.length>1){
+   var cut=w.length-1;
+   while(cut>1&&x.measureText(w.slice(0,cut)).width>maxW)cut--;
+   if(line){lines.push(line);line=""}
+   lines.push(w.slice(0,cut));w=w.slice(cut);
+  }
+  var test=line?line+" "+w:w;
+  if(x.measureText(test).width<=maxW)line=test;
+  else{if(line)lines.push(line);line=w}
+ });
+ if(line)lines.push(line);
+ return lines.length?lines:[""];
+}
 function shareCard(title,lines,filename,story){
- var H=story?1920:1350;
- var c=document.createElement("canvas");c.width=1080;c.height=H;var x=c.getContext("2d");
- x.fillStyle="#050505";x.fillRect(0,0,1080,H);
- var g=x.createLinearGradient(0,H-450,1080,H);g.addColorStop(0,"rgba(225,6,0,0)");g.addColorStop(1,"rgba(225,6,0,.55)");x.fillStyle=g;x.fillRect(0,0,1080,H);
- x.fillStyle="#e10600";x.fillRect(70,90,90,10);
- x.fillStyle="#fff";x.font="800 54px 'Barlow Condensed',sans-serif";x.fillText("DARK MUSCLE",70,175);
- x.fillStyle="#a7a7b3";x.font="600 27px 'Barlow Condensed',sans-serif";x.fillText("E X E R C I S E   I N T E L L I G E N C E",72,215);
- x.fillStyle="#fff";x.font="800 92px 'Barlow Condensed',sans-serif";
- var words=title.toUpperCase().split(" "),line="",yy=story?560:400;
- words.forEach(function(w){if((line+" "+w).length>18){x.fillText(line,70,yy);yy+=96;line=w}else line=line?line+" "+w:w});
- if(line){x.fillText(line,70,yy);yy+=60}
- x.font="500 40px Barlow,sans-serif";x.fillStyle="#e3e3ea";yy+=40;
- lines.forEach(function(l){x.fillText(l,70,yy);yy+=58});
- x.fillStyle="#ff2a1f";x.font="700 34px 'Barlow Condensed',sans-serif";
- x.fillText("UNDERSTAND THE MOVEMENT. MASTER THE MUSCLE.",70,H-110);
- x.fillStyle="#a7a7b3";x.font="500 30px Barlow,sans-serif";x.fillText("Creado por Alexey Martínez · @alexeymbonafau",70,H-60);
- function dl(){var a=document.createElement("a");a.href=c.toDataURL("image/png");a.download=filename;document.body.appendChild(a);a.click();a.remove();
+ var W=1080,H=story?1920:1350,MX=Math.round(W*0.08),maxW=W-MX*2;
+ var c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d");
+ x.fillStyle="#050505";x.fillRect(0,0,W,H);
+ var g=x.createLinearGradient(0,H-520,W,H);g.addColorStop(0,"rgba(225,6,0,0)");
+ g.addColorStop(1,"rgba(225,6,0,.55)");x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle="rgba(225,6,0,.5)";x.lineWidth=3;
+ x.strokeRect(MX-28,64,W-(MX-28)*2,H-128);
+ x.fillStyle="#e10600";x.fillRect(MX,110,90,10);
+ x.fillStyle="#fff";x.font="800 56px 'Barlow Condensed',sans-serif";
+ x.fillText("DARK MUSCLE",MX,192);
+ x.fillStyle="#a7a7b3";x.font="600 27px 'Barlow Condensed',sans-serif";
+ x.fillText("E X E R C I S E   I N T E L L I G E N C E",MX+2,234);
+ var footerTop=H-230,bodyTop=story?640:470;
+ var titleSize=104,bodySize=42,titleLines=[],bodyLines=[];
+ function layout(){
+  x.font="800 "+titleSize+"px 'Barlow Condensed',sans-serif";
+  titleLines=cardWrap(x,String(title).toUpperCase(),maxW);
+  x.font="500 "+bodySize+"px Barlow,sans-serif";
+  bodyLines=[];
+  lines.forEach(function(l){cardWrap(x,l,maxW).forEach(function(w){bodyLines.push(w)})});
+  return titleLines.length*titleSize*1.04+56+bodyLines.length*bodySize*1.42;
+ }
+ var avail=footerTop-bodyTop+titleSize;
+ while(layout()>avail&&(titleSize>44||bodySize>24)){
+  if(titleSize>52)titleSize-=6;
+  if(bodySize>26)bodySize-=3;
+  avail=footerTop-bodyTop+titleSize;
+ }
+ var yy=bodyTop;
+ x.fillStyle="#fff";x.font="800 "+titleSize+"px 'Barlow Condensed',sans-serif";
+ titleLines.forEach(function(l){x.fillText(l,MX,yy);yy+=titleSize*1.04});
+ yy+=44;
+ x.font="500 "+bodySize+"px Barlow,sans-serif";x.fillStyle="#e3e3ea";
+ bodyLines.forEach(function(l){x.fillText(l,MX,yy);yy+=bodySize*1.42});
+ x.fillStyle="#ff2a1f";x.font="700 36px 'Barlow Condensed',sans-serif";
+ cardWrap(x,"UNDERSTAND THE MOVEMENT. MASTER THE MUSCLE.",maxW)
+  .forEach(function(l,i){x.fillText(l,MX,H-150+i*42)});
+ x.fillStyle="#a7a7b3";x.font="500 30px Barlow,sans-serif";
+ x.fillText("Creado por Alexey Martínez · @alexeymbonafau",MX,H-72);
+ var url=c.toDataURL("image/png");
+ window._lastCard={title:title,filename:filename,width:W,height:H,url:url,
+  titleLines:titleLines,bodyLines:bodyLines,titleSize:titleSize,bodySize:bodySize};
+ function dl(){var a=document.createElement("a");a.href=url;a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
   toast("Tarjeta DARK MUSCLE descargada")}
- if(navigator.share&&navigator.canShare&&c.toBlob){
-  c.toBlob(function(blob){
-   try{var f=new File([blob],filename,{type:"image/png"});
-    if(navigator.canShare({files:[f]})){navigator.share({files:[f],title:"DARK MUSCLE EXERCISE INTELLIGENCE",text:title+" · UNDERSTAND THE MOVEMENT. MASTER THE MUSCLE."}).then(function(){toast("Tarjeta compartida")},function(){dl()});return}
-   }catch(e){}
-   dl();
-  },"image/png");
- }else dl();
+ function share(){
+  if(navigator.share&&navigator.canShare&&c.toBlob){
+   c.toBlob(function(blob){
+    try{var f=new File([blob],filename,{type:"image/png"});
+     if(navigator.canShare({files:[f]})){
+      navigator.share({files:[f],title:"DARK MUSCLE EXERCISE INTELLIGENCE",
+       text:title+" · UNDERSTAND THE MOVEMENT. MASTER THE MUSCLE."})
+       .then(function(){toast("Tarjeta compartida")},function(){});
+      return}
+    }catch(e){}
+    dl();
+   },"image/png");
+  }else dl();
+ }
+ var modal=document.getElementById("modal"),box=document.getElementById("modalbox");
+ if(modal&&box){
+  box.innerHTML='<h3 style="font-size:30px;margin-bottom:12px">Tu tarjeta <span style="color:var(--red2)">DARK MUSCLE</span></h3>'+
+   '<img id="card-preview" alt="Tarjeta compartible: '+esc(title)+'" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line)">'+
+   '<p style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px">'+
+   '<button class="btn" id="card-share">Compartir / descargar</button>'+
+   '<button class="btn ghost" id="card-close">Cerrar</button></p>';
+  modal.classList.add("on");
+  if(c.toBlob)c.toBlob(function(b){var im=document.getElementById("card-preview");
+   if(im&&b)im.src=URL.createObjectURL(b)},"image/png");
+  document.getElementById("card-share").onclick=share;
+  document.getElementById("card-close").onclick=function(){modal.classList.remove("on")};
+  modal.onclick=function(e){if(e.target===modal)modal.classList.remove("on")};
+ }else share();
 }
 /* ============ DARK MUSCLE METHOD 4D™ — sistema creado por Alexey ============
    THE FOUR-DIMENSION HYPERTROPHY SYSTEM: D1 Tension, D2 Execution, D3 Dosage,
@@ -1745,11 +2579,11 @@ var METHOD_DIMS=[
  "Registra carga y repeticiones de cada serie efectiva: sin registro no hay D4."],
  prueba:"En tu próximo ejercicio principal: haz 2 series de aproximación y una última serie efectiva a RIR 1. Anota carga y repeticiones. Eso es D1 en acción."},
 {id:"d2",code:"D2",name:"EXECUTION",es:"Ejecución",tag:"Control total",
- que:"D2 es cómo ejecutas cada repetición: tempo controlado (excéntrico de 2-3 segundos, pausa de 1 segundo en la posición de estiramiento, concéntrico potente sin impulso), recorrido completo y trayectoria constante. Si la técnica se rompe, la serie termina.",
- porque:"La misma carga produce estímulos muy distintos según cómo se mueva. El excéntrico controlado y la pausa en estiramiento eliminan el rebote, mantienen la tensión donde el músculo está alargado y hacen cada repetición comparable con la anterior: sin esa constancia, progresar es adivinar.",
- aplica:["Excéntrico de 2-3 segundos contando mentalmente en cada repetición.",
- "Pausa de 1 segundo en la posición de estiramiento, manteniendo la tensión (sin apoyar la carga).",
- "Concéntrico potente y decidido, sin impulso ni balanceo del tronco.",
+ que:"D2 es cómo ejecutas cada repetición: tempo controlado (concéntrica lenta de unos 2 segundos, 1 segundo apretando en la máxima contracción, excéntrica lenta de 2-3 segundos y 1 segundo en el máximo estiramiento, sin impulso), recorrido completo y trayectoria constante. Si la técnica se rompe, la serie termina.",
+ porque:"La misma carga produce estímulos muy distintos según cómo se mueva. La concéntrica lenta, el segundo apretando, la excéntrica controlada y la pausa en estiramiento eliminan el rebote, mantienen la tensión donde el músculo está alargado y hacen cada repetición comparable con la anterior: sin esa constancia, progresar es adivinar.",
+ aplica:["Concéntrica lenta, de unos 2 segundos, mirando el músculo trabajar, sin impulso ni balanceo.",
+ "Aprieta 1 segundo en el punto de máxima contracción.",
+ "Excéntrica lenta de 2-3 segundos y 1 segundo en el máximo estiramiento, manteniendo la tensión (sin apoyar la carga).",
  "Recorrido completo que tu movilidad permite con control, y la misma trayectoria en todas las repeticiones."],
  errores:["Dejar caer la carga en la fase excéntrica y perder justo la mitad del estímulo.",
  "Rebotar en el fondo (pecho, sentadilla, curl) usando el impulso elástico en lugar del músculo.",
@@ -1757,7 +2591,7 @@ var METHOD_DIMS=[
  reglas:["Si la última repetición parece otro ejercicio, la serie terminó antes: para ahí.",
  "Tempo idéntico en la primera y en la última repetición de la serie.",
  "Graba una serie al mes y compárala con la ficha: la técnica se audita, no se imagina."],
- prueba:"Elige un aislamiento en polea y haz una serie con tempo 3-1-potente. Sentirás el músculo trabajar con mucha menos carga: eso es D2."},
+ prueba:"Elige un aislamiento en polea y haz una serie con el tempo completo: sube lento, aprieta 1 s, baja lento y estira 1 s. Sentirás el músculo trabajar con mucha menos carga: eso es D2."},
 {id:"d3",code:"D3",name:"DOSAGE",es:"Dosificación",tag:"La dosis exacta",
  que:"D3 fija cuánto entrenas: esquema por tipo de ejercicio y volumen semanal por músculo según tu nivel. Principales/compuestos: 3-4 series efectivas de 5-10 repeticiones con descansos de 2-3 minutos. Aislamiento: 2-3 series de 10-20 repeticiones con descansos de 60-90 segundos.",
  porque:"La literatura muestra una relación dosis-respuesta entre series semanales por músculo y ganancia de masa muscular, con rendimientos decrecientes (Schoenfeld, Ogborn y Krieger, 2017): más volumen ayuda hasta un punto, y a partir de ahí solo añade fatiga que retrasa la recuperación. La dosis útil depende de tu nivel, tu recuperación y tu constancia; por eso D3 se calcula, no se copia.",
@@ -1894,7 +2728,7 @@ function methodBlockHTML(ex,prof){
  var loadCrit=sc.comp?
   "Carga máxima que permita técnica perfecta en "+ex.name.toLowerCase()+": si "+(ex.secondary[0]?ex.secondary[0].toLowerCase():"los secundarios")+" roba el trabajo o el recorrido se acorta, sobra peso. Aproximación: "+sc.approach+".":
   "Carga que te lleve cerca del fallo técnico dentro del rango sin balanceo: en "+ex.name.toLowerCase()+" el implemento ("+ex.equip.toLowerCase()+") debe moverse solo por "+ex.primary.toLowerCase()+". Aproximación: "+sc.approach+".";
- var execCrit="Tempo D2: excéntrico de 2-3 s, pausa de 1 s en el estiramiento y concéntrico potente sin impulso. Clave de esta ficha: "+prof.cue+" Si la técnica se rompe, la serie termina.";
+ var execCrit="Tempo D2 en cuatro tiempos: concéntrica lenta (~2 s), aprieta 1 s en máxima contracción, excéntrica lenta (2-3 s) y 1 s en máximo estiramiento, sin impulso. Clave de esta ficha: "+prof.cue+" Si la técnica se rompe, la serie termina.";
  var doseCrit=(sc.comp?"Compuesto":"Aislamiento")+" · Vector "+v.v+" ("+v.why+"): "+sc.sets+" series efectivas de "+sc.reps+", descanso "+sc.rest+", "+sc.rir+". Rangos educativos generales del método, no una prescripción personal: ajusta con la calculadora D3 y tu recuperación.";
  var adaptCrit="Doble progresión: completa el techo del rango ("+sc.reps+") en todas las series con técnica perfecta y sube "+inc+"; vuelve a la parte baja del rango. Registra cada sesión. Descarga si el rendimiento cae dos sesiones seguidas o cada 4-6 semanas.";
  return '<div class="card full" style="border-color:#571512;background:linear-gradient(160deg,#170607,#111114 55%)">'+
@@ -2034,7 +2868,7 @@ function weekHTML(week,group,level,days){
    var ex=exBySlug(it.slug);
    return '<div class="week-item"><div><a href="#/ejercicio/'+ex.slug+'" style="font-weight:700">'+esc(ex.name)+'</a> '+vectorTag(ex)+
    (it.serieDark?' <span class="tag red">★ DARK FINISHER '+(level==="Principiante"?"30+10":"50+20")+'</span>':"")+
-   '<small>'+groupById(it.group).name+' · '+esc(ex.equip)+' · tempo D2: excéntrico 2-3 s + pausa 1 s en estiramiento</small>'+
+   '<small>'+groupById(it.group).name+' · '+esc(ex.equip)+' · tempo D2: sube lento + aprieta 1 s + baja lento + estira 1 s</small>'+
    (it.serieDark?'<small style="color:#ffb3ab">DARK FINISHER '+(level==="Principiante"?"30+10":"50+20")+': tras los ejercicios del músculo, carga ligera, '+(level==="Principiante"?"30":"50")+' repeticiones hasta el fallo técnico y '+(level==="Principiante"?"10":"20")+' parciales en estiramiento, sin soltar.</small>':"")+
    (it.serieDarkNote?'<small style="color:#ffb3ab">'+esc(it.serieDarkNote)+'</small>':"")+'</div>'+
    '<div style="text-align:right"><strong>'+it.sets+' × '+esc(it.reps)+'</strong><small>descanso '+esc(it.rest)+'</small></div></div>';
@@ -2114,7 +2948,7 @@ function bindFinisherGen(){
   addXP(15,"DARK FINISHER "+reps+" completado");
   shareCard("DARK FINISHER "+reps+" completado",
    ["★ "+g.name.toUpperCase()+" · "+FIN_GEN.level.toUpperCase(),
-    f.name.slice(0,44),
+    f.name,
     reps.split("+")[0]+" repeticiones al fallo técnico",
     "+ "+reps.split("+")[1]+" parciales en estiramiento",
     "DARK MUSCLE METHOD 4D™"],
@@ -2198,7 +3032,7 @@ var DIM_TEST=[
   ["La máxima que pueda mover, aunque la técnica cambie","d1",2],
   ["Muy ligera, para no cansarme","d1",1]]},
  {q:"¿Cómo ejecutas cada repetición?",opts:[
-  ["Excéntrico controlado, pausa en estiramiento y concéntrico potente","d2",0],
+  ["Concéntrica lenta, aprieta 1 s, excéntrica lenta y estira 1 s","d2",0],
   ["Rápido, aprovechando el rebote abajo","d2",2],
   ["Sin pensar en el tempo: subo y bajo","d2",2],
   ["Controlado al principio, con impulso cuando llega la fatiga","d2",1]]},
@@ -2234,7 +3068,7 @@ var DIM_TEST=[
   ["Una serie al fallo para calentar","d1",2]]}];
 var DIM_RESULT={
  d1:{title:"Te falta D1 · TENSION",text:"Tu palanca es la carga con criterio: aproximación progresiva y series efectivas con la carga máxima que permita técnica perfecta, la última cerca del fallo técnico. Empieza hoy en tu ejercicio principal: 2 series de aproximación y una última a RIR 1, registrada."},
- d2:{title:"Te falta D2 · EXECUTION",text:"Tu palanca es la ejecución: excéntrico de 2-3 segundos, pausa de 1 segundo en estiramiento y concéntrico potente. Si la técnica se rompe, la serie termina. Prueba hoy una serie en polea con tempo 3-1-potente y siente el músculo con menos carga."},
+ d2:{title:"Te falta D2 · EXECUTION",text:"Tu palanca es la ejecución: concéntrica lenta, 1 segundo apretando en contracción, excéntrica lenta y 1 segundo en estiramiento. Si la técnica se rompe, la serie termina. Prueba hoy una serie en polea con el tempo completo (sube lento, aprieta 1 s, baja lento, estira 1 s) y siente el músculo con menos carga."},
  d3:{title:"Te falta D3 · DOSAGE",text:"Tu palanca es la dosis: esquema por tipo de ejercicio, volumen semanal según tu nivel con la calculadora D3 y el DARK FINISHER 50+20 como cierre contando en ese volumen. Genera tu finisher arriba y calcula tu dosis esta semana."},
  d4:{title:"Te falta D4 · ADAPTATION",text:"Tu palanca es la progresión medible: registro de cada sesión y doble progresión, primero repeticiones y después carga, con descarga cuando el rendimiento cae dos sesiones seguidas. Elige tu ejercicio principal y busca esta semana una repetición más con la misma técnica."}};
 var DIM_ANSWERS={};
@@ -2297,7 +3131,7 @@ function viewMethod(){
  var h='<div class="wrap"><div class="crumbs"><a href="#/">Inicio</a> / El Método</div>';
  h+='<div class="method-hero"><div class="kicker">DARK MUSCLE METHOD 4D™ · THE FOUR-DIMENSION HYPERTROPHY SYSTEM</div>'+
  '<h2>Entrena con <span>sistema</span>.<br>Progresa con <span>datos</span>.</h2>'+
- '<p class="lead"><strong style="color:#fff">Creado por Alexey — DARK MUSCLE.</strong> Culturista y estudiante de TSAF (formación en curso), Alexey creó el Método 4D para responder a una pregunta simple: ¿qué tiene que pasar en cada serie para que el entrenamiento se convierta en progreso medible? Su respuesta son cuatro dimensiones que se aplican igual en cada ejercicio, más un protocolo para elegirlos y una serie firma para cerrar cada músculo.</p>'+
+ '<p class="lead"><strong style="color:#fff">Creado por Alexey — DARK MUSCLE.</strong> Alexey — fundador de DARK MUSCLE, culturista en proceso y estudiante TSAF (formación en curso) — creó el Método 4D para responder a una pregunta simple: ¿qué tiene que pasar en cada serie para que el entrenamiento se convierta en progreso medible? Su respuesta son cuatro dimensiones que se aplican igual en cada ejercicio, más un protocolo para elegirlos y una serie firma para cerrar cada músculo.</p>'+
  '<p class="lead" style="font-size:16px;color:#d6d6de">Filosofía del método: la carga es una herramienta, no el objetivo. El objetivo es aplicar tensión al músculo correcto, con una ejecución que puedas repetir idéntica, en la dosis que puedas recuperar, progresando semana a semana con registro. Criterio, constancia y progresión medible. Y el método completo, gratuito para todo el mundo.</p>'+
  '<p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" data-goto-tool="constructor">Crear mi semana con el Constructor 4D</button>'+
  '<button class="btn ghost" data-goto-tool="dosage">Calcular mi dosis D3</button>'+
@@ -2319,7 +3153,7 @@ function viewMethod(){
  h+='<div class="card"><ol class="steps">'+
  '<li><strong>D1 · Aproximación:</strong> 1-2 series progresivas (≈50 % y ≈75 % de la carga efectiva) sin fatigarte, para preparar el gesto y calibrar el día.</li>'+
  '<li><strong>D1 · Series efectivas:</strong> carga máxima que permita técnica perfecta. La última serie, cerca del fallo técnico (RIR 0-2 según nivel y ejercicio).</li>'+
- '<li><strong>D2 · Cada repetición:</strong> excéntrico de 2-3 segundos, pausa de 1 segundo en la posición de estiramiento, concéntrico potente sin impulso. Recorrido completo y trayectoria constante. Si la técnica se rompe, la serie termina.</li>'+
+ '<li><strong>D2 · Cada repetición:</strong> concéntrica lenta de unos 2 segundos, 1 segundo apretando en la máxima contracción, excéntrica lenta de 2-3 segundos y 1 segundo en el máximo estiramiento, sin impulso. Recorrido completo y trayectoria constante. Si la técnica se rompe, la serie termina.</li>'+
  '<li><strong>D3 · Esquema:</strong> compuestos 3-4 series efectivas de 5-10 repeticiones (descanso 2-3 min); aislamiento 2-3 series de 10-20 (descanso 60-90 s). Volumen semanal por músculo según tu nivel, con la calculadora D3.</li>'+
  '<li><strong>DARK FINISHER 50+20 (protocolo estrella de D3):</strong> tras terminar los ejercicios del músculo, carga ligera, 50 repeticiones seguidas hasta el fallo técnico y 20 parciales en estiramiento sin soltar. Una vez por sesión y músculo, contando en el volumen semanal (ver abajo).</li>'+
  '<li><strong>D4 · Registro y progresión:</strong> anota carga, repeticiones y RIR. Doble progresión: primero el techo de repeticiones en todas las series, después el incremento mínimo de carga. Descarga si el rendimiento cae dos sesiones seguidas o cada 4-6 semanas.</li>'+
@@ -2347,6 +3181,7 @@ function viewMethod(){
  '<div class="grid g3" style="margin-top:14px">'+GROUPS.map(function(g){var f=finisherPick(g.id);
   return f?'<div class="card" style="background:rgba(0,0,0,.35)"><span class="tag red">'+g.name+'</span><h3 style="margin-top:9px"><a href="#/ejercicio/'+f.slug+'">'+esc(f.name)+'</a></h3><p>50 ligeras al fallo técnico + 20 '+(FINISHER_PARTIAL[f.pattern]||"parciales en estiramiento")+'.</p></div>':""}).join("")+'</div>'+
  '</div></section>';
+ h+=finisherDemoHTML();
  h+='<section class="blk">'+secHead('Vector <span>Protocol</span>','Cómo elegir los ejercicios de cada sesión: un ancla mecánica, un ejercicio de rango y una variante de progresión por músculo. Orden de ejecución: A → B → C.');
  h+='<div class="vec-grid">'+VECTORS.map(function(v){
   return '<div class="vec-card"><div class="vcode">'+v.id+'</div><h3>'+v.name+'</h3><p style="color:var(--red2);font-weight:700">'+v.tag+'</p>'+
@@ -2358,7 +3193,7 @@ function viewMethod(){
   ["aperturas-en-polea-alta","B","3 × 10-15","90 s"],
   ["press-inclinado-con-mancuernas","B","3 × 8-12","90 s-2 min"],
   ["pec-deck-contractora","C","2-3 × 12-20 + ★ DARK FINISHER 50+20","60-90 s"]];
- h+='<section class="blk">'+secHead('Ejemplo: sesión de <span>pecho</span> con el Método 4D','Así se ve el protocolo completo aplicado a un músculo, ejercicio a ejercicio. Tempo D2 en todo: excéntrico 2-3 s, pausa 1 s en estiramiento, concéntrico potente.');
+ h+='<section class="blk">'+secHead('Ejemplo: sesión de <span>pecho</span> con el Método 4D','Así se ve el protocolo completo aplicado a un músculo, ejercicio a ejercicio. Tempo D2 en todo: concéntrica lenta, aprieta 1 s en contracción, excéntrica lenta y 1 s en estiramiento.');
  h+='<div class="card">'+ejemplo.map(function(x,i){
   var e=exBySlug(x[0]);
   return '<div class="week-item"><div><strong>'+(i+1)+'. <a href="#/ejercicio/'+x[0]+'">'+esc(e.name)+'</a></strong> <span class="tag red">Vector '+x[1]+'</span>'+
@@ -2381,11 +3216,11 @@ function viewMethod(){
  h+='<section class="blk">'+founderHTML()+'</section></div>';
  setTimeout(function(){
   bindGotoTool(document.getElementById("app"));bindCards(document.getElementById("app"));
-  bindFinisherGen();bindSemanaDark();bindDimTest();
+  bindFinisherGen();bindSemanaDark();bindDimTest();bindFinisherDemo();
   document.getElementById("m-card-system").onclick=function(){shareCard("Método 4D",["DARK MUSCLE METHOD 4D™","D1 Tension · D2 Execution","D3 Dosage · D4 Adaptation","Vector A/B/C + DARK FINISHER 50+20","Creado por Alexey — DARK MUSCLE"],"dark-muscle-metodo-4d.png")};
   document.querySelectorAll("[data-dim-card]").forEach(function(b){b.onclick=function(){
    var d=METHOD_DIMS.filter(function(x){return x.id===b.getAttribute("data-dim-card")})[0];
-   shareCard(d.code+" "+d.name,["DARK MUSCLE METHOD 4D™",d.tag,d.reglas[0].slice(0,44),d.reglas[1].slice(0,44)],"dark-muscle-"+d.id+"-"+d.name.toLowerCase()+".png");
+   shareCard(d.code+" "+d.name,["DARK MUSCLE METHOD 4D™",d.tag,d.reglas[0],d.reglas[1]],"dark-muscle-"+d.id+"-"+d.name.toLowerCase()+".png");
   }});
  },0);
  return h;
@@ -2441,7 +3276,7 @@ function articleCard(a){return '<a class="card" href="#/aprende/'+a.slug+'"><spa
 function founderHTML(){
  return '<div class="card" style="border-color:#571512;background:linear-gradient(135deg,#160607,#111114 55%)"><div class="kicker">Creado por DARK MUSCLE</div>'+
  '<h2 style="font-size:clamp(32px,5vw,48px);margin:8px 0">Alexey Martínez</h2>'+
- '<p style="color:#d6d6de;max-width:760px">Fundador y divulgador de <strong style="color:#fff">DARK MUSCLE</strong>. Culturista y estudiante de TSAF (formación en curso), creador del <strong style="color:#fff">DARK MUSCLE METHOD 4D™</strong>, construye esta plataforma para que cualquier persona —principiante, atleta o estudiante del ejercicio físico— entienda qué está entrenando y por qué. Ciencia, anatomía y biomecánica explicadas con criterio, en abierto y gratis para todo el mundo.</p>'+
+ '<p style="color:#d6d6de;max-width:760px">Alexey — fundador de <strong style="color:#fff">DARK MUSCLE</strong>, culturista en proceso, divulgador y estudiante TSAF (formación en curso) y creador del <strong style="color:#fff">DARK MUSCLE METHOD 4D™</strong> — construye esta plataforma para que cualquier persona —principiante, atleta o estudiante del ejercicio físico— entienda qué está entrenando y por qué. Ciencia, anatomía y biomecánica explicadas con criterio, en abierto y gratis para todo el mundo.</p>'+
  '<p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://www.instagram.com/alexeymbonafau" target="_blank" rel="noopener">@alexeymbonafau en Instagram</a><a class="btn ghost" href="#/metodo">Descubrir el Método 4D</a><a class="btn ghost" href="#/biblioteca">Explorar la biblioteca</a></p></div>';
 }
 var CHALLENGES=[
@@ -2556,7 +3391,7 @@ function viewFicha(slug){
  h+='<p style="font-size:13.5px"><span style="color:#ff2a1f">■</span> Principal: '+esc(ex.primary)+'<br><span style="color:#a33">■</span> Secundarios: '+(ex.secondary.length?esc(ex.secondary.join(", ")):"—")+'<br>Vista anterior (izquierda) y posterior (derecha)</p>';
  h+=bar("Estabilidad requerida",sf.stab)+bar("Libertad de movimiento",sf.free)+bar("Dificultad técnica",sf.tech);
  h+='</div></div>';
- h+='<div class="card" style="margin-bottom:16px"><h4>Animación ilustrativa de la <span>ejecución</span></h4>'+exerciseVisual(ex);
+ h+='<div class="card" style="margin-bottom:16px"><h4>Cómo se hace: animación y <span>muñeco 3D</span></h4>'+exerciseVisual(ex)+mannequinBlockHTML(ex);
  h+='<p style="margin-top:12px"><strong style="color:#fff">Clave DARK MUSCLE.</strong> '+esc(prof.key)+'</p>';
  h+='<p style="margin-top:8px"><strong style="color:#fff">Perfil de resistencia.</strong> '+esc(prof.resistance)+'</p>';
  h+='<p style="margin-top:8px"><strong style="color:#fff">Posición y estiramiento.</strong> '+esc(prof.stretch)+'</p></div>';
@@ -2582,11 +3417,11 @@ function viewFicha(slug){
   document.getElementById("f-compare").onclick=function(){location.hash="#/comparar/"+slug+"-vs-"+(alts[0]?alts[0].slug:FEATURED[0])};
   document.getElementById("f-card").onclick=function(){shareCard(ex.name,[g.name+" · "+ex.equip+" · "+ex.level,"Principal: "+ex.primary,"Secundarios: "+(ex.secondary.join(", ")||"—"),p.move],"dark-muscle-"+slug+".png")};
   document.getElementById("f-copy").onclick=function(){copyText("DARK MUSCLE EXERCISE INTELLIGENCE\n"+ex.name+" ("+g.name+")\n"+prof.key+"\nPrincipal: "+ex.primary+"\nSecundarios: "+(ex.secondary.join(", ")||"—")+"\nEquipamiento: "+ex.equip+" · Nivel: "+ex.level+"\nUNDERSTAND THE MOVEMENT. MASTER THE MUSCLE.")};
-  bindCards(document.getElementById("app"));initExecAnim(ex);
+  bindCards(document.getElementById("app"));initExecAnim(ex);bindMannequinFicha(ex);
   var mc=document.getElementById("f-method-card");
   if(mc)mc.onclick=function(){var v=vectorOf(ex),sc=schemeFor(ex);
    shareCard(ex.name,["Método 4D · Vector "+v.v,sc.sets+" series × "+sc.reps+" · descanso "+sc.rest,
-    "D2: excéntrico 2-3 s + pausa 1 s","DARK FINISHER 50+20: "+(serieDarkInfo(ex).ok?"sí, al final del músculo":"no en este ejercicio"),
+    "D2: sube lento · aprieta 1 s · baja lento · estira 1 s","DARK FINISHER 50+20: "+(serieDarkInfo(ex).ok?"sí, al final del músculo":"no en este ejercicio"),
     "DARK MUSCLE METHOD 4D™"],"dark-muscle-4d-"+slug+".png")};
  },0);
  return h;
@@ -2887,7 +3722,8 @@ function toolConstructor(){
    var items=[];
    C4D.result.forEach(function(day){day.items.forEach(function(it){
     var reps=parseInt(it.reps,10)||10;
-    items.push({slug:it.slug,sets:it.sets,reps:reps,rest:it.rest.indexOf("2-3")>=0?150:75});
+    items.push({slug:it.slug,sets:it.sets,reps:reps,rest:it.rest.indexOf("2-3")>=0?150:75,rir:1,tempo:"D2 completo",finisher:false,partials:0});
+    if(it.serieDark)items.push({slug:it.slug,sets:1,reps:50,rest:0,rir:0,tempo:"D2 completo",finisher:true,partials:20});
    })});
    var name="Método 4D · "+C4D.days+" días · prioridad "+groupById(C4D.group).name+" ("+C4D.level+")";
    S.workouts.push({name:name,items:items,method:true,priority:C4D.group,level:C4D.level,days:C4D.days,
@@ -2897,20 +3733,22 @@ function toolConstructor(){
   };
   document.getElementById("c4-card").onclick=function(){
    shareCard("Mi semana 4D",["DARK MUSCLE METHOD 4D™",C4D.days+" días · "+C4D.level,"Prioridad: "+groupById(C4D.group).name,
-    C4D.result.map(function(d){return d.name.split("·")[1].trim()}).join(" / ").slice(0,44),
+    C4D.result.map(function(d){return d.name.split("·")[1].trim()}).join(" / "),
     "Vector A/B/C + DARK FINISHER 50+20 ★"],"dark-muscle-semana-4d.png");
   };
   document.getElementById("c4-send").onclick=function(){
    WO=[];C4D.result.forEach(function(day){day.items.forEach(function(it){
-    if(!WO.some(function(w){return w.slug===it.slug}))WO.push({slug:it.slug,sets:it.sets,reps:parseInt(it.reps,10)||10,rest:75});
+    var reps=parseInt(it.reps,10)||10;
+    WO.push({slug:it.slug,sets:it.sets,reps:reps,rest:it.rest.indexOf("2-3")>=0?150:75,rir:1,tempo:"D2 completo",finisher:false,partials:0});
+    if(it.serieDark)WO.push({slug:it.slug,sets:1,reps:50,rest:0,rir:0,tempo:"D2 completo",finisher:true,partials:20});
    })});
-   saveState(true);TOOL="workout";route();toast("Semana 4D enviada al Workout Builder");
+   saveState(true);TOOL="workout";route();toast("Semana 4D enviada al Workout Builder con sus finishers ★ como entradas finales");
   };
   document.getElementById("c4-copy").onclick=function(){
    copyText("DARK MUSCLE METHOD 4D™ — Mi semana ("+C4D.days+" días, "+C4D.level+", prioridad "+groupById(C4D.group).name+")\n\n"+
     C4D.result.map(function(d){return d.name+"\n"+d.items.map(function(it){var e=exBySlug(it.slug);
      return "- [Vector "+it.vector+"] "+e.name+": "+it.sets+" × "+it.reps+" · descanso "+it.rest+(it.serieDark?" · ★ DARK FINISHER 50+20":"")}).join("\n")}).join("\n\n")+
-    "\n\nTempo D2: excéntrico 2-3 s + pausa 1 s en estiramiento. Doble progresión D4 y registro de cada sesión.\nUNDERSTAND THE MOVEMENT. MASTER THE MUSCLE.");
+    "\n\nTempo D2: concéntrica lenta, aprieta 1 s, excéntrica lenta y 1 s en estiramiento. Doble progresión D4 y registro de cada sesión.\nUNDERSTAND THE MOVEMENT. MASTER THE MUSCLE.");
   };
  }
  document.getElementById("c4-go").onclick=function(){
@@ -3035,46 +3873,142 @@ function toolCoverage(){
 }
 function toolWorkout(){
  var el=document.getElementById("tool-body");
+ function normItem(w){return{slug:w.slug,sets:w.sets||3,reps:w.reps||10,rest:w.rest==null?90:w.rest,
+  rir:w.rir==null?1:w.rir,tempo:w.tempo||"D2 completo",finisher:!!w.finisher,
+  partials:w.partials==null?(w.finisher?20:0):w.partials}}
+ WO=WO.map(normItem);
  function render(){
+  saveState(true);
   var totalSets=WO.reduce(function(s,w){return s+w.sets},0);
   var mins=Math.round(WO.reduce(function(s,w){return s+w.sets*(40+w.rest)},0)/60);
-  el.innerHTML='<div class="card"><h3>Workout Builder</h3><p>Crea tu sesión: añade ejercicios, ajusta series, repeticiones y descanso. Se guarda en este navegador; compártela con un código que otra persona puede importar aquí.</p>'+
-  '<div class="formgrid" style="margin:14px 0"><div><label class="fl">Añadir ejercicio</label><select id="wo-add">'+exOptions("press-banca-con-barra")+'</select></div>'+
+  el.innerHTML='<div class="card"><h3>Workout Builder</h3><p>Crea tu sesión: añade ejercicios (puedes repetir el mismo las veces que quieras), ajusta series, repeticiones, descanso, RIR y tempo por copia. Mantén presionado el asa ⠿ para arrastrar y reordenar, o usa ↑/↓. Se guarda en tu cuenta de este navegador.</p>'+
+  '<div class="formgrid" style="margin:14px 0"><div><label class="fl">Añadir ejercicio</label><select id="wo-add">'+exOptions("extension-de-cuadriceps-en-maquina")+'</select></div>'+
   '<div style="align-self:end"><button class="btn" id="wo-addbtn">Añadir a la sesión</button></div></div>'+
-  (WO.length?WO.map(function(w,i){var e=exBySlug(w.slug);
-   return '<div class="wo-item"><div class="woname"><b>'+esc(e.name)+'</b><div style="color:var(--mut);font-size:13px">'+groupById(e.group).name+' · '+esc(e.equip)+' · Vector '+vectorOf(e).v+'</div></div>'+
+  (WO.length?'<div id="wo-list">'+WO.map(function(w,i){var e=exBySlug(w.slug);
+   return '<div class="wo-item'+(w.finisher?" wo-finisher":"")+'" data-woitem="'+i+'">'+
+   '<div class="woname"><button class="wo-handle" data-wohandle="'+i+'" aria-label="Mantén presionado y arrastra para reordenar">⠿</button> <b>'+(i+1)+'. '+esc(e.name)+'</b>'+
+   (w.finisher?' <span class="tag red">★ DARK FINISHER 50+20</span>':"")+
+   '<div style="color:var(--mut);font-size:13px;margin-left:34px">'+groupById(e.group).name+' · '+esc(e.equip)+' · Vector '+vectorOf(e).v+(w.finisher?' · carga ligera, sin soltar':'')+'</div></div>'+
    '<div><label class="fl">Series</label><input type="number" min="1" max="10" value="'+w.sets+'" data-wo="'+i+'" data-f="sets"></div>'+
-   '<div><label class="fl">Reps</label><input type="number" min="1" max="50" value="'+w.reps+'" data-wo="'+i+'" data-f="reps"></div>'+
+   '<div><label class="fl">Reps</label><input type="number" min="1" max="100" value="'+w.reps+'" data-wo="'+i+'" data-f="reps"></div>'+
    '<div><label class="fl">Descanso (s)</label><input type="number" min="0" max="600" step="15" value="'+w.rest+'" data-wo="'+i+'" data-f="rest"></div>'+
-   '<button class="btn sm ghost" data-wodel="'+i+'" aria-label="Quitar">✕</button></div>'}).join("")
+   '<div><label class="fl">RIR</label><input type="number" min="0" max="5" value="'+w.rir+'" data-wo="'+i+'" data-f="rir"></div>'+
+   (w.finisher?'<div><label class="fl">Parciales</label><input type="number" min="0" max="50" value="'+w.partials+'" data-wo="'+i+'" data-f="partials"></div>':"")+
+   '<div><label class="fl">Tempo</label><select data-wo="'+i+'" data-f="tempo">'+
+    ["D2 completo","Concéntrica lenta","Excéntrica lenta","Libre"].map(function(t){
+     return '<option'+(w.tempo===t?" selected":"")+'>'+t+'</option>'}).join("")+'</select></div>'+
+   '<div class="wo-actions">'+
+    '<button class="btn sm ghost" data-woup="'+i+'" aria-label="Subir">↑</button>'+
+    '<button class="btn sm ghost" data-wodown="'+i+'" aria-label="Bajar">↓</button>'+
+    '<button class="btn sm ghost" data-wodupe="'+i+'">Duplicar</button>'+
+    '<button class="btn sm ghost" data-wofin="'+i+'">★ Añadir como finisher 50+20</button>'+
+    '<button class="btn sm ghost" data-wodel="'+i+'" aria-label="Quitar">✕ Quitar</button>'+
+   '</div></div>'}).join("")+'</div>'
    :'<div class="notice">Sesión vacía. Añade tu primer ejercicio arriba o desde cualquier ficha.</div>')+
-  (WO.length?'<p class="resultline"><b>'+WO.length+'</b> ejercicios · <b>'+totalSets+'</b> series totales · duración estimada <b>~'+mins+' min</b></p>'+
+  (WO.length?'<p class="resultline"><b>'+WO.length+'</b> entradas · <b>'+totalSets+'</b> series totales · duración estimada <b>~'+mins+' min</b></p>'+
   '<h4 style="margin:16px 0 8px">Cobertura de la sesión</h4>'+coverageHTML(WO)+
-  '<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px"><button class="btn" id="wo-save">Guardar entrenamiento</button><button class="btn ghost" id="wo-dup">Duplicar sesión</button><button class="btn ghost" id="wo-code">Copiar código para compartir</button><button class="btn ghost" id="wo-txt">Descargar sesión (.txt)</button><button class="btn ghost" id="wo-clear">Vaciar</button></div>':"")+
+  '<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px"><button class="btn" id="wo-save">Guardar entrenamiento</button><button class="btn ghost" id="wo-card">Tarjeta de la sesión</button><button class="btn ghost" id="wo-dup">Duplicar sesión</button><button class="btn ghost" id="wo-code">Copiar código para compartir</button><button class="btn ghost" id="wo-txt">Descargar sesión (.txt)</button><button class="btn ghost" id="wo-clear">Vaciar</button></div>':"")+
   '<h4 style="margin:22px 0 8px">Importar sesión con código</h4><div class="formgrid"><div><input type="text" id="wo-import" placeholder="Pega aquí un código DM-WO-…"></div><div><button class="btn ghost" id="wo-importbtn">Importar</button></div></div>'+
-  (S.workouts.length?'<h4 style="margin:22px 0 8px">Entrenamientos guardados en tu cuenta</h4>'+S.workouts.map(function(w,i){return '<div class="wo-item"><div class="woname"><b>'+esc(w.name)+'</b><div style="color:var(--mut);font-size:13px">'+w.items.length+' ejercicios</div></div><button class="btn sm" data-woload="'+i+'">Cargar</button><button class="btn sm ghost" data-wodup="'+i+'">Duplicar</button><button class="btn sm ghost" data-worm="'+i+'">Borrar</button></div>'}).join(""):"")+
+  (S.workouts.length?'<h4 style="margin:22px 0 8px">Entrenamientos guardados en tu cuenta</h4>'+S.workouts.map(function(w,i){return '<div class="wo-item"><div class="woname"><b>'+esc(w.name)+'</b><div style="color:var(--mut);font-size:13px">'+w.items.length+' entradas</div></div><button class="btn sm" data-woload="'+i+'">Cargar</button><button class="btn sm ghost" data-wodup="'+i+'">Duplicar</button><button class="btn sm ghost" data-worm="'+i+'">Borrar</button></div>'}).join(""):"")+
   '</div>';
   document.getElementById("wo-addbtn").onclick=function(){addToWorkout(document.getElementById("wo-add").value);render()};
-  el.querySelectorAll("[data-wo]").forEach(function(inp){inp.onchange=function(){var w=WO[+inp.getAttribute("data-wo")];w[inp.getAttribute("data-f")]=Math.max(0,+inp.value||0);render()}});
+  el.querySelectorAll("[data-wo]").forEach(function(inp){inp.onchange=function(){
+   var w=WO[+inp.getAttribute("data-wo")],f=inp.getAttribute("data-f");
+   w[f]=f==="tempo"?inp.value:Math.max(0,+inp.value||0);render()}});
   el.querySelectorAll("[data-wodel]").forEach(function(b){b.onclick=function(){WO.splice(+b.getAttribute("data-wodel"),1);render()}});
-  el.querySelectorAll("[data-woload]").forEach(function(b){b.onclick=function(){WO=JSON.parse(JSON.stringify(S.workouts[+b.getAttribute("data-woload")].items));render();toast("Entrenamiento cargado")}});
+  el.querySelectorAll("[data-wodupe]").forEach(function(b){b.onclick=function(){
+   var i=+b.getAttribute("data-wodupe");
+   WO.splice(i+1,0,JSON.parse(JSON.stringify(WO[i])));render();
+   toast("Copia creada justo debajo: ajústala sin tocar la original")}});
+  el.querySelectorAll("[data-wofin]").forEach(function(b){b.onclick=function(){
+   var src=WO[+b.getAttribute("data-wofin")];
+   WO.push({slug:src.slug,sets:1,reps:50,rest:0,rir:0,tempo:"D2 completo",finisher:true,partials:20});
+   render();toast("★ DARK FINISHER 50+20 añadido al final con carga ligera")}});
+  el.querySelectorAll("[data-woup]").forEach(function(b){b.onclick=function(){
+   var i=+b.getAttribute("data-woup");if(i>0){var t=WO[i-1];WO[i-1]=WO[i];WO[i]=t;render()}}});
+  el.querySelectorAll("[data-wodown]").forEach(function(b){b.onclick=function(){
+   var i=+b.getAttribute("data-wodown");if(i<WO.length-1){var t=WO[i+1];WO[i+1]=WO[i];WO[i]=t;render()}}});
+  el.querySelectorAll("[data-woload]").forEach(function(b){b.onclick=function(){WO=JSON.parse(JSON.stringify(S.workouts[+b.getAttribute("data-woload")].items)).map(normItem);render();toast("Entrenamiento cargado")}});
   el.querySelectorAll("[data-wodup]").forEach(function(b){b.onclick=function(){var w=S.workouts[+b.getAttribute("data-wodup")];S.workouts.push({name:w.name+" (copia)",items:JSON.parse(JSON.stringify(w.items))});render()}});
   el.querySelectorAll("[data-worm]").forEach(function(b){b.onclick=function(){S.workouts.splice(+b.getAttribute("data-worm"),1);render()}});
+  bindWoDrag(el,render);
   var save=document.getElementById("wo-save");
   if(save)save.onclick=function(){var name="Sesión "+(S.workouts.length+1)+" · "+WO.map(function(w){return groupById(exBySlug(w.slug).group).name}).filter(function(v,i,a){return a.indexOf(v)===i}).join(" + ");
-   S.workouts.push({name:name,items:JSON.parse(JSON.stringify(WO))});addXP(15,"Entrenamiento guardado");render()};
+   S.workouts.push({name:name,items:JSON.parse(JSON.stringify(WO))});addXP(15,"Entrenamiento guardado");render();toast("Entrenamiento guardado en tu cuenta")};
+  var card=document.getElementById("wo-card");
+  if(card)card.onclick=function(){
+   shareCard("Mi sesión DARK MUSCLE",WO.map(function(w,i){var e=exBySlug(w.slug);
+    return (i+1)+". "+e.name+" — "+w.sets+"×"+w.reps+(w.finisher?" + "+w.partials+" parciales ★":"")+" · RIR "+w.rir}),
+    "dark-muscle-sesion.png",WO.length>6)};
   var dup=document.getElementById("wo-dup");if(dup)dup.onclick=function(){WO=WO.concat(JSON.parse(JSON.stringify(WO)));render();toast("Sesión duplicada")};
   var code=document.getElementById("wo-code");if(code)code.onclick=function(){copyText("DM-WO-"+btoa(unescape(encodeURIComponent(JSON.stringify(WO)))),"Código de sesión copiado. Quien lo pegue en Importar cargará esta sesión.")};
-  var txt=document.getElementById("wo-txt");if(txt)txt.onclick=function(){download("dark-muscle-sesion.txt","DARK MUSCLE EXERCISE INTELLIGENCE\nSesión de entrenamiento\n\n"+WO.map(function(w,i){var e=exBySlug(w.slug);return (i+1)+". "+e.name+" — "+w.sets+"×"+w.reps+" · descanso "+w.rest+"s"}).join("\n")+"\n\nUNDERSTAND THE MOVEMENT. MASTER THE MUSCLE.")};
+  var txt=document.getElementById("wo-txt");if(txt)txt.onclick=function(){download("dark-muscle-sesion.txt","DARK MUSCLE EXERCISE INTELLIGENCE\nSesión de entrenamiento\n\n"+WO.map(function(w,i){var e=exBySlug(w.slug);return (i+1)+". "+e.name+(w.finisher?" ★ DARK FINISHER":"")+" — "+w.sets+"×"+w.reps+(w.finisher?" + "+w.partials+" parciales":"")+" · RIR "+w.rir+" · tempo "+w.tempo+" · descanso "+w.rest+"s"}).join("\n")+"\n\nUNDERSTAND THE MOVEMENT. MASTER THE MUSCLE.")};
   var clr=document.getElementById("wo-clear");if(clr)clr.onclick=function(){WO=[];render()};
   document.getElementById("wo-importbtn").onclick=function(){
    var v=document.getElementById("wo-import").value.trim();
    try{if(v.indexOf("DM-WO-")!==0)throw 0;var items=JSON.parse(decodeURIComponent(escape(atob(v.slice(6)))));
-    items=items.filter(function(w){return exBySlug(w.slug)});if(!items.length)throw 0;WO=items;render();toast("Sesión importada: "+items.length+" ejercicios")}
+    items=items.filter(function(w){return exBySlug(w.slug)}).map(normItem);if(!items.length)throw 0;WO=items;render();toast("Sesión importada: "+items.length+" entradas")}
    catch(e){toast("Ese código no es válido")}
   };
  }
  render();
+}
+/* Arrastre para reordenar: long-press táctil (~250 ms) o ratón desde el asa.
+   Cada copia se mueve independiente; al soltar, el orden se guarda. */
+function bindWoDrag(el,render){
+ var list=el.querySelector("#wo-list");if(!list)return;
+ el.querySelectorAll("[data-wohandle]").forEach(function(handle){
+  handle.addEventListener("pointerdown",function(ev){
+   var item=handle.closest("[data-woitem]");if(!item)return;
+   var startY=ev.clientY,dragging=false,timer=null,ph=null,dy=0;
+   function begin(){
+    dragging=true;
+    ph=document.createElement("div");ph.className="wo-placeholder";
+    ph.style.height=item.offsetHeight+"px";
+    item.parentNode.insertBefore(ph,item.nextSibling);
+    item.classList.add("wo-dragging");
+    item.style.width=item.offsetWidth+"px";
+    document.body.style.overflow="hidden";
+    if(navigator.vibrate)navigator.vibrate(15);
+   }
+   if(ev.pointerType==="touch")timer=setTimeout(begin,250);else begin();
+   function move(e){
+    if(!dragging){
+     if(Math.abs(e.clientY-startY)>12){clearTimeout(timer)}
+     return;
+    }
+    e.preventDefault();dy=e.clientY-startY;
+    item.style.transform="translateY("+dy+"px) scale(1.02)";
+    var items=Array.prototype.slice.call(list.querySelectorAll("[data-woitem]"));
+    var center=item.getBoundingClientRect().top+item.offsetHeight/2;
+    items.forEach(function(other){
+     if(other===item)return;
+     var r=other.getBoundingClientRect(),mid=r.top+r.height/2;
+     if(center<mid&&ph.nextSibling!==other&&other.compareDocumentPosition(ph)&4)
+      list.insertBefore(ph,other);
+     else if(center>mid&&ph.previousSibling!==other&&other.compareDocumentPosition(ph)&2)
+      list.insertBefore(ph,other.nextSibling);
+    });
+   }
+   function up(){
+    clearTimeout(timer);
+    document.removeEventListener("pointermove",move);
+    document.removeEventListener("pointerup",up);
+    document.removeEventListener("pointercancel",up);
+    if(!dragging)return;
+    document.body.style.overflow="";
+    list.insertBefore(item,ph);ph.remove();
+    item.classList.remove("wo-dragging");
+    item.style.transform="";item.style.width="";
+    var order=Array.prototype.slice.call(list.querySelectorAll("[data-woitem]"))
+     .map(function(n){return WO[+n.getAttribute("data-woitem")]});
+    WO=order;render();toast("Orden guardado");
+   }
+   document.addEventListener("pointermove",move,{passive:false});
+   document.addEventListener("pointerup",up);
+   document.addEventListener("pointercancel",up);
+  });
+ });
 }
 var QUIZ_STATE=null;
 function toolQuiz(){
@@ -3442,6 +4376,7 @@ function updateMeta(parts){
 function route(){
  if(GL.stop){GL.stop();GL.stop=null}
  if(window._animStop){window._animStop();window._animStop=null}
+ if(window._mqStops){window._mqStops.forEach(function(f){try{f()}catch(e){}});window._mqStops=[]}
  var hash=location.hash||"#/",parts=hash.replace(/^#\//,"").split("/").filter(Boolean);
  var app=document.getElementById("app"),html="",navKey="#/";
  if(parts.length===0){html=viewHome();navKey="#/"}
