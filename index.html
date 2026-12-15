@@ -1349,8 +1349,8 @@ var POSES={
  pulldown:{head:[176,58],neck:[176,80],hip:[178,140],sh:[186,88],el:[[206,52],[214,116]],wr:[[196,26],[196,96]],kn:[206,152],an:[214,188],seat:true},
  row:{head:[112,72],neck:[134,82],hip:[204,118],sh:[146,88],el:[[190,128],[158,112]],wr:[[222,140],[168,126]],kn:[212,160],an:[216,196],kn2:[190,162],an2:[186,196]},
  hinge:{head:[108,66],neck:[130,76],hip:[202,112],sh:[142,84],el:[[176,118],[176,118]],wr:[[206,152],[206,152]],kn:[210,158],an:[214,196],kn2:[188,160],an2:[184,196],hipEnd:[188,104],headEnd:[128,52],neckEnd:[150,62],shEnd:[162,72],wrEnd:[196,140],elEnd:[182,108]},
- squat:{head:[176,44],neck:[176,66],hip:[[176,124],[166,158]],sh:[184,74],el:[[200,104],[196,116]],wr:[[196,84],[190,96]],kn:[[170,162],[196,168]],an:[164,198],kn2:[[190,162],[214,168]],an2:[196,198]},
- lunge:{head:[168,44],neck:[168,66],hip:[[172,124],[170,152]],sh:[176,74],el:[[192,108],[192,120]],wr:[[194,134],[194,146]],kn:[[166,162],[150,166]],an:[160,198],kn2:[[196,158],[228,178]],an2:[214,198]},
+ squat:{head:[[172,74],[176,44]],neck:[[174,96],[176,66]],hip:[[164,174],[176,124]],sh:[[182,104],[184,74]],el:[[198,134],[200,104]],wr:[[194,112],[196,84]],kn:[[198,170],[170,162]],an:[164,198],kn2:[[220,170],[190,162]],an2:[196,198]},
+ lunge:{head:[[168,66],[168,44]],neck:[[168,88],[168,66]],hip:[[170,160],[172,124]],sh:[[176,96],[176,74]],el:[[192,128],[192,108]],wr:[[194,154],[194,134]],kn:[[148,168],[166,162]],an:[160,198],kn2:[[230,182],[196,158]],an2:[214,198]},
  legext:{head:[150,52],neck:[150,74],hip:[158,128],sh:[158,82],el:[182,108],wr:[196,128],kn:[214,132],an:[[214,182],[262,124]],seat:true},
  legcurl:{head:[92,112],neck:[116,118],hip:[196,124],sh:[128,116],el:[150,140],wr:[168,132],kn:[238,130],an:[[282,136],[248,92]],bench:136},
  hipthrust:{head:[96,104],neck:[118,114],hip:[[186,158],[192,126]],sh:[128,112],el:[150,138],wr:[[186,146],[192,116]],kn:[238,142],an:[252,182],bench:128},
@@ -1367,7 +1367,7 @@ var POSES={
  grip:{head:[176,44],neck:[176,66],hip:[176,128],sh:[186,76],el:[198,110],wr:[202,142],kn:[168,164],an:[164,198],kn2:[190,164],an2:[196,198]},
  shrug:{head:[176,44],neck:[176,66],hip:[176,128],sh:[[186,80],[186,68]],el:[[198,114],[198,102]],wr:[[202,146],[202,134]],kn:[168,164],an:[164,198],kn2:[190,164],an2:[196,198]},
  pullover:{head:[86,128],neck:[112,130],hip:[196,134],sh:[132,128],el:[[104,104],[146,102]],wr:[[76,84],[168,84]],kn:[238,138],an:[282,150],bench:138},
- dip:{head:[176,40],neck:[176,62],hip:[[178,120],[178,146]],sh:[[186,70],[186,96]],el:[[204,102],[214,112]],wr:[208,132],kn:[172,158],an:[168,190],kn2:[192,158],an2:[196,190],bars:true},
+ dip:{head:[[176,66],[176,40]],neck:[[176,88],[176,62]],hip:[[178,146],[178,120]],sh:[[186,96],[186,70]],el:[[214,112],[204,102]],wr:[208,132],kn:[[172,172],[172,158]],an:[[168,196],[168,190]],kn2:[[192,172],[192,158]],an2:[[196,196],[196,190]],bars:true},
  abduction:{head:[176,44],neck:[176,66],hip:[176,128],sh:[184,74],el:[200,104],wr:[204,132],kn:[170,164],an:[166,198],kn2:[[188,164],[216,158]],an2:[[194,198],[238,182]]},
  hipext:{head:[112,72],neck:[134,82],hip:[200,118],sh:[146,88],el:[172,116],wr:[196,132],kn:[206,160],an:[210,196],kn2:[[196,158],[150,140]],an2:[[192,196],[118,118]]}
 };
@@ -1582,23 +1582,23 @@ function mqFamily(ex){
    [0]=posición de estiramiento/inicio, [1]=contracción/final. */
 function mqBase(){return{
  pelvis:[0,1.72,0],chest:[0,2.42,0],neck:[0,2.66,0.01],head:[0,2.96,0.03],
- sh:[0.47,2.58,0],el:[0.58,1.98,0.02],wr:[0.60,1.42,0.06],
+ sh:[0.44,2.58,0],el:[0.58,1.98,0.02],wr:[0.60,1.42,0.06],
  hip:[0.21,1.68,0],kn:[0.23,0.88,0.02],an:[0.24,0.10,-0.02]}}
 function mqPose(fam,ex){
  var B=mqBase(),n=norm(ex.name);
  function P(a,b){return{start:Object.assign({},B,a||{}),end:Object.assign({},B,a||{},b||{})}}
  var lying={pelvis:[0,1.04,0.28],chest:[0,1.08,-0.34],neck:[0,1.10,-0.60],head:[0,1.12,-0.86],
-  sh:[0.47,1.10,-0.38],hip:[0.21,1.02,0.32],kn:[0.31,0.74,0.80],an:[0.33,0.10,0.94]};
+  sh:[0.44,1.10,-0.38],hip:[0.21,1.02,0.32],kn:[0.31,0.74,0.80],an:[0.33,0.10,0.94]};
  var seated={pelvis:[0,1.10,0],chest:[0,1.80,0],neck:[0,2.04,0.01],head:[0,2.32,0.03],
-  sh:[0.47,1.96,0],hip:[0.21,1.06,0.06],kn:[0.28,1.02,0.64],an:[0.29,0.10,0.68]};
+  sh:[0.44,1.96,0],hip:[0.21,1.06,0.06],kn:[0.28,1.02,0.64],an:[0.29,0.10,0.68]};
  var hingeEnd={pelvis:[0,1.84,-0.40],chest:[0,2.08,0.28],neck:[0,2.16,0.54],head:[0,2.22,0.80],
-  sh:[0.47,2.08,0.26],el:[0.58,1.60,0.34],wr:[0.58,1.06,0.38],
+  sh:[0.44,2.08,0.26],el:[0.58,1.60,0.34],wr:[0.58,1.06,0.38],
   hip:[0.21,1.80,-0.42],kn:[0.24,0.94,-0.38],an:[0.25,0.10,-0.46]};
  switch(fam){
  case "lying":return P(Object.assign({},lying,{el:[0.58,0.82,-0.40],wr:[0.58,1.34,-0.40]}),
    {el:[0.60,1.56,-0.42],wr:[0.58,2.04,-0.42]});
  case "incline":return P({pelvis:[0,0.94,0.44],chest:[0,1.40,-0.10],neck:[0,1.58,-0.32],head:[0,1.74,-0.54],
-   sh:[0.47,1.46,-0.14],el:[0.58,1.14,-0.02],wr:[0.58,1.66,-0.04],
+   sh:[0.44,1.46,-0.14],el:[0.58,1.14,-0.02],wr:[0.58,1.66,-0.04],
    hip:[0.21,0.92,0.48],kn:[0.31,0.68,0.86],an:[0.33,0.10,0.98]},
    {el:[0.60,1.84,-0.24],wr:[0.58,2.32,-0.26]});
  case "fly":return P(Object.assign({},lying,{el:[0.80,0.98,-0.38],wr:[0.98,1.28,-0.38]}),
@@ -1606,54 +1606,57 @@ function mqPose(fam,ex){
  case "flystand":return P({el:[0.82,2.44,-0.28],wr:[1.06,2.52,-0.52]},
    {el:[0.62,2.50,0.34],wr:[0.24,2.56,0.62]});
  case "dip":return P({pelvis:[0,1.98,0],chest:[0,2.64,0.04],neck:[0,2.88,0.05],head:[0,3.16,0.07],
-   sh:[0.47,2.80,0.02],el:[0.70,2.34,-0.20],wr:[0.56,1.86,0],
+   sh:[0.44,2.80,0.02],el:[0.70,2.34,-0.20],wr:[0.56,1.86,0],
    hip:[0.21,1.94,0],kn:[0.25,1.30,0.10],an:[0.25,0.70,-0.04]},
    {pelvis:[0,2.38,0],chest:[0,3.04,0.02],neck:[0,3.28,0.03],head:[0,3.56,0.05],
-    sh:[0.47,3.20,0],el:[0.60,2.74,-0.04],hip:[0.21,2.34,0],kn:[0.25,1.70,0.10],an:[0.25,1.10,-0.04]});
+    sh:[0.44,3.20,0],el:[0.60,2.74,-0.04],hip:[0.21,2.34,0],kn:[0.25,1.70,0.10],an:[0.25,1.10,-0.04]});
  case "pulldown":return P(Object.assign({},seated,{el:[0.68,2.42,0.08],wr:[0.64,2.86,0.14]}),
    {el:[0.74,1.66,0.10],wr:[0.58,2.08,0.32]});
  case "pullup":return P({pelvis:[0,1.58,0],chest:[0,2.28,0],neck:[0,2.52,0.01],head:[0,2.80,0.03],
-   sh:[0.47,2.44,0],el:[0.66,2.86,0.02],wr:[0.62,3.28,0.02],
+   sh:[0.44,2.44,0],el:[0.66,2.86,0.02],wr:[0.62,3.28,0.02],
    hip:[0.21,1.54,0],kn:[0.23,0.78,0.04],an:[0.24,0.06,-0.02]},
    {pelvis:[0,2.10,0.06],chest:[0,2.80,0.08],neck:[0,3.04,0.09],head:[0,3.32,0.11],
-    sh:[0.47,2.96,0.06],el:[0.76,2.68,-0.04],hip:[0.21,2.06,0.06],kn:[0.23,1.30,0.10],an:[0.24,0.58,0.04]});
+    sh:[0.44,2.96,0.06],el:[0.76,2.68,-0.04],hip:[0.21,2.06,0.06],kn:[0.23,1.30,0.10],an:[0.24,0.58,0.04]});
  case "row":return P(Object.assign({},hingeEnd,{el:[0.58,1.56,0.44],wr:[0.56,1.04,0.48]}),
    {el:[0.68,2.08,-0.04],wr:[0.50,1.80,0.30]});
  case "rowseat":return P(Object.assign({},seated,{el:[0.56,1.52,0.42],wr:[0.48,1.52,0.92]}),
    {el:[0.72,1.78,-0.16],wr:[0.46,1.66,0.34]});
- case "hinge":return P({el:[0.58,1.98,0.12],wr:[0.58,1.42,0.20]},hingeEnd);
+ case "hinge":return P(hingeEnd,{pelvis:[0,1.72,0],chest:[0,2.42,0],neck:[0,2.66,0.01],head:[0,2.96,0.03],sh:[0.44,2.58,0],el:[0.56,1.98,0.14],wr:[0.56,1.42,0.28],hip:[0.21,1.68,0],kn:[0.23,0.88,0.02],an:[0.24,0.10,-0.02]});
  case "squat":{var sumo=/sumo/.test(n),front=/frontal|goblet|hack/.test(n);
-   var a={el:[0.68,2.16,-0.28],wr:[0.72,2.60,-0.30],hip:[sumo?0.30:0.21,1.68,0],kn:[sumo?0.38:0.23,0.88,0.02],an:[sumo?0.42:0.26,0.10,-0.02]};
-   if(front){a.el=[0.52,2.06,0.34];a.wr=[0.30,2.48,0.30]}
-   var b={pelvis:[0,1.10,-0.30],chest:[0,1.80,-0.02],neck:[0,2.02,0.06],head:[0,2.30,0.12],
-    sh:[0.47,1.94,0],hip:[sumo?0.34:0.25,1.06,-0.32],kn:[sumo?0.52:0.36,0.72,0.34],an:[sumo?0.46:0.30,0.10,0.0]};
-   if(front){b.el=[0.52,1.44,0.32];b.wr=[0.30,1.86,0.28]}else{b.el=[0.68,1.54,-0.30];b.wr=[0.72,1.96,-0.32]}
-   return P(a,b)}
+    /* Inicio = fondo profundo (estiramiento): cadera por debajo de las
+       rodillas, muslos bajo la paralela, talones apoyados, espalda neutra.
+       Final = de pie (contracción). Concéntrica = subida, excéntrica = bajada. */
+    var deep={pelvis:[0,0.64,-0.36],chest:[0,front?1.30:1.22,front?0.02:-0.02],
+     neck:[0,front?1.50:1.42,front?0.10:0.08],head:[0,front?1.76:1.68,front?0.16:0.16],
+     sh:[0.44,front?1.42:1.34,front?0.06:0.02],
+     hip:[sumo?0.32:0.26,0.60,-0.34],kn:[sumo?0.54:0.38,0.72,0.42],an:[sumo?0.48:0.30,0.10,0.0],
+     el:[0.66,1.02,-0.26],wr:[0.70,1.44,-0.20]};
+    if(front){deep.el=[0.52,1.06,0.36];deep.wr=[0.30,1.46,0.32]}
+    var top={pelvis:[0,1.72,0],chest:[0,2.42,0],neck:[0,2.66,0.01],head:[0,2.96,0.03],sh:[0.44,2.58,0],el:[0.68,2.16,-0.28],wr:[0.72,2.60,-0.30],
+     hip:[sumo?0.30:0.21,1.68,0],kn:[sumo?0.38:0.23,0.88,0.02],an:[sumo?0.42:0.26,0.10,-0.02]};
+    if(front){top.el=[0.52,2.06,0.34];top.wr=[0.30,2.48,0.30]}
+    return P(deep,top)}
  case "legpress":return P({pelvis:[0,0.88,-0.34],chest:[0,1.28,-0.78],neck:[0,1.44,-1.0],head:[0,1.60,-1.24],
-   sh:[0.47,1.36,-0.80],el:[0.62,1.02,-0.55],wr:[0.58,0.78,-0.30],
+   sh:[0.44,1.36,-0.80],el:[0.62,1.02,-0.55],wr:[0.58,0.78,-0.30],
    hip:[0.24,0.86,-0.26],kn:[0.38,1.30,0.30],an:[0.34,0.98,0.82]},
    {kn:[0.30,1.02,0.62],an:[0.34,0.94,1.42]});
- case "lunge":return P({},
-   {pelvis:[0,1.14,0],chest:[0,1.84,0.04],neck:[0,2.08,0.05],head:[0,2.36,0.07],
-    sh:[0.47,1.96,0.02],el:[0.58,1.40,0.06],wr:[0.60,0.86,0.10],
-    hipR:[0.21,1.10,0.02],knR:[0.27,0.72,0.54],anR:[0.27,0.10,0.60],
-    hipL:[-0.21,1.10,-0.02],knL:[-0.27,0.46,-0.44],anL:[-0.27,0.16,-0.82]});
+ case "lunge":return P({pelvis:[0,1.02,0],chest:[0,1.72,0.04],neck:[0,1.96,0.05],head:[0,2.24,0.07],sh:[0.44,1.84,0.02],el:[0.56,1.28,0.08],wr:[0.58,0.74,0.14],hipR:[0.21,0.98,0.02],knR:[0.27,0.64,0.52],anR:[0.27,0.10,0.58],hipL:[-0.21,0.98,-0.02],knL:[-0.27,0.38,-0.48],anL:[-0.27,0.16,-0.86]},{pelvis:[0,1.72,0],chest:[0,2.42,0],neck:[0,2.66,0.01],head:[0,2.96,0.03],sh:[0.44,2.58,0],el:[0.56,1.98,0.06],wr:[0.58,1.42,0.14],hipR:[0.21,1.68,0],knR:[0.23,0.88,0.02],anR:[0.24,0.10,-0.02],hipL:[-0.21,1.68,0],knL:[-0.23,0.88,0.02],anL:[-0.24,0.10,-0.02]});
  case "legext":return P(Object.assign({},seated,{el:[0.58,1.48,0.02],wr:[0.56,1.06,0.10],
    kn:[0.27,1.02,0.66],an:[0.27,0.24,0.70]}),{an:[0.27,1.04,1.40]});
  case "legcurl":return P({pelvis:[0,1.04,0.22],chest:[0,1.02,-0.38],neck:[0,1.04,-0.64],head:[0,1.06,-0.90],
-   sh:[0.47,1.04,-0.42],el:[0.62,0.72,-0.30],wr:[0.58,0.98,-0.05],
+   sh:[0.44,1.04,-0.42],el:[0.62,0.72,-0.30],wr:[0.58,0.98,-0.05],
    hip:[0.21,1.02,0.28],kn:[0.25,0.98,0.88],an:[0.25,0.94,1.66]},
    {an:[0.25,1.68,1.10]});
  case "legcurlseat":return P(Object.assign({},seated,{el:[0.58,1.48,0.02],wr:[0.56,1.06,0.10],
    kn:[0.27,1.02,0.66],an:[0.27,1.00,1.40]}),{an:[0.27,0.24,0.72]});
  case "hipthrust":return P({pelvis:[0,0.64,0.30],chest:[0,1.14,-0.36],neck:[0,1.24,-0.60],head:[0,1.32,-0.86],
-   sh:[0.47,1.18,-0.38],el:[0.66,0.60,0.02],wr:[0.54,0.80,0.34],
+   sh:[0.44,1.18,-0.38],el:[0.66,0.60,0.02],wr:[0.54,0.80,0.34],
    hip:[0.22,0.60,0.32],kn:[0.31,0.80,0.80],an:[0.31,0.10,0.86]},
    {pelvis:[0,1.04,0.24],hip:[0.22,1.00,0.26],el:[0.66,1.00,-0.02],wr:[0.54,1.20,0.28]});
- case "curl":return P({el:[0.58,1.98,0.04],wr:[0.60,1.40,0.10]},{el:[0.56,1.96,0.10],wr:[0.50,2.52,0.28]});
- case "curlstretch":return P({el:[0.56,1.96,-0.22],wr:[0.58,1.38,-0.30]},{el:[0.56,1.94,-0.14],wr:[0.50,2.50,0.06]});
+ case "curl":return P({el:[0.54,1.98,0.06],wr:[0.52,1.42,0.30]},{el:[0.52,1.96,0.08],wr:[0.46,2.50,0.34]});
+ case "curlstretch":return P({el:[0.54,1.96,-0.20],wr:[0.56,1.40,-0.28]},{el:[0.52,1.94,-0.10],wr:[0.46,2.50,0.12]});
  case "curlincline":return P({pelvis:[0,1.02,0.30],chest:[0,1.58,-0.16],neck:[0,1.76,-0.36],head:[0,1.94,-0.56],
-   sh:[0.47,1.64,-0.18],el:[0.58,1.08,-0.34],wr:[0.60,0.52,-0.40],
+   sh:[0.44,1.64,-0.18],el:[0.58,1.08,-0.34],wr:[0.60,0.52,-0.40],
    hip:[0.21,1.0,0.36],kn:[0.30,0.72,0.84],an:[0.32,0.10,0.96]},
    {el:[0.58,1.10,-0.26],wr:[0.50,1.64,0.02]});
  case "curlpreacher":return P(Object.assign({},seated,{el:[0.42,1.42,0.52],wr:[0.40,1.02,0.96]}),
@@ -1667,32 +1670,32 @@ function mqPose(fam,ex){
    {el:[0.98,2.06,0.34],wr:[1.44,2.12,0.30]});
  case "calf":return P({an:[0.24,0.10,-0.04]},
    {pelvis:[0,1.90,0],chest:[0,2.60,0],neck:[0,2.84,0.01],head:[0,3.14,0.03],
-    sh:[0.47,2.76,0],el:[0.58,2.16,0.02],wr:[0.60,1.60,0.06],
+    sh:[0.44,2.76,0],el:[0.58,2.16,0.02],wr:[0.60,1.60,0.06],
     hip:[0.21,1.86,0],kn:[0.23,1.06,0.04],an:[0.24,0.34,-0.10]});
  case "crunch":return P({pelvis:[0,1.02,0.36],chest:[0,1.04,-0.24],neck:[0,1.06,-0.48],head:[0,1.08,-0.74],
-   sh:[0.47,1.06,-0.28],el:[0.66,1.30,-0.30],wr:[0.30,1.30,-0.52],
+   sh:[0.44,1.06,-0.28],el:[0.66,1.30,-0.30],wr:[0.30,1.30,-0.52],
    hip:[0.21,1.0,0.42],kn:[0.31,1.38,0.88],an:[0.33,1.02,1.30]},
    {chest:[0,1.38,-0.02],neck:[0,1.56,-0.20],head:[0,1.76,-0.42],
-    sh:[0.47,1.44,-0.06],el:[0.66,1.62,-0.08],wr:[0.30,1.62,-0.30]});
+    sh:[0.44,1.44,-0.06],el:[0.66,1.62,-0.08],wr:[0.30,1.62,-0.30]});
  case "plank":return P({pelvis:[0,1.08,0.58],chest:[0,1.22,-0.22],neck:[0,1.28,-0.46],head:[0,1.34,-0.72],
-   sh:[0.47,1.24,-0.26],el:[0.52,0.98,-0.30],wr:[0.46,0.98,0.14],
+   sh:[0.44,1.24,-0.26],el:[0.52,0.98,-0.30],wr:[0.46,0.98,0.14],
    hip:[0.21,1.06,0.64],kn:[0.23,1.02,1.18],an:[0.24,1.0,1.72]},
-   {pelvis:[0,1.12,0.58],chest:[0,1.26,-0.22],head:[0,1.38,-0.72],sh:[0.47,1.28,-0.26]});
- case "rotation":return P({chest:[0,2.42,0],shR:[0.47,2.58,0.10],shL:[-0.47,2.58,-0.10],
+   {pelvis:[0,1.12,0.58],chest:[0,1.26,-0.22],head:[0,1.38,-0.72],sh:[0.44,1.28,-0.26]});
+ case "rotation":return P({chest:[0,2.42,0],shR:[0.44,2.58,0.10],shL:[-0.44,2.58,-0.10],
    elR:[0.72,2.36,0.42],elL:[-0.30,2.36,0.48],wrR:[0.92,2.40,0.72],wrL:[0.72,2.40,0.78],head:[0.06,2.96,0.03]},
-   {shR:[0.47,2.58,-0.10],shL:[-0.47,2.58,0.10],
+   {shR:[0.44,2.58,-0.10],shL:[-0.44,2.58,0.10],
     elR:[0.30,2.36,0.48],elL:[-0.72,2.36,0.42],wrR:[-0.72,2.40,0.78],wrL:[-0.92,2.40,0.72],head:[-0.06,2.96,0.03]});
  case "wrist":return P(Object.assign({},seated,{el:[0.46,1.52,0.34],wr:[0.42,1.22,0.80]}),
    {wr:[0.42,1.44,0.84]});
  case "grip":return P({},{wr:[0.60,1.46,0.10],el:[0.58,2.0,0.04]});
- case "shrug":return P({},{sh:[0.47,2.80,0],el:[0.58,2.20,0.02],wr:[0.60,1.64,0.06],neck:[0,2.70,0.01]});
+ case "shrug":return P({},{sh:[0.44,2.80,0],el:[0.58,2.20,0.02],wr:[0.60,1.64,0.06],neck:[0,2.70,0.01]});
  case "pullover":return P(Object.assign({},lying,{el:[0.44,1.38,-0.88],wr:[0.32,1.58,-1.18]}),
    {el:[0.46,1.62,-0.42],wr:[0.32,2.04,-0.36]});
  case "abduction":return P({el:[0.58,1.98,0.02],wr:[0.60,1.42,0.06]},
    {hipR:[0.21,1.68,0],knR:[0.72,0.98,0.02],anR:[1.08,0.38,0],
     hipL:[-0.21,1.68,0],knL:[-0.23,0.88,0.02],anL:[-0.24,0.10,-0.02]});
  case "kickback":return P({pelvis:[0,1.76,-0.10],chest:[0,2.34,0.24],neck:[0,2.56,0.32],head:[0,2.84,0.36],
-   sh:[0.47,2.46,0.24],el:[0.58,1.92,0.34],wr:[0.60,1.40,0.42]},
+   sh:[0.44,2.46,0.24],el:[0.58,1.92,0.34],wr:[0.60,1.40,0.42]},
    {hipR:[0.21,1.72,-0.14],knR:[0.27,1.18,-0.58],anR:[0.27,0.80,-1.10],
     hipL:[-0.21,1.72,-0.10],knL:[-0.23,0.88,-0.04],anL:[-0.24,0.10,-0.08]});
  }
@@ -1791,34 +1794,34 @@ function mqBuildMannequin(scene,ex,fam){
  }
  function ell(mat,parent){return mesh(sph,mat,parent)}
  var parts={
-  torso:segment([[0,0.10],[0.06,0.24],[0.16,0.305],[0.30,0.27],[0.44,0.262],[0.58,0.30],[0.72,0.385],[0.84,0.42],[0.93,0.35],[1,0.17]],0.56,null,null),
+  torso:segment([[0,0.16],[0.08,0.27],[0.18,0.315],[0.32,0.302],[0.48,0.298],[0.62,0.338],[0.78,0.398],[0.90,0.388],[1,0.20]],0.62,null,null),
   neckSeg:segment([[0,0.115],[0.5,0.098],[1,0.088]],0.92,null,null),
-  upperR:segment([[0,0.108],[0.14,0.142],[0.38,0.15],[0.62,0.124],[0.86,0.094],[1,0.078]],0.9,
-   {t:0.40,off:0.068,rx:0.115,ry:0.38,rz:0.082,mat:T("biceps")},
-   {t:0.44,off:-0.068,rx:0.11,ry:0.40,rz:0.082,mat:T("triceps")}),
-  upperL:null,foreR:segment([[0,0.098],[0.16,0.118],[0.4,0.108],[0.7,0.082],[1,0.054]],0.9,
-   {t:0.30,off:0.058,rx:0.082,ry:0.26,rz:0.07,mat:T("antebrazos")},
-   {t:0.30,off:-0.058,rx:0.082,ry:0.26,rz:0.07,mat:T("antebrazos")}),
+  upperR:segment([[0,0.125],[0.18,0.148],[0.42,0.145],[0.70,0.118],[1,0.082]],0.9,
+   {t:0.42,off:0.07,rx:0.14,ry:0.48,rz:0.058,mat:T("biceps")},
+   {t:0.44,off:-0.07,rx:0.138,ry:0.48,rz:0.058,mat:T("triceps")}),
+  upperL:null,foreR:segment([[0,0.082],[0.20,0.112],[0.45,0.104],[0.75,0.078],[1,0.052]],0.9,
+   {t:0.32,off:0.052,rx:0.104,ry:0.34,rz:0.048,mat:T("antebrazos")},
+   {t:0.32,off:-0.052,rx:0.104,ry:0.34,rz:0.048,mat:T("antebrazos")}),
   foreL:null,
-  thighR:segment([[0,0.175],[0.14,0.208],[0.38,0.20],[0.64,0.163],[0.86,0.122],[1,0.104]],0.92,
-   {t:0.38,off:0.09,rx:0.152,ry:0.42,rz:0.108,mat:T("cuadriceps")},
-   {t:0.42,off:-0.088,rx:0.148,ry:0.42,rz:0.104,mat:T("isquiotibiales")}),
+  thighR:segment([[0,0.172],[0.20,0.192],[0.45,0.178],[0.75,0.142],[1,0.104]],0.92,
+   {t:0.40,off:0.092,rx:0.172,ry:0.48,rz:0.082,mat:T("cuadriceps")},
+   {t:0.42,off:-0.092,rx:0.168,ry:0.48,rz:0.082,mat:T("isquiotibiales")}),
   thighL:null,
-  shinR:segment([[0,0.112],[0.18,0.142],[0.42,0.118],[0.7,0.084],[1,0.056]],0.9,null,
-   {t:0.30,off:-0.068,rx:0.10,ry:0.28,rz:0.098,mat:T("gemelos")}),
+  shinR:segment([[0,0.108],[0.22,0.135],[0.50,0.11],[0.80,0.078],[1,0.054]],0.9,null,
+   {t:0.32,off:-0.066,rx:0.126,ry:0.36,rz:0.058,mat:T("gemelos")}),
   shinL:null
  };
- parts.upperL=segment([[0,0.108],[0.14,0.142],[0.38,0.15],[0.62,0.124],[0.86,0.094],[1,0.078]],0.9,
-  {t:0.40,off:0.068,rx:0.115,ry:0.38,rz:0.082,mat:T("biceps")},
-  {t:0.44,off:-0.068,rx:0.11,ry:0.40,rz:0.082,mat:T("triceps")});
- parts.foreL=segment([[0,0.098],[0.16,0.118],[0.4,0.108],[0.7,0.082],[1,0.054]],0.9,
-  {t:0.30,off:0.058,rx:0.082,ry:0.26,rz:0.07,mat:T("antebrazos")},
-  {t:0.30,off:-0.058,rx:0.082,ry:0.26,rz:0.07,mat:T("antebrazos")});
- parts.thighL=segment([[0,0.175],[0.14,0.208],[0.38,0.20],[0.64,0.163],[0.86,0.122],[1,0.104]],0.92,
-  {t:0.38,off:0.09,rx:0.152,ry:0.42,rz:0.108,mat:T("cuadriceps")},
-  {t:0.42,off:-0.088,rx:0.148,ry:0.42,rz:0.104,mat:T("isquiotibiales")});
- parts.shinL=segment([[0,0.112],[0.18,0.142],[0.42,0.118],[0.7,0.084],[1,0.056]],0.9,null,
-  {t:0.30,off:-0.068,rx:0.10,ry:0.28,rz:0.098,mat:T("gemelos")});
+ parts.upperL=segment([[0,0.125],[0.18,0.148],[0.42,0.145],[0.70,0.118],[1,0.082]],0.9,
+  {t:0.42,off:0.07,rx:0.14,ry:0.48,rz:0.058,mat:T("biceps")},
+  {t:0.44,off:-0.07,rx:0.138,ry:0.48,rz:0.058,mat:T("triceps")});
+ parts.foreL=segment([[0,0.082],[0.20,0.112],[0.45,0.104],[0.75,0.078],[1,0.052]],0.9,
+  {t:0.32,off:0.052,rx:0.104,ry:0.34,rz:0.048,mat:T("antebrazos")},
+  {t:0.32,off:-0.052,rx:0.104,ry:0.34,rz:0.048,mat:T("antebrazos")});
+ parts.thighL=segment([[0,0.172],[0.20,0.192],[0.45,0.178],[0.75,0.142],[1,0.104]],0.92,
+  {t:0.40,off:0.092,rx:0.172,ry:0.48,rz:0.082,mat:T("cuadriceps")},
+  {t:0.42,off:-0.092,rx:0.168,ry:0.48,rz:0.082,mat:T("isquiotibiales")});
+ parts.shinL=segment([[0,0.108],[0.22,0.135],[0.50,0.11],[0.80,0.078],[1,0.054]],0.9,null,
+  {t:0.32,off:-0.066,rx:0.126,ry:0.36,rz:0.058,mat:T("gemelos")});
  /* Torso: capuchones musculares apenas sobresalientes sobre el lathe */
  var solids={
   shorts:ell(M.dark),pecR:ell(T("pecho")),pecL:ell(T("pecho")),
@@ -1828,13 +1831,13 @@ function mqBuildMannequin(scene,ex,fam){
  };
  /* Cabeza ahusada con mandíbula, nariz, orejas y pelo corto */
  var headG=new THREE.Group();root.add(headG);
- var headMesh=mesh(latheGeo([[0,0.045],[0.10,0.105],[0.24,0.132],[0.42,0.148],[0.62,0.155],[0.80,0.142],[0.93,0.10],[1,0.03]]),M.skin,headG);
- headMesh.scale.set(0.94,0.47,1.04);
- var nose=ell(M.skin,headG);nose.position.set(0,-0.015,0.148);nose.scale.set(0.026,0.046,0.034);
+ var headMesh=mesh(latheGeo([[0,0.05],[0.10,0.115],[0.24,0.144],[0.42,0.16],[0.62,0.168],[0.80,0.154],[0.93,0.11],[1,0.035]]),M.skin,headG);
+ headMesh.scale.set(0.96,0.52,1.05);
+ var nose=ell(M.skin,headG);nose.position.set(0,-0.015,0.162);nose.scale.set(0.028,0.05,0.036);
  [-1,1].forEach(function(s){var ear=ell(M.skin,headG);
-  ear.position.set(s*0.138,0.005,-0.005);ear.scale.set(0.024,0.05,0.04)});
+  ear.position.set(s*0.152,0.005,-0.005);ear.scale.set(0.026,0.054,0.044)});
  var hair=mesh(new THREE.SphereGeometry(1,26,16,0,Math.PI*2,0,Math.PI*0.58),M.hair,headG);
- hair.position.set(0,0.078,-0.03);hair.scale.set(0.147,0.168,0.162);hair.rotation.x=-0.42;
+ hair.position.set(0,0.09,-0.032);hair.scale.set(0.16,0.185,0.176);hair.rotation.x=-0.42;
  /* Manos: palma + cuatro dedos curvados alrededor del implemento + pulgar */
  function buildHand(sd){
   var g=new THREE.Group();root.add(g);
@@ -1853,17 +1856,17 @@ function mqBuildMannequin(scene,ex,fam){
  /* Pies con forma de pie: talón, empeine, punta y suela */
  function buildFoot(){
   var g=new THREE.Group();root.add(g);
-  var main=ell(M.dark,g);main.position.set(0,-0.058,0.055);main.scale.set(0.078,0.052,0.165);
-  var toe=ell(M.dark,g);toe.position.set(0,-0.068,0.20);toe.scale.set(0.07,0.04,0.075);
-  var heel=ell(M.dark,g);heel.position.set(0,-0.06,-0.085);heel.scale.set(0.072,0.055,0.07);
-  var sole=ell(M.red,g);sole.position.set(0,-0.105,0.06);sole.scale.set(0.082,0.02,0.185);
+  var main=ell(M.dark,g);main.position.set(0,-0.058,0.07);main.scale.set(0.086,0.054,0.19);
+  var toe=ell(M.dark,g);toe.position.set(0,-0.068,0.24);toe.scale.set(0.078,0.042,0.085);
+  var heel=ell(M.dark,g);heel.position.set(0,-0.06,-0.10);heel.scale.set(0.08,0.056,0.075);
+  var sole=ell(M.red,g);sole.position.set(0,-0.105,0.075);sole.scale.set(0.09,0.02,0.215);
   var collar=ell(M.dark,g);collar.position.set(0,-0.01,-0.02);collar.scale.set(0.068,0.07,0.085);
   return g;
  }
  var footR=buildFoot(),footL=buildFoot();
  var joints={};
  ["elR","elL","knR","knL"].forEach(function(k){
-  var m=ell(M.joint);var r=k.indexOf("kn")===0?0.105:0.082;m.scale.set(r,r,r);joints[k]=m});
+   var m=ell(M.body);var r=k.indexOf("kn")===0?0.102:0.08;m.scale.set(r,r*0.96,r*0.9);joints[k]=m});
  function place(m,p,sx,sy,sz){m.position.set(p[0],p[1],p[2]);m.scale.set(sx,sy,sz)}
  function update(j){
   var front=mqFront(j);
@@ -1878,20 +1881,22 @@ function mqBuildMannequin(scene,ex,fam){
   parts.neckSeg.set(off(j.neck,0,0,-0.06),off(j.head,0,0,-0.13),front);
   parts.upperR.set(j.shR,j.elR,front);parts.upperL.set(j.shL,j.elL,front);
   parts.foreR.set(j.elR,j.wrR,front);parts.foreL.set(j.elL,j.wrL,front);
-  parts.thighR.set(j.hipR,j.knR,front);parts.thighL.set(j.hipL,j.knL,front);
-  parts.shinR.set(j.knR,j.anR,front);parts.shinL.set(j.knL,j.anL,front);
+  var antR=mqNorm(mqCross(mqSub(j.knR,j.hipR),side)),antL=mqNorm(mqCross(mqSub(j.knL,j.hipL),side));
+  var antSR=mqNorm(mqCross(mqSub(j.anR,j.knR),side)),antSL=mqNorm(mqCross(mqSub(j.anL,j.knL),side));
+  parts.thighR.set(j.hipR,j.knR,antR);parts.thighL.set(j.hipL,j.knL,antL);
+  parts.shinR.set(j.knR,j.anR,antSR);parts.shinL.set(j.knL,j.anL,antSL);
   Object.keys(joints).forEach(function(k){joints[k].position.set(j[k][0],j[k][1],j[k][2])});
-  place(solids.shorts,off(j.pelvis,0,0,-0.05),0.318,0.235,0.20);orient(solids.shorts);
-  place(solids.pecR,off(j.chest,0.20,0.148,0.11),0.23,0.125,0.07);orient(solids.pecR);
-  place(solids.pecL,off(j.chest,-0.20,0.148,0.11),0.23,0.125,0.07);orient(solids.pecL);
-  place(solids.latR,off(j.chest,0.30,-0.135,-0.10),0.145,0.30,0.085);orient(solids.latR);
-  place(solids.latL,off(j.chest,-0.30,-0.135,-0.10),0.145,0.30,0.085);orient(solids.latL);
-  place(solids.trap,off(j.neck,0,-0.10,-0.07),0.30,0.13,0.12);orient(solids.trap);
-  place(solids.abs,off(j.pelvis,0,0.112,0.36),0.165,0.25,0.055);orient(solids.abs);
-  place(solids.gluteR,off(j.pelvis,0.165,-0.145,-0.03),0.175,0.20,0.115);orient(solids.gluteR);
-  place(solids.gluteL,off(j.pelvis,-0.165,-0.145,-0.03),0.175,0.20,0.115);orient(solids.gluteL);
-  place(solids.deltR,off(j.shR,0.02,0,-0.04),0.148,0.18,0.148);
-  place(solids.deltL,off(j.shL,-0.02,0,-0.04),0.148,0.18,0.148);
+  place(solids.shorts,off(j.pelvis,0,0,-0.04),0.325,0.21,0.20);orient(solids.shorts);
+  place(solids.pecR,off(j.chest,0.185,0.185,0.06),0.21,0.16,0.075);orient(solids.pecR);
+  place(solids.pecL,off(j.chest,-0.185,0.185,0.06),0.21,0.16,0.075);orient(solids.pecL);
+  place(solids.latR,off(j.chest,0.26,-0.16,-0.10),0.16,0.32,0.085);orient(solids.latR);
+  place(solids.latL,off(j.chest,-0.26,-0.16,-0.10),0.16,0.32,0.085);orient(solids.latL);
+  place(solids.trap,off(j.neck,0,-0.11,-0.07),0.28,0.12,0.10);orient(solids.trap);
+  place(solids.abs,off(j.pelvis,0,0.14,0.36),0.17,0.27,0.05);orient(solids.abs);
+  place(solids.gluteR,off(j.pelvis,0.155,-0.105,-0.03),0.16,0.18,0.095);orient(solids.gluteR);
+  place(solids.gluteL,off(j.pelvis,-0.155,-0.105,-0.03),0.16,0.18,0.095);orient(solids.gluteL);
+  place(solids.deltR,off(j.shR,0.01,0,-0.07),0.138,0.17,0.138);
+  place(solids.deltL,off(j.shL,-0.01,0,-0.07),0.138,0.17,0.138);
   headG.position.set(j.head[0],j.head[1]+0.02,j.head[2]);
   headG.rotation.order="YXZ";headG.rotation.y=yaw;headG.rotation.x=-tilt;
   /* Manos agarrando: dedos alrededor del eje del implemento */
@@ -1955,7 +1960,7 @@ function mqProps(scene,M,ex,fam){
   cyl(0.035,0.56,-0.22,0.5,z+0.55);cyl(0.035,0.56,0.22,0.5,z+0.55);
   cyl(0.035,0.56,-0.22,0.5,z-0.55);cyl(0.035,0.56,0.22,0.5,z-0.55)}
  var n=norm(ex.name),incl=/inclinad/.test(n),decl=/declinad/.test(n);
- if(["lying","fly","pullover","legcurl","crunch"].indexOf(fam)>=0)bench(decl?0.22:0,0.92,-0.05,2.1);
+ if(["lying","fly","pullover","legcurl","crunch"].indexOf(fam)>=0)bench(decl?0.22:0,0.84,-0.05,2.1);
  if(fam==="incline"||fam==="curlincline")bench(-0.62,1.02,-0.02,2.0);
  if(fam==="hipthrust"){box(0.9,0.12,0.55,0,1.0,-0.72,M.pad);box(0.8,0.95,0.12,0,0.5,-0.95,M.dark)}
  if(["pulldown","legext","legcurlseat","rowseat","wrist","curlpreacher"].indexOf(fam)>=0){
@@ -2179,7 +2184,7 @@ function mqCreateViewer(container,ex,mode){
   var width=xE*Math.abs(Math.cos(az))+zE*Math.abs(Math.sin(az));
   var depth=xE*Math.abs(Math.sin(az))+zE*Math.abs(Math.cos(az));
   var distV=(yE/2)/tanV,distH=(width/2)/(tanV*aspect);
-  dist=Math.max(distV,distH)*1.08+depth*0.20;
+  dist=Math.max(distV,distH)*1.03+depth*0.14;
  }
  function frameFor(){
   if(["lying","fly","pullover","crunch","incline","curlincline"].indexOf(fam)>=0){az=0.64;pol=1.02}
@@ -2187,6 +2192,7 @@ function mqCreateViewer(container,ex,mode){
   else if(fam==="squat"){az=0.72;pol=1.22}
   else if(fam==="hinge"||fam==="row"||fam==="lunge"||fam==="kickback"||fam==="rear"){az=0.95;pol=1.18}
   else if(fam==="dip"||fam==="pullup"){az=0.5;pol=1.16}
+  else if(["curl","curlstretch","curlpreacher","pushdown","overhead","lateral","frontraise","vpress","flystand","pulldown","abduction","calf","shrug","wrist","grip","rotation"].indexOf(fam)>=0){az=0.40;pol=1.20}
   else{az=0.58;pol=1.18}
   userZoom=false;fitCamera();
   home={az:az,pol:pol,dist:dist,targetY:targetY,targetZ:targetZ};
