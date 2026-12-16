@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+<defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#050505"/><stop offset="0.55" stop-color="#0b0b0d"/><stop offset="1" stop-color="#3d0605"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#g)"/>
+<rect x="72" y="72" width="1056" height="486" fill="none" stroke="#e10600" stroke-opacity="0.45" stroke-width="3"/>
+<rect x="96" y="118" width="90" height="10" fill="#e10600"/>
+<text x="96" y="205" font-family="'Barlow Condensed','Arial Narrow',Arial,sans-serif" font-size="96" font-weight="800" fill="#ffffff" letter-spacing="2">DARK MUSCLE</text>
+<text x="98" y="262" font-family="'Barlow Condensed','Arial Narrow',Arial,sans-serif" font-size="42" font-weight="600" fill="#ff2a1f" letter-spacing="14">EXERCISE INTELLIGENCE</text>
+<text x="96" y="345" font-family="Arial,sans-serif" font-size="34" fill="#e3e3ea">1.160 ejercicios · Método 4D · Anatomía 3D · Gratis</text>
+<text x="96" y="470" font-family="'Barlow Condensed','Arial Narrow',Arial,sans-serif" font-size="36" font-weight="700" fill="#ff2a1f" letter-spacing="2">UNDERSTAND THE MOVEMENT. MASTER THE MUSCLE.</text>
+<text x="96" y="522" font-family="Arial,sans-serif" font-size="28" fill="#a7a7b3">Creado por Alexey Martínez · @alexeymbonafau</text>
+</svg>

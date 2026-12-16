@@ -1,0 +1,14 @@
+{
+  "name": "DARK MUSCLE EXERCISE INTELLIGENCE",
+  "short_name": "DM Intelligence",
+  "description": "Biblioteca de 1.160 ejercicios de musculación con fichas técnicas, anatomía 3D y el Método 4D de Alexey Martínez (@alexeymbonafau). Gratis.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
